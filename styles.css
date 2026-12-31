@@ -68,3 +68,8 @@ mark{background:#f3dfae;color:inherit;padding:0 1px}
 .health.help{color:var(--red)}.health.decision{color:var(--amber)}.health.progress{color:#315f8f}.health.complete{color:var(--green)}.health.hold{color:#666}
 .task-link{background:none;border:0;padding:0;text-align:left;color:var(--navy);font:inherit}
 .task-link:hover{text-decoration:underline}
+
+.sermon-doc h2{margin-top:22px}
+.sermon-point{border-top:1px solid var(--soft);padding:12px 0 4px}
+.sermon-point h3{color:var(--navy);font-family:Georgia,'Times New Roman',serif;font-weight:normal;margin:0 0 5px}
+.sermon-doc li{margin:5px 0}

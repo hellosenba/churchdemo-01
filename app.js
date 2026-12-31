@@ -45,6 +45,157 @@ let sermons=[
 {title:'Hands Open, Hearts Ready',series:'Stewardship',date:'2026-12-06',scripture:'2 Corinthians 9:6-15',speaker:'Pastor Micah Thompson'},
 {title:'When God Builds the House',series:'Kingdom Work',date:'2026-11-29',scripture:'Psalm 127',speaker:'Pastor Micah Thompson'}
 ];
+
+const sermonNotesSeed={
+'Grace for the Road Ahead':{
+ intro:'A new year can feel like a doorway and a cliff at the same time. Joshua stood between a promise he had heard for years and a river he had never crossed. This message names the fear honestly, then anchors courage in the presence of God rather than in our confidence about the route.',
+ points:[
+  ['God speaks before He sends','Before Joshua gives one command, God gives him a promise. The order matters. We do not move toward God to earn His presence. We move because His presence is already pledged to us.',['Moses is gone, but the mission is not abandoned.','The promise is personal: as I was with Moses, so I will be with you.','Courage begins with listening, not with a plan.'],['Joshua 1:1-5','Deuteronomy 31:8']],
+  ['Courage is obedience with trembling hands','God does not tell Joshua to feel brave. He tells him to be strong and courageous, which means courage is a practice. We take the next faithful step while our hands are still shaking.',['Name the river in front of you instead of speaking in general fear.','Take one concrete step this week, not ten vague ones.','Let the Word stay in your mouth and in your schedule.'],['Joshua 1:6-8','Psalm 27:14']],
+  ['The road is walked together','Joshua leads, but he does not cross alone. Officers prepare the people, tribes carry one another, and the whole community moves. Grace for the road ahead is rarely a solo gift.',['Tell one trusted person where you need prayer.','Carry someone else across a hard week with a call, a meal, or a ride.','Refuse isolation as a spiritual strategy.'],['Joshua 1:10-18','Ecclesiastes 4:9-12']]
+ ],
+ application:['Write down the one river you are facing this month and pray Joshua 1:9 over it each morning.','Choose one obedient step you can complete within seven days.','Ask one person to walk with you and offer the same support in return.','Keep a short record of where God met you, so fear does not rewrite the story later.'],
+ closing:'The road ahead is not safe because we control it. It is held because God goes with us. Cross with trembling hands if you must, but cross. The same God who brought you here will not leave you at the riverbank.',
+ questions:['Where do you most need to hear, I will be with you, right now?','What is the difference between feeling brave and practicing courage?','Who helps you cross hard seasons, and who might need your help this week?','What one step will you take before next Sunday?']},
+'A Table in the Wilderness':{
+ intro:'Israel learned that God can set a table in places that look empty. Manna was not only food. It was daily training in trust, gratitude, and enough.',
+ points:[
+  ['God hears hunger without shaming it','The people complain, and God responds with bread. He corrects their unbelief, but He also feeds them. Grace meets need before it lectures need.',['Bring honest need to God in prayer.','Do not confuse complaining with confession; bring the real ache into the light.','Receive provision as gift, not as proof of worthiness.'],['Exodus 16:1-12','Psalm 107:9']],
+  ['Enough is a spiritual discipline','Manna could not be hoarded. Each household gathered what it needed, and those who gathered much had no excess while those who gathered little had no lack. God was forming a people who could trust daily bread.',['Practice gratitude before asking for more.','Share surplus quickly and quietly.','Let Sabbath teach your body that God provides while you rest.'],['Exodus 16:13-30','Matthew 6:11']],
+  ['The wilderness becomes a witness','A jar of manna was kept so future generations would remember. Testimony turns survival into instruction. What God did in a hard season becomes bread for someone else.',['Tell the story of provision with specifics.','Keep a gratitude record for your household.','Point discouraged people to evidence, not slogans.'],['Exodus 16:31-36','Psalm 78:4']]
+ ],
+ application:['Name one daily provision you have been treating as ordinary and thank God for it out loud.','Share food, money, time, or skill with one household this week.','Build one unhurried meal into the week and invite someone to the table.','Rest on purpose as an act of trust.'],
+ closing:'The wilderness is not the end of the story. God still sets tables in dry places, and He still teaches His people to receive enough with open hands.',
+ questions:['Where are you tempted to hoard because you fear tomorrow?','What has God provided daily that you have stopped noticing?','How could your table become a place of welcome this month?','What would Sabbath trust look like in your actual schedule?']},
+'The Work of Welcome':{
+ intro:'Welcome is more than being friendly at the door. In Romans 15, welcome is the practiced work of making room for people Christ has already received.',
+ points:[
+  ['Christ sets the pattern','Paul grounds welcome in the welcome of Christ. We do not receive people because they are easy, similar, or useful. We receive them because Jesus received us.',['Welcome begins with memory: remember how grace found you.','Refuse to make people earn belonging through performance.','Let the cross set the tone of the room.'],['Romans 15:1-7','Luke 14:12-14']],
+  ['Strength is for carrying, not showing off','The strong are called to bear with the weak. In a healthy church, maturity is measured by patience, not by how quickly we correct people.',['Listen longer before answering.','Make room for questions, grief, and slow growth.','Use influence to protect the vulnerable.'],['Romans 15:1-3','Galatians 6:2']],
+  ['One voice glorifies God','Welcome leads to worship. When different people are received into one family, the praise is richer and the witness is clearer.',['Learn names and stories across generations and cultures.','Invite someone new into a meal, a group, or a serving team.','Celebrate unity without demanding sameness.'],['Romans 15:5-7','Revelation 7:9-10']]
+ ],
+ application:['Learn the name of one person you usually pass by on Sunday.','Invite one newer person to coffee, lunch, or a small group.','Check one ministry process for unnecessary barriers.','Pray for someone whose background or opinions differ from yours.'],
+ closing:'The work of welcome is holy work. Every open seat, learned name, and shared table tells the truth about Jesus, who makes room for sinners and calls them family.',
+ questions:['Who might feel unseen in our church right now?','Where does patience need to grow in your relationships?','What barrier could we remove for guests and new members?','How does welcome strengthen worship?']},
+'Hope That Holds':{
+ intro:'Isaiah speaks to tired people who wonder whether God sees them. Hope that holds is not denial. It is strength renewed by the God who does not faint.',
+ points:[
+  ['God sees the weary','The complaint in Isaiah is familiar: my way is hidden from the Lord. God answers by revealing who He is, Creator of the ends of the earth, never weary, never finished.',['Bring exhaustion to God without editing it.','Remember that being unseen by people is not being unseen by God.','Let God be God when answers are slow.'],['Isaiah 40:27-28','Psalm 121:1-4']],
+  ['Strength is given, not manufactured','God gives power to the faint. Renewal is received through waiting, worship, Word, rest, and community. We do not squeeze hope out of ourselves.',['Wait on the Lord in prayer before rushing to fix.','Receive help as grace, not failure.','Build rhythms that restore rather than drain.'],['Isaiah 40:29-31','Matthew 11:28-30']],
+  ['Hope lifts ordinary obedience','Mounting up with wings is beautiful, but the promise also covers running and walking. Most faithfulness is walking: showing up, forgiving, working, praying, and loving again.',['Honor small obedience in long seasons.','Keep walking when flying is not the assignment.','Encourage one tired person with presence, not pressure.'],['Isaiah 40:31','Galatians 6:9']]
+ ],
+ application:['Tell God plainly where you are tired and ask for renewed strength.','Take one real rest step this week without apology.','Send encouragement to someone carrying a long burden.','Choose one small act of obedience and complete it with care.'],
+ closing:'Hope holds because God holds. The weary are not disqualified. They are invited to wait, receive, and walk again.',
+ questions:['Where do you feel hidden or forgotten?','What drains you, and what renews you in God?','How can we carry tired people well as a church?','What does walking faithfully look like this week?']},
+'Hands Open, Hearts Ready':{
+ intro:'Generosity is not a fundraising technique. It is worship with open hands. Paul teaches the church to give cheerfully because God has already been generous toward us.',
+ points:[
+  ['Sowing is an act of trust','Seed in the hand looks small, but seed in the ground carries harvest. Giving loosens fear and declares that God is our source.',['Give from gratitude, not panic.','Plan generosity instead of waiting for leftovers.','Trust God with outcomes you cannot control.'],['2 Corinthians 9:6-8','Proverbs 11:25']],
+  ['Cheerful giving tells the truth about grace','God loves a cheerful giver because cheerfulness reveals a heart that knows it has received. Reluctant giving may move money, but joyful giving moves worship.',['Thank God for specific provision before you give.','Give in a way that blesses people, not your image.','Let generosity become a family practice.'],['2 Corinthians 9:7','Acts 20:35']],
+  ['Generosity produces thanksgiving','Paul says gifts meet needs and overflow in thanks to God. The goal is not only funded ministry. The goal is people praising God because love became tangible.',['Look for needs that can be met quietly.','Support the work of the church with consistency.','Share testimonies of provision to stir faith.'],['2 Corinthians 9:11-15','Philippians 4:18-19']]
+ ],
+ application:['Review your budget and choose a planned amount or percentage for giving.','Meet one practical need for a neighbor, member, or ministry partner.','Teach children or mentees one simple generosity practice.','Pray over your giving as worship, not as a transaction.'],
+ closing:'Open hands are ready hearts. The God who gave His Son can be trusted with our seed, our schedule, and our future.',
+ questions:['What makes generosity joyful or difficult for you?','Where is God inviting you to sow with trust?','How can our church meet needs with dignity and care?','What testimony of provision can you share?']},
+'When God Builds the House':{
+ intro:'Psalm 127 corrects our hurry. Building, guarding, working, and raising a family are good callings, but they become anxious when we try to carry what only God can carry.',
+ points:[
+  ['Unless the Lord builds, labor becomes anxious','The psalm does not bless laziness. It blesses dependence. We work with skill while trusting God for fruit, timing, and protection.',['Pray before planning and while planning.','Release outcomes that belong to God.','Measure faithfulness before measuring size.'],['Psalm 127:1-2','Proverbs 16:3']],
+  ['Rest is part of the blueprint','God gives sleep to His beloved. Rest is not a reward for finished people. It is a confession that the house stands by grace.',['Stop working at a set time.','Protect sleep as stewardship.','Let Sabbath interrupt hurry.'],['Psalm 127:2','Exodus 20:8-10']],
+  ['Children and legacy are gifts','The house God builds includes generations. Children are heritage, not interruption. Legacy grows through blessing, instruction, patience, and presence.',['Speak blessing over the next generation.','Invest time in mentoring and discipleship.','Build rhythms at home that point to God.'],['Psalm 127:3-5','Deuteronomy 6:4-9']]
+ ],
+ application:['Bring one building project, family concern, or ministry plan to God in prayer before acting.','Choose a stopping time for work this week and keep it.','Bless a child, student, or younger believer with words and time.','Remove one anxious habit that treats rest as weakness.'],
+ closing:'God builds houses that hurry cannot. Work hard, rest well, bless the next generation, and trust the Builder.',
+ questions:['Where are you building in anxiety rather than trust?','What would rest look like as obedience this week?','Who is part of the legacy God is forming through you?','What needs to be released back to God?']}
+};
+function fallbackSermonNotes(s){
+ return {intro:'Notes for '+s.title+' from '+s.scripture+'. Use this outline for review, small group discussion, and personal application.',
+ points:[
+  ['Hear the Word','Read '+s.scripture+' slowly and notice what the passage reveals about God, His people, and the response He invites.',['Read the passage aloud.','Mark repeated words and promises.','Name the main burden of the text.'],[s.scripture]],
+  ['Respond with faith','Let the message move from information to obedience. Choose a response that is specific, prayerful, and shared with trusted people.',['Confess where the Word corrects you.','Thank God for His grace.','Take one concrete step this week.'],[s.scripture]],
+  ['Carry it into community','Sermon notes become stronger when they are discussed. Bring questions, encouragement, and prayer into your group or household.',['Share one insight.','Pray for one another.','Encourage someone who needs this truth.'],[s.scripture]]
+ ],
+ application:['Read '+s.scripture+' again this week.','Write one sentence of response.','Share the message with one person.'],
+ closing:'May the Word dwell in us richly and bear fruit in ordinary life.',
+ questions:['What stood out from '+s.scripture+'?','What response is God inviting?','Who can pray with you about this?']};
+}
+function normalizeSermon(s){
+ const base={id:s.id||('sermon-'+Math.random().toString(36).slice(2,9)),title:s.title||'Untitled sermon',series:s.series||'Sermon Notes',
+ date:s.date||'',scripture:s.scripture||'',speaker:s.speaker||'Pastor Micah Thompson',custom:!!s.custom};
+ base.notes=s.notes&&Array.isArray(s.notes.points)?s.notes:(sermonNotesSeed[base.title]||fallbackSermonNotes(base));
+ return base;
+}
+sermons=sermons.map(normalizeSermon);
+function sermonText(s){
+ const n=s.notes||fallbackSermonNotes(s);
+ return [s.title,s.series,s.date,s.scripture,s.speaker,n.intro,n.closing,
+  ...(n.points||[]).flatMap(p=>[p[0],p[1],...(p[2]||[]),...(p[3]||[])]),
+  ...(n.application||[]),...(n.questions||[])].join(' ');
+}
+function sermonSummaryBullets(s){
+ const n=s.notes||fallbackSermonNotes(s);
+ return [n.intro,...(n.points||[]).map(p=>p[0]+': '+p[1]),...(n.application||[]).map(a=>'Application: '+a),n.closing].filter(Boolean);
+}
+function sermonNotesText(s,summaryOnly){
+ const n=s.notes||fallbackSermonNotes(s);
+ if(summaryOnly)return [churchName,s.title,'Summary bullets',s.series+' | '+s.date+' | '+s.scripture+' | '+s.speaker,'',
+  ...sermonSummaryBullets(s).map(b=>'- '+b),'','Discussion questions',...(n.questions||[]).map(q=>'- '+q)].join('\n');
+ const lines=[churchName,s.title,s.series+' | '+s.date+' | '+s.scripture+' | '+s.speaker,'','Introduction',n.intro,'','Outline'];
+ (n.points||[]).forEach((p,i)=>{lines.push('',(i+1)+'. '+p[0],p[1]);(p[2]||[]).forEach(x=>lines.push('   - '+x));
+  if((p[3]||[]).length)lines.push('   Scripture: '+p[3].join(', '))});
+ lines.push('','Application',...(n.application||[]).map(a=>'- '+a),'','Closing',n.closing,'','Discussion questions',...(n.questions||[]).map(q=>'- '+q));
+ return lines.join('\n');
+}
+function downloadSermonNotes(s,summaryOnly){
+ const title=s.title+(summaryOnly?' Summary':' Sermon Notes');
+ const doc='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>'+esc(title)+'</title>'+
+ '<style>body{font-family:Verdana,Geneva,Tahoma,sans-serif;color:#202833;max-width:840px;margin:32px auto;padding:0 24px;line-height:1.55}h1,h2,h3{font-family:Georgia,serif;color:#16283f;font-weight:normal}.brand{border-bottom:4px solid #b8893b;padding-bottom:14px;margin-bottom:20px}.meta{color:#68707c}li{margin:5px 0}</style></head><body>'+
+ '<div class="brand"><p class="meta">'+esc(churchName)+' | Faith. Family. Community.</p><h1>'+esc(title)+'</h1><p class="meta">'+esc(s.series)+' | '+esc(s.date)+' | '+esc(s.scripture)+' | '+esc(s.speaker)+'</p></div>'+
+ '<pre style="white-space:pre-wrap;font:inherit">'+esc(sermonNotesText(s,summaryOnly))+'</pre></body></html>';
+ const slug=s.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'sermon';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([doc],{type:'text/html'}));
+ a.download=slug+(summaryOnly?'-summary.html':'-sermon-notes.html');a.click();URL.revokeObjectURL(a.href);
+}
+function parseSermonNotes(text,fields){
+ const lines=String(text||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const getLabel=name=>{const line=lines.find(x=>new RegExp('^'+name+'\\s*:','i').test(x));return line?line.replace(new RegExp('^'+name+'\\s*:\\s*','i'),'').trim():''};
+ const scriptureMatch=String(text).match(/\b(?:Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|Psalms?|Proverbs|Ecclesiastes|Isaiah|Jeremiah|Ezekiel|Daniel|Matthew|Mark|Luke|John|Acts|Romans|Corinthians|Galatians|Ephesians|Philippians|Colossians|Hebrews|James|Peter|Revelation)\s+\d+(?::\d+(?:-\d+)?)?/i);
+ const sermon=normalizeSermon({id:'sermon-'+Date.now(),custom:true,
+  title:fields.title||getLabel('Title')||lines[0]||'Untitled sermon',
+  series:fields.series||getLabel('Series')||'Sermon Notes',
+  date:fields.date||getLabel('Date')||'',
+  scripture:fields.scripture||getLabel('Scripture')||(scriptureMatch?scriptureMatch[0]:''),
+  speaker:fields.speaker||getLabel('Speaker')||'Pastor Micah Thompson'});
+ const points=[];let section='intro';const intro=[],application=[],questions=[],closing=[];
+ let current=null;
+ lines.forEach(line=>{
+  if(/^(title|series|date|scripture|speaker)\s*:/i.test(line))return;
+  if(/^introduction\b/i.test(line)){section='intro';return}
+  if(/^(outline|main points|points)\b/i.test(line)){section='points';return}
+  if(/^application\b/i.test(line)){section='application';return}
+  if(/^closing\b/i.test(line)){section='closing';return}
+  if(/^(discussion questions|questions)\b/i.test(line)){section='questions';return}
+  const point=line.match(/^(?:main point\s*)?(\d+)[.)]\s+(.+)$/i);
+  if(point){section='points';current=[point[2].trim(),' ',[],[]];points.push(current);return}
+  const bullet=line.replace(/^[-*•]\s*/,'');
+  if(section==='points'&&current){
+   if(/^scripture\s*:/i.test(bullet))current[3].push(bullet.replace(/^scripture\s*:\s*/i,''));
+   else if(/^[-*•]/.test(line))current[2].push(bullet);
+   else current[1]=(current[1].trim()?current[1].trim()+' ':'')+line;
+  }else if(section==='application')application.push(bullet);
+  else if(section==='questions')questions.push(bullet);
+  else if(section==='closing')closing.push(line);
+  else intro.push(line);
+ });
+ if(points.length)sermon.notes={intro:intro.join(' ')||sermon.notes.intro,
+  points:points.map(p=>[p[0],p[1].trim()||p[0],p[2],p[3].length?p[3]:[sermon.scripture].filter(Boolean)]),
+  application:application.length?application:sermon.notes.application,
+  closing:closing.join(' ')||sermon.notes.closing,
+  questions:questions.length?questions:sermon.notes.questions};
+ else if(lines.length)sermon.notes.intro=lines.slice(0,4).join(' ');
+ return sermon;
+}
+
 let notes=[
  {
   "id": "leadership-2027-01-04",
@@ -909,11 +1060,13 @@ Member:{person:10,label:'Member view',detail:'Maya Ellis, Hospitality Team Membe
 };
 let currentView='Admin',currentPage='Dashboard',taskFilter='All',taskSearch='',hiddenWidgets=new Set(),suggestions=[],meetings=[];
 let selectedNoteId=null,noteSearch='',transcriptSearch='';
+let selectedSermonId=null,sermonSearch='',showSermonSummary=false;
 let lastUpload=null,showSummary=false,showTaskReview=false;
 let workspaceMode='sample',churchName='Grace Community Church',departments=['Administration','Communications','Finance','Facilities','Hospitality','Worship','Youth','Outreach'];
 const TEST_KEY='leadershipOsTestWorkspaceV1';
 const NOTES_KEY='leadershipOsCustomTranscriptsV1';
 const TASKS_KEY='leadershipOsTaskDueDatesV1';
+const SERMONS_KEY='leadershipOsCustomSermonsV1';
 const sampleSnapshot=JSON.parse(JSON.stringify({users,tasks,projects,sermons,notes,departments,churchName}));
 let permissions={
 'View all tasks':{Admin:1,Pastor:1,'Executive Assistant':1,Finance:0,Member:0},
@@ -998,13 +1151,13 @@ function highlight(text,q){
 function saveTest(){
  try{
   if(workspaceMode==='test')localStorage.setItem(TEST_KEY,JSON.stringify({churchName,departments,users,tasks,projects,sermons,notes,meetings}));
-  else{localStorage.setItem(NOTES_KEY,JSON.stringify(notes.filter(n=>n.custom)));
+  else{localStorage.setItem(NOTES_KEY,JSON.stringify(notes.filter(n=>n.custom)));localStorage.setItem(SERMONS_KEY,JSON.stringify(sermons.filter(x=>x.custom)));
    localStorage.setItem(TASKS_KEY,JSON.stringify(tasks.map(t=>({id:t.id,title:t.title,due:t.due,history:t.history||[]}))));}
  }catch(e){}
 }
 function applyWorkspace(data,mode){
  workspaceMode=mode;churchName=data.churchName||'Your Church';departments=data.departments||departments;
- users=data.users||[];tasks=data.tasks||[];projects=data.projects||[];sermons=data.sermons||[];notes=(data.notes||[]).map(normalizeNote);meetings=data.meetings||[];suggestions=[];selectedNoteId=null;transcriptSearch='';
+ users=data.users||[];tasks=data.tasks||[];projects=data.projects||[];sermons=(data.sermons||[]).map(normalizeSermon);notes=(data.notes||[]).map(normalizeNote);meetings=data.meetings||[];suggestions=[];selectedNoteId=null;transcriptSearch='';selectedSermonId=null;showSermonSummary=false;
 }
 function scopedTasks(){
  if(currentView==='Finance')return tasks.filter(t=>t.dept===(currentPerson()||{}).dept);
@@ -1099,7 +1252,7 @@ function dashboard(){
  <div id="customizeBox" class="hidden notice"><strong>Show widgets</strong>${[['open','Open tasks'],['decision','Needs a decision'],['approval','Waiting for approval'],['complete','Complete']].map(w=>`<label class="checkrow"><input type="checkbox" class="widgetToggle" value="${w[0]}" ${hiddenWidgets.has(w[0])?'':'checked'}> ${w[1]}</label>`).join('')}</div>
  </section>
  <section class="panel"><h2>Needs attention</h2>${taskTable(attention.slice(0,6))}</section>
- <section class="grid2"><div class="panel"><h2>Latest sermon</h2>${sermons[0]?`<p><strong>${esc(sermons[0].title)}</strong></p><p class="meta">${esc(sermons[0].series)} | ${esc(sermons[0].scripture)} | ${esc(sermons[0].date)}</p>`:'<p class="lede">No sermons in this workspace yet.</p>'}<button class="btn" data-action="page" data-page="Sermons">Open sermon library</button></div>
+ <section class="grid2"><div class="panel"><h2>Latest sermon</h2>${sermons[0]?`<p><strong>${esc(sermons[0].title)}</strong></p><p class="meta">${esc(sermons[0].series)} | ${esc(sermons[0].scripture)} | ${esc(sermons[0].date)}</p>`:'<p class="lede">No sermons in this workspace yet.</p>'}<button class="btn" data-action="page" data-page="Sermons">Open sermon notes</button></div>
  <div class="panel"><h2>Upcoming meetings</h2>${meetings.length?meetings.map(m=>`<p><strong>${esc(m.topic)}</strong><br><span class="meta">With ${esc(user(m.with).name)} | ${esc(m.when)}</span></p>`).join(''):'<p class="lede">No meetings booked in this demo session. Open a profile to book one.</p>'}</div></section>`;
 }
 function taskTable(list){
@@ -1129,10 +1282,10 @@ function projectsPage(){
  <div class="field"><label>Owner</label><select name="owner">${scopedPeople().map(u=>`<option value="${u.id}">${esc(u.name)}, ${esc(u.dept)}</option>`).join('')}</select></div>
  <div class="field"><label>Due date</label><input type="date" name="due" required value="2027-02-01"></div><div class="field"><label>&nbsp;</label><button class="btn primary">Create project</button></div></form><p id="projectMsg" class="notice hidden"></p></section>`;
 }
-function aiPage(){
+function uploadMeetingPage(){
  return `<section class="panel"><p class="eyebrow">Upload meeting notes</p><h1>Upload meeting notes.</h1>
  <p class="lede">Upload or paste meeting notes or a full transcript once. Then choose a summary document, tasks for the tracker, or both.</p>
- <form id="aiForm"><div class="formgrid">
+ <form id="uploadMeetingForm"><div class="formgrid">
  <div class="field"><label>Meeting title</label><input name="title" value="Leadership Meeting"></div>
  <div class="field"><label>Date</label><input type="date" name="date" value="2027-01-04"></div>
  <div class="field"><label>Attendees, separated by commas</label><input name="attendees" placeholder="Pastor Micah Thompson, Renee Alvarez"></div>
@@ -1172,10 +1325,61 @@ function peoplePage(){
  <div class="org">${depts.map(d=>`<section class="dept"><h3>${esc(d)}</h3>${people.filter(u=>u.dept===d).map(u=>`<button class="member" data-action="profile" data-id="${u.id}"><span class="avatar" tabindex="0" data-tip="${esc(u.name)}, ${esc(u.title)}">${initials(u.name)}</span><span><strong>${esc(u.name)}</strong><br><span class="meta">${esc(u.title)}</span></span></button>`).join('')}</section>`).join('')}</div></section>`;
 }
 function sermonsPage(){
- return `<section class="panel"><p class="eyebrow">Sermon library</p><h1>Sermons</h1><p class="lede">Search by title, series, scripture, or speaker.</p>
- <div class="toolbar"><input id="sermonSearch" placeholder="Search sermons"></div><div id="sermonList">${sermonList('')}</div></section>`;
+ const selected=sermons.find(s=>s.id===selectedSermonId);
+ if(selected)return sermonNotesPage(selected);
+ return `<section class="panel"><p class="eyebrow">Sermon library</p><h1>Sermons and sermon notes</h1>
+ <p class="lede">Open any sermon for full notes with outline, scripture references, application, closing, and discussion questions. Search runs across the notes text.</p>
+ <div class="toolbar"><input id="sermonSearch" placeholder="Search sermon notes" value="${esc(sermonSearch)}"></div><div id="sermonList">${sermonList(sermonSearch)}</div></section>
+ <section class="panel"><p class="eyebrow">Add notes</p><h2>Upload sermon notes</h2>
+ <p class="lede">Paste sermon notes with title, scripture, numbered main points, application, closing, and discussion questions. The system reads the structure, saves the notes to this library, and keeps them searchable in this browser.</p>
+ <form id="sermonNotesForm" class="formgrid">
+ <div class="field"><label>Title</label><input name="title" placeholder="Grace for the Road Ahead"></div>
+ <div class="field"><label>Series</label><input name="series" placeholder="New Beginnings"></div>
+ <div class="field"><label>Date</label><input type="date" name="date" value="2027-01-10"></div>
+ <div class="field"><label>Scripture</label><input name="scripture" placeholder="Joshua 1:1-9"></div>
+ <div class="field"><label>Speaker</label><input name="speaker" placeholder="Pastor Micah Thompson"></div>
+ <div class="field"><label>Notes file</label><input type="file" id="sermonFileInput" accept=".txt,.md,.csv"></div>
+ <div class="field full"><label>Sermon notes</label><textarea id="sermonNotesText" name="notes" required style="min-height:210px" placeholder="Title: Grace for the Road Ahead&#10;Scripture: Joshua 1:1-9&#10;Introduction&#10;God meets us at the river.&#10;1. God speaks before He sends&#10;- His presence is promised.&#10;Scripture: Joshua 1:5&#10;Application&#10;- Take one obedient step this week.&#10;Closing&#10;Cross with trembling hands if you must, but cross.&#10;Discussion questions&#10;- Where do you need courage?"></textarea></div>
+ <div class="field"><button class="btn primary">Save sermon notes</button></div>
+ </form><p id="sermonMsg" class="notice hidden"></p></section>`;
 }
-function sermonList(q){const list=sermons.filter(s=>(s.title+s.series+s.scripture+s.speaker).toLowerCase().includes(q.toLowerCase()));return `<div class="grid2">${list.map(s=>`<article class="card"><h3>${esc(s.title)}</h3><p class="meta">${esc(s.series)} | ${esc(s.date)}</p><p>${esc(s.scripture)}<br><span class="meta">${esc(s.speaker)}</span></p><button class="btn small" data-action="sermon" data-title="${esc(s.title)}">Watch sermon</button></article>`).join('')||'<p>No sermons match.</p>'}</div>`}
+function sermonList(q){
+ const list=sermons.filter(s=>sermonText(s).toLowerCase().includes(q.toLowerCase()));
+ return `<div class="grid2">${list.map(s=>`<article class="card"><h3>${esc(s.title)}</h3><p class="meta">${esc(s.series)} | ${esc(s.date)}</p>
+ <p>${esc(s.scripture)}<br><span class="meta">${esc(s.speaker)}</span></p>
+ <p class="meta">${(s.notes.points||[]).length} main points | ${(s.notes.questions||[]).length} discussion questions</p>
+ <div class="toolbar"><button class="btn small primary" data-action="openSermon" data-id="${esc(s.id)}">Open sermon notes</button>
+ <button class="btn small" data-action="sermonSummary" data-id="${esc(s.id)}">Create summary</button></div></article>`).join('')||'<p>No sermon notes match. Try another word from the outline, scripture, or application.</p>'}</div>`;
+}
+function sermonNotesPage(s){
+ const n=s.notes||fallbackSermonNotes(s);
+ return `<section class="panel sermon-doc">
+ <button class="btn small" data-action="backSermons">Back to sermons</button>
+ <div class="summary-head" style="margin-top:16px"><img src="logo.svg" alt="${esc(churchName)} logo">
+ <div><p class="eyebrow">Sermon notes</p><h1>${esc(s.title)}</h1>
+ <p class="meta">${esc(s.series)} | ${esc(s.date)} | ${esc(s.scripture)} | ${esc(s.speaker)}</p></div></div>
+ <div class="toolbar">
+ <button class="btn primary" id="copySermonBtn">Copy notes</button>
+ <button class="btn" id="printSermonBtn">Print notes</button>
+ <button class="btn" id="downloadSermonBtn">Download notes</button>
+ <button class="btn gold" data-action="sermonSummary" data-id="${esc(s.id)}">Create summary</button>
+ </div><p id="sermonDocMsg" class="notice hidden"></p>
+ ${showSermonSummary?`<div class="summary-doc"><p class="eyebrow">For distribution</p><h2>${esc(s.title)} summary</h2>
+ <ul>${sermonSummaryBullets(s).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+ <h3>Discussion questions</h3><ul>${(n.questions||[]).map(q=>`<li>${esc(q)}</li>`).join('')}</ul>
+ <div class="toolbar"><button class="btn primary" id="copySermonSummaryBtn">Copy summary</button>
+ <button class="btn" id="printSermonSummaryBtn">Print summary</button>
+ <button class="btn" id="downloadSermonSummaryBtn">Download summary</button></div></div>`:''}
+ <h2>Introduction</h2><p>${esc(n.intro)}</p>
+ <h2>Outline</h2>
+ ${(n.points||[]).map((p,i)=>`<article class="sermon-point"><h3>${i+1}. ${esc(p[0])}</h3><p>${esc(p[1])}</p>
+ ${(p[2]||[]).length?`<ul>${p[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ ${(p[3]||[]).length?`<p class="meta"><strong>Scripture references:</strong> ${esc(p[3].join(', '))}</p>`:''}</article>`).join('')}
+ <h2>Application</h2><ul>${(n.application||[]).map(a=>`<li>${esc(a)}</li>`).join('')}</ul>
+ <h2>Closing</h2><p>${esc(n.closing)}</p>
+ <h2>Discussion questions</h2><ol>${(n.questions||[]).map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+ </section>`;
+}
 
 function notesPage(){
  const selected=notes.find(n=>n.id===selectedNoteId);
@@ -1202,7 +1406,7 @@ function noteList(q){
  <p class="meta">Attendees: ${esc((n.attendees||[]).join(', ')||'Not listed')}</p>
  <p>${esc((n.turns[0]||{}).text||'')}</p>
  <button class="btn small" data-action="openNote" data-id="${esc(n.id)}">Open transcript</button>
- <button class="btn small" data-action="aiFromTranscript" data-id="${esc(n.id)}">Use for summary and tasks</button></article>`).join('')||'<p>No transcripts match.</p>';
+ <button class="btn small" data-action="uploadFromTranscript" data-id="${esc(n.id)}">Use for summary and tasks</button></article>`).join('')||'<p>No transcripts match.</p>';
 }
 function transcriptPage(n){
  const q=transcriptSearch.trim();
@@ -1213,7 +1417,7 @@ function transcriptPage(n){
  <p class="meta">${esc(n.dept)} | ${esc(n.date)} | ${n.turns.length} speaker turns</p>
  <p class="meta">Attendees: ${esc((n.attendees||[]).join(', ')||'Not listed')}</p>
  <div class="toolbar"><input id="transcriptSearch" placeholder="Search within this transcript" value="${esc(transcriptSearch)}">
- <button class="btn gold" data-action="aiFromTranscript" data-id="${esc(n.id)}">Use for summary and tasks</button></div>
+ <button class="btn gold" data-action="uploadFromTranscript" data-id="${esc(n.id)}">Use for summary and tasks</button></div>
  ${q?`<p class="notice">${matchCount} matching speaker turn${matchCount===1?'':'s'} for "${esc(q)}". Matches are highlighted below.</p>`:''}
  <div class="grid2">
  <section class="card"><h3>Decisions</h3>${decisions.length?`<ul>${decisions.map(d=>`<li>${highlight(d,q)}</li>`).join('')}</ul>`:'<p>No decisions were extracted from this transcript.</p>'}</section>
@@ -1267,7 +1471,7 @@ function tryPage(){
   <p id="tryMsg" class="notice hidden"></p></section>
   <section class="panel"><p class="eyebrow">Step 2</p><h2>Upload meeting notes</h2>
   <p class="lede">One action item per line works best. The system suggests tasks with owners, departments, and dates for your review.</p>
-  <form id="aiForm"><div class="formgrid"><div class="field"><label>Meeting title</label><input name="title" value="Leadership Meeting"></div>
+  <form id="uploadMeetingForm"><div class="formgrid"><div class="field"><label>Meeting title</label><input name="title" value="Leadership Meeting"></div>
   <div class="field"><label>Date</label><input type="date" name="date" value="2027-01-11"></div>
   <div class="field"><label>Attendees, separated by commas</label><input name="attendees" placeholder="Names from your team"></div>
   <div class="field"><label>Upload notes file</label><input type="file" id="notesFileInput" accept=".txt,.md,text/plain"></div>
@@ -1393,7 +1597,7 @@ function downloadSummary(){
 }
 function render(){
  renderChrome();
- const pages={Dashboard:dashboard,Tasks:tasksPage,Projects:projectsPage,'Upload meeting notes':aiPage,People:peoplePage,Sermons:sermonsPage,'Meeting Notes':notesPage,'Weekly Update':weeklyPage,Automations:automationsPage,Admin:adminPage,'Try it with your team':tryPage};
+ const pages={Dashboard:dashboard,Tasks:tasksPage,Projects:projectsPage,'Upload meeting notes':uploadMeetingPage,People:peoplePage,Sermons:sermonsPage,'Meeting Notes':notesPage,'Weekly Update':weeklyPage,Automations:automationsPage,Admin:adminPage,'Try it with your team':tryPage};
  $('#app').innerHTML=(pages[currentPage]||dashboard)();
  bindPage();saveTest();
 }
@@ -1405,7 +1609,7 @@ function bindPage(){
  const tf=$('#taskFilter');if(tf)tf.onchange=()=>{taskFilter=tf.value;render()};
  const form=$('#taskForm');if(form)form.onsubmit=e=>{e.preventDefault();const d=new FormData(form),owner=user(d.get('owner'));tasks.unshift({id:Date.now(),title:d.get('title'),owner:owner.id,dept:owner.dept,due:d.get('due'),status:d.get('status'),priority:d.get('priority'),project:d.get('project')||'General'});render();const m=$('#taskMsg');m.textContent='Task created and confirmation queued for '+owner.name+'.';m.classList.remove('hidden')};
  const pf=$('#projectForm');if(pf)pf.onsubmit=e=>{e.preventDefault();const d=new FormData(pf),owner=user(d.get('owner'));projects.unshift({name:d.get('name'),owner:owner.id,dept:owner.dept,due:d.get('due')});render();const m=$('#projectMsg');m.textContent='Project created for '+owner.dept+'.';m.classList.remove('hidden')};
- const ai=$('#aiForm');if(ai)ai.onsubmit=e=>{e.preventDefault();const d=new FormData(ai);
+ const ai=$('#uploadMeetingForm');if(ai)ai.onsubmit=e=>{e.preventDefault();const d=new FormData(ai);
   uploadFromText(String(d.get('notes')||''),{title:String(d.get('title')||'Leadership Meeting').trim(),
    date:d.get('date'),attendees:String(d.get('attendees')||'').split(',').map(x=>x.trim()).filter(Boolean)});render()};
  const nfile=$('#notesFileInput');if(nfile)nfile.onchange=()=>{const f=nfile.files[0];if(!f)return;const reader=new FileReader();
@@ -1417,7 +1621,23 @@ function bindPage(){
  const printS=$('#printSummaryBtn');if(printS)printS.onclick=()=>{const w=window.open('','_blank');
   if(w){w.document.write('<title>'+esc(lastUpload.title)+' Summary</title><pre style="font-family:Verdana,sans-serif;white-space:pre-wrap;line-height:1.5">'+esc(summaryText(lastUpload))+'</pre>');w.document.close();w.focus();w.print()}};
  const dlS=$('#downloadSummaryBtn');if(dlS)dlS.onclick=downloadSummary;
- const ss=$('#sermonSearch');if(ss)ss.oninput=()=>{$('#sermonList').innerHTML=sermonList(ss.value)};
+ const ss=$('#sermonSearch');if(ss)ss.oninput=()=>{sermonSearch=ss.value;$('#sermonList').innerHTML=sermonList(ss.value)};
+ const sermonFile=$('#sermonFileInput');if(sermonFile)sermonFile.onchange=()=>{const f=sermonFile.files[0];if(!f)return;const reader=new FileReader();
+  reader.onload=()=>{const box=$('#sermonNotesText');if(box)box.value=String(reader.result||'')};reader.readAsText(f)};
+ const sermonForm=$('#sermonNotesForm');if(sermonForm)sermonForm.onsubmit=e=>{e.preventDefault();const d=new FormData(sermonForm);
+  const sermon=parseSermonNotes(String(d.get('notes')||''),{title:String(d.get('title')||'').trim(),series:String(d.get('series')||'').trim(),
+   date:d.get('date'),scripture:String(d.get('scripture')||'').trim(),speaker:String(d.get('speaker')||'').trim()});
+  sermons.unshift(sermon);selectedSermonId=sermon.id;showSermonSummary=false;saveTest();render()};
+ const selectedSermon=sermons.find(x=>x.id===selectedSermonId);
+ const sermonMsg=text=>{const m=$('#sermonDocMsg');if(m){m.textContent=text;m.classList.remove('hidden')}};
+ const copySermon=$('#copySermonBtn');if(copySermon&&selectedSermon)copySermon.onclick=async()=>{try{await navigator.clipboard.writeText(sermonNotesText(selectedSermon,false))}catch(e){}sermonMsg('Sermon notes copied for distribution.')};
+ const printSermon=$('#printSermonBtn');if(printSermon&&selectedSermon)printSermon.onclick=()=>{const w=window.open('','_blank');
+  if(w){w.document.write('<title>'+esc(selectedSermon.title)+' Sermon Notes</title><pre style="font-family:Verdana,sans-serif;white-space:pre-wrap;line-height:1.55">'+esc(sermonNotesText(selectedSermon,false))+'</pre>');w.document.close();w.focus();w.print()}};
+ const downloadSermon=$('#downloadSermonBtn');if(downloadSermon&&selectedSermon)downloadSermon.onclick=()=>downloadSermonNotes(selectedSermon,false);
+ const copySermonSummary=$('#copySermonSummaryBtn');if(copySermonSummary&&selectedSermon)copySermonSummary.onclick=async()=>{try{await navigator.clipboard.writeText(sermonNotesText(selectedSermon,true))}catch(e){}sermonMsg('Summary bullets copied for distribution.')};
+ const printSermonSummary=$('#printSermonSummaryBtn');if(printSermonSummary&&selectedSermon)printSermonSummary.onclick=()=>{const w=window.open('','_blank');
+  if(w){w.document.write('<title>'+esc(selectedSermon.title)+' Summary</title><pre style="font-family:Verdana,sans-serif;white-space:pre-wrap;line-height:1.55">'+esc(sermonNotesText(selectedSermon,true))+'</pre>');w.document.close();w.focus();w.print()}};
+ const downloadSermonSummary=$('#downloadSermonSummaryBtn');if(downloadSermonSummary&&selectedSermon)downloadSermonSummary.onclick=()=>downloadSermonNotes(selectedSermon,true);
  const ns=$('#noteSearch');if(ns)ns.oninput=()=>{noteSearch=ns.value;$('#noteList').innerHTML=noteList(ns.value)};
  const tsearch=$('#transcriptSearch');if(tsearch)tsearch.oninput=()=>{transcriptSearch=tsearch.value;const pos=tsearch.selectionStart;render();const n=$('#transcriptSearch');if(n){n.focus();n.setSelectionRange(pos,pos)}};
  const tform=$('#transcriptForm');if(tform)tform.onsubmit=e=>{e.preventDefault();const d=new FormData(tform);
@@ -1469,23 +1689,25 @@ document.addEventListener('click',e=>{
  if(a==='profile')openProfile(el.dataset.id);
  if(a==='taskDetail')openTaskDetail(el.dataset.id);
  if(a==='closeModal')$('#modalRoot').innerHTML='';
- if(a==='sermon')alert('Demo sermon player: '+el.dataset.title);
+ if(a==='openSermon'){selectedSermonId=el.dataset.id;showSermonSummary=false;currentPage='Sermons';render()}
+ if(a==='sermonSummary'){selectedSermonId=el.dataset.id;showSermonSummary=true;currentPage='Sermons';render()}
+ if(a==='backSermons'){selectedSermonId=null;showSermonSummary=false;render()}
  if(a==='openNote'){selectedNoteId=el.dataset.id;transcriptSearch='';render()}
  if(a==='backNotes'){selectedNoteId=null;transcriptSearch='';render()}
- if(a==='aiFromTranscript'){const n=notes.find(x=>x.id===el.dataset.id);if(n){lastUpload=n;showSummary=false;showTaskReview=false;
+ if(a==='uploadFromTranscript'){const n=notes.find(x=>x.id===el.dataset.id);if(n){lastUpload=n;showSummary=false;showTaskReview=false;
   suggestions=extractActions(n).map(a=>{const parsed=parseNotes(a.text)[0]||{};return {...parsed,source:a.speaker+(a.time?' at '+a.time:'')+': '+a.text}});
   currentPage='Upload meeting notes';render()}}
  if(a==='addSuggestion'){const s=suggestions.splice(Number(el.dataset.index),1)[0];tasks.unshift({id:Date.now(),...s});render()}
  if(a==='dismissSuggestion'){suggestions.splice(Number(el.dataset.index),1);render()}
  if(a==='addAllSuggestions'){suggestions.forEach(s=>tasks.unshift({id:Date.now()+Math.random(),...s}));suggestions=[];currentPage='Tasks';taskFilter='All';render()}
  if(a==='automation'){const i=Number(el.dataset.index);automations[i].on=!automations[i].on;render()}
- if(a==='backToSample'){if(confirm('Switch back to the sample demo? Your test workspace stays saved in this browser.')){applyWorkspace(JSON.parse(JSON.stringify(sampleSnapshot)),'sample');try{const custom=JSON.parse(localStorage.getItem(NOTES_KEY)||'[]');if(Array.isArray(custom))notes=[...custom.map(normalizeNote),...notes]}catch(e){}currentPage='Dashboard';render()}}
+ if(a==='backToSample'){if(confirm('Switch back to the sample demo? Your test workspace stays saved in this browser.')){applyWorkspace(JSON.parse(JSON.stringify(sampleSnapshot)),'sample');try{const custom=JSON.parse(localStorage.getItem(NOTES_KEY)||'[]');if(Array.isArray(custom))notes=[...custom.map(normalizeNote),...notes];const customSermons=JSON.parse(localStorage.getItem(SERMONS_KEY)||'[]');if(Array.isArray(customSermons))sermons=[...customSermons.map(normalizeSermon),...sermons]}catch(e){}currentPage='Dashboard';render()}}
  if(a==='resetTest'){if(confirm('Reset the test workspace? This clears your test team, tasks, and notes from this browser.')){try{localStorage.removeItem(TEST_KEY)}catch(e){}applyWorkspace(JSON.parse(JSON.stringify(sampleSnapshot)),'sample');currentPage='Try it with your team';render()}}
  if(a==='permission'){const cap=el.dataset.cap,role=el.dataset.role;permissions[cap][role]=permissions[cap][role]?0:1;render()}
 });
 try{const saved=JSON.parse(localStorage.getItem(TEST_KEY)||'null');
  if(saved&&saved.churchName&&Array.isArray(saved.users)&&saved.users.length)applyWorkspace(saved,'test');
- else{const custom=JSON.parse(localStorage.getItem(NOTES_KEY)||'[]');if(Array.isArray(custom)&&custom.length)notes=[...custom.map(normalizeNote),...notes];
+ else{const custom=JSON.parse(localStorage.getItem(NOTES_KEY)||'[]');if(Array.isArray(custom)&&custom.length)notes=[...custom.map(normalizeNote),...notes];const customSermons=JSON.parse(localStorage.getItem(SERMONS_KEY)||'[]');if(Array.isArray(customSermons)&&customSermons.length)sermons=[...customSermons.map(normalizeSermon),...sermons];
   const dueSaved=JSON.parse(localStorage.getItem(TASKS_KEY)||'[]');
   if(Array.isArray(dueSaved))dueSaved.forEach(saved=>{const t=tasks.find(x=>String(x.id)===String(saved.id)&&x.title===saved.title);
    if(t){t.due=saved.due;t.history=saved.history||[]}})}
