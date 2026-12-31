@@ -1148,13 +1148,8 @@ function highlight(text,q){
  const pattern=q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  return safe.replace(new RegExp('('+pattern+')','ig'),'<mark>$1</mark>');
 }
-function saveTest(){
- try{
-  if(workspaceMode==='test')localStorage.setItem(TEST_KEY,JSON.stringify({churchName,departments,users,tasks,projects,sermons,notes,meetings}));
-  else{localStorage.setItem(NOTES_KEY,JSON.stringify(notes.filter(n=>n.custom)));localStorage.setItem(SERMONS_KEY,JSON.stringify(sermons.filter(x=>x.custom)));
-   localStorage.setItem(TASKS_KEY,JSON.stringify(tasks.map(t=>({id:t.id,title:t.title,due:t.due,history:t.history||[]}))));}
- }catch(e){}
-}
+// Nothing is saved: everything a visitor adds clears when the window closes.
+function saveTest(){}
 function applyWorkspace(data,mode){
  workspaceMode=mode;churchName=data.churchName||'Your Church';departments=data.departments||departments;
  users=data.users||[];tasks=data.tasks||[];projects=data.projects||[];sermons=(data.sermons||[]).map(normalizeSermon);notes=(data.notes||[]).map(normalizeNote);meetings=data.meetings||[];suggestions=[];selectedNoteId=null;transcriptSearch='';selectedSermonId=null;showSermonSummary=false;
@@ -1174,11 +1169,11 @@ function personCell(id){const u=user(id);return `<span class="person"><span clas
 function renderChrome(){
  const me=currentPerson();
  $('#viewName').textContent=viewDefs[currentView].label;
- $('#viewDetail').textContent=(me?me.name+', '+me.title:'')+' | '+churchName+' | '+(workspaceMode==='test'?'Test workspace':'Sample workspace');
- document.title=churchName+' Leadership OS '+(workspaceMode==='test'?'Test Workspace':'Demo');
- const foot=$('#footerText');if(foot)foot.textContent=workspaceMode==='test'?churchName+' test workspace. Your entries stay in this browser until you export them.':'Grace Community Church sample demo. All people and records are fictional.';
+ $('#viewDetail').textContent=(me?me.name+', '+me.title:'')+' | '+churchName+' | '+(workspaceMode==='test'?'Your team':'Sample workspace');
+ document.title=churchName+' Leadership OS '+(workspaceMode==='test'?'':'Demo');
+ const foot=$('#footerText');if(foot)foot.textContent=workspaceMode==='test'?churchName+' workspace. Everything you add clears when you close this window.':'Grace Community Church sample demo. All people and records are fictional.';
  $('#demoTabs').innerHTML='<span>Demo, switch view</span>'+Object.keys(viewDefs).map(v=>`<button class="tab ${v===currentView?'active':''}" data-action="view" data-view="${v}">${v}</button>`).join('');
- $('#mainNav').innerHTML=viewDefs[currentView].nav.map(p=>`<button class="navbtn ${p===currentPage?'active':''}" data-action="page" data-page="${p}">${p}</button>`).join('');
+ $('#mainNav').innerHTML=viewDefs[currentView].nav.map(p=>`<button class="navbtn ${p===currentPage||(p==='Admin'&&currentPage==='Your team and data')?'active':''}" data-action="page" data-page="${p}">${p}</button>`).join('');
 }
 function widget(id,label,value,filter){if(hiddenWidgets.has(id))return '';return `<button class="widget" data-action="stat" data-filter="${filter}"><b>${value}</b><span>${label}</span></button>`}
 
@@ -1357,7 +1352,7 @@ function parseNotes(text){
 function peoplePage(){
  const people=scopedPeople(),depts=[...new Set(people.map(u=>u.dept))];
  return `<section class="panel"><p class="eyebrow">People</p><h1>Org chart</h1><p class="lede">Hover a photo for name and title. Select a person to open the profile and book a meeting.</p>
- ${users[0]?`<div class="notice"><strong>${esc((users.find(u=>u.role==='Pastor')||users[0]).name)}</strong>, ${esc((users.find(u=>u.role==='Pastor')||users[0]).title)}, leads the leadership team. Department leads report through the Executive Assistant for weekly follow-up.</div>`:'<div class="notice">No people yet. Add your team in Try it with your team.</div>'}
+ ${users[0]?`<div class="notice"><strong>${esc((users.find(u=>u.role==='Pastor')||users[0]).name)}</strong>, ${esc((users.find(u=>u.role==='Pastor')||users[0]).title)}, leads the leadership team. Department leads report through the Executive Assistant for weekly follow-up.</div>`:'<div class="notice">No people yet. Add your team under Admin.</div>'}
  <div class="org">${depts.map(d=>`<section class="dept"><h3>${esc(d)}</h3>${people.filter(u=>u.dept===d).map(u=>`<button class="member" data-action="profile" data-id="${u.id}"><span class="avatar" tabindex="0" data-tip="${esc(u.name)}, ${esc(u.title)}">${initials(u.name)}</span><span><strong>${esc(u.name)}</strong><br><span class="meta">${esc(u.title)}</span></span></button>`).join('')}</section>`).join('')}</div></section>`;
 }
 function sermonsPage(){
@@ -1367,7 +1362,7 @@ function sermonsPage(){
  <p class="lede">Open any sermon for full notes with outline, scripture references, application, closing, and discussion questions. Search runs across the notes text.</p>
  <div class="toolbar"><input id="sermonSearch" placeholder="Search sermon notes" value="${esc(sermonSearch)}"></div><div id="sermonList">${sermonList(sermonSearch)}</div></section>
  <section class="panel"><p class="eyebrow">Add notes</p><h2>Upload sermon notes</h2>
- <p class="lede">Paste sermon notes with title, scripture, numbered main points, application, closing, and discussion questions. The system reads the structure, saves the notes to this library, and keeps them searchable in this browser.</p>
+ <p class="lede">Paste sermon notes with title, scripture, numbered main points, application, closing, and discussion questions. The system reads the structure, saves the notes to this library, and keeps them searchable until you close this window.</p>
  <form id="sermonNotesForm" class="formgrid">
  <div class="field"><label>Title</label><input name="title" placeholder="Grace for the Road Ahead"></div>
  <div class="field"><label>Series</label><input name="series" placeholder="New Beginnings"></div>
@@ -1425,7 +1420,7 @@ function notesPage(){
  <div class="toolbar"><input id="noteSearch" placeholder="Search all transcripts" value="${esc(noteSearch)}"></div>
  <div id="noteList">${noteList(noteSearch)}</div></section>
  <section class="panel"><h2>Paste a transcript</h2>
- <p class="lede">Paste a full transcript with speaker labels and timestamps when you have them. The system reads the speakers, saves the transcript to this library, and keeps it searchable in this browser.</p>
+ <p class="lede">Paste a full transcript with speaker labels and timestamps when you have them. The system reads the speakers, saves the transcript to this library, and keeps it searchable until you close this window.</p>
  <form id="transcriptForm" class="formgrid">
  <div class="field"><label>Title</label><input name="title" required placeholder="Leadership Meeting"></div>
  <div class="field"><label>Date</label><input type="date" name="date" required value="2027-01-11"></div>
@@ -1481,6 +1476,7 @@ function adminPage(){
  <table><thead><tr><th>Capability</th>${roles.map(r=>`<th>${r}</th>`).join('')}</tr></thead><tbody>
  ${Object.keys(permissions).map(cap=>`<tr><td>${esc(cap)}</td>${roles.map(r=>`<td><button class="switch ${permissions[cap][r]?'on':''}" data-action="permission" data-cap="${esc(cap)}" data-role="${r}" aria-label="${esc(cap)} for ${r}"></button></td>`).join('')}</tr>`).join('')}
  </tbody></table></section>
+ <section class="panel"><h2>Build your team and data</h2><p class="lede">${workspaceMode==='test'?'You are using your own team. Everything you add clears when you close this window.':'Try the system with your own people, departments, and meeting notes. Everything you add clears when you close this window.'}</p><button class="btn" data-action="page" data-page="Your team and data">${workspaceMode==='test'?'Open your team and data':'Build your team'}</button></section>
  <section class="panel"><h2>Branding</h2><p><img src="logo.svg" alt="Grace Community Church logo" style="width:320px;max-width:100%;background:var(--paper);padding:8px;border:1px solid var(--line)"></p>
  <p class="meta">Church name: Grace Community Church | Tagline: Faith. Family. Community. | Palette: deep navy and warm gold.</p>
  <h2>Launch checklist</h2><ul><li>Custom domain: pending client setup</li><li>Favicon: added</li><li>Privacy policy: added</li><li>Terms and conditions: added</li><li>Sample data labeled</li></ul>
@@ -1497,13 +1493,13 @@ function personRowHtml(){
 }
 function tryPage(){
  if(workspaceMode==='test'){
-  return `<section class="panel try-card"><p class="eyebrow">Test your process</p><h1>Try it with your team</h1>
-  <p class="lede">You are in the ${esc(churchName)} test workspace. Your entries stay in this browser. Nothing is sent anywhere.</p>
-  <div class="toolbar"><button class="btn" data-action="backToSample">Switch back to sample demo</button>
-  <button class="btn" data-action="resetTest">Reset test workspace</button>
+  return `<section class="panel try-card"><p><button class="foot-link" data-action="page" data-page="Admin">Back to Admin</button></p><h1>Build your team and data</h1>
+  <p class="lede">You are working in ${esc(churchName)}. Nothing is sent anywhere, and everything you add clears when you close this window.</p>
+  <div class="toolbar"><button class="btn" data-action="backToSample">Back to Grace Community Church</button>
+  <button class="btn" data-action="resetTest">Start over</button>
   <button class="btn gold" id="exportSetupBtn">Export setup file</button>
   <label class="btn file-btn">Import setup file<input type="file" id="importSetupInput" accept="application/json,.json" hidden></label></div>
-  <p class="notice">Download the setup file when you are done testing. If you sign and pay, this information carries over into your live workspace, so your team, departments, and tasks do not have to be entered twice.</p>
+  <p class="notice">Want to keep your setup? Export the setup file before you close this window. If you sign and pay, this information carries over into your live workspace, so your team, departments, and tasks do not have to be entered twice.</p>
   <p id="tryMsg" class="notice hidden"></p></section>
   <section class="panel"><p class="eyebrow">Step 2</p><h2>Upload meeting notes</h2>
   <p class="lede">One action item per line works best. The system suggests tasks with owners, departments, and dates for your review.</p>
@@ -1516,8 +1512,8 @@ function tryPage(){
   <section class="panel"><h2>Your workspace so far</h2><p>${users.length} people | ${departments.length} departments | ${tasks.length} tasks | ${projects.length} projects</p>
   <div class="toolbar"><button class="btn" data-action="page" data-page="Dashboard">Open dashboard</button><button class="btn" data-action="page" data-page="People">Open org chart</button><button class="btn" data-action="page" data-page="Tasks">Open tasks</button></div></section>`;
  }
- return `<section class="panel try-card"><p class="eyebrow">Test your process</p><h1>Try it with your team</h1>
- <p class="lede">Clear the sample church and plug in your own team and meeting notes to test the system. Nothing is sent anywhere.</p>
+ return `<section class="panel try-card"><p><button class="foot-link" data-action="page" data-page="Admin">Back to Admin</button></p><h1>Build your team and data</h1>
+ <p class="lede">Replace the sample church with your own team and meeting notes. Nothing is sent anywhere, and everything you add clears when you close this window.</p>
  <form id="trySetupForm">
  <p class="eyebrow">Step 1</p><h2>Your church and departments</h2>
  <div class="formgrid">
@@ -1529,8 +1525,8 @@ function tryPage(){
  <p class="lede">Add the pastor, the executive assistant, and a few department leads. You can test with a small team.</p>
  <div id="peopleRows">${personRowHtml()}${personRowHtml()}${personRowHtml()}</div>
  <div class="toolbar"><button class="btn" type="button" id="addPersonRow">Add another person</button></div>
- <p class="notice">Starting clears the sample church from this browser session. You can switch back to the sample demo at any time. If you sign and pay, the information you enter here can carry over into your live workspace.</p>
- <div class="toolbar"><button class="btn gold" type="submit">Clear sample and start my test workspace</button>
+ <p class="notice">You can go back to the sample church at any time. If you sign and pay, the information you enter here can carry over into your live workspace.</p>
+ <div class="toolbar"><button class="btn gold" type="submit">Start with my team</button>
  <label class="btn file-btn">Import setup file<input type="file" id="importSetupInput" accept="application/json,.json" hidden></label></div>
  <p id="tryMsg" class="notice hidden"></p>
  </form></section>`;
@@ -1547,9 +1543,9 @@ function importSetup(file){
   try{
    const data=JSON.parse(reader.result);
    if(!data||!Array.isArray(data.users)||!data.churchName)throw new Error('bad file');
-   if(!confirm('Import this setup file and replace the current workspace in this browser?'))return;
+   if(!confirm('Import this setup file and replace what is here now?'))return;
    applyWorkspace({churchName:data.churchName,departments:data.departments||departments,users:data.users,tasks:data.tasks||[],projects:data.projects||[],sermons:[],notes:data.notes||[],meetings:data.meetings||[]},'test');
-   currentPage='Try it with your team';saveTest();render();
+   currentPage='Your team and data';saveTest();render();
   }catch(e){alert('That file could not be imported. Please choose a setup file exported from this demo.')}
  };
  reader.readAsText(file);
@@ -1633,7 +1629,7 @@ function downloadSummary(){
 }
 function render(){
  renderChrome();
- const pages={Dashboard:dashboard,Tasks:tasksPage,Projects:projectsPage,'Upload meeting notes':uploadMeetingPage,People:peoplePage,Sermons:sermonsPage,'Meeting Notes':notesPage,'Weekly Update':weeklyPage,Automations:automationsPage,Admin:adminPage,'Try it with your team':tryPage};
+ const pages={Dashboard:dashboard,Tasks:tasksPage,Projects:projectsPage,'Upload meeting notes':uploadMeetingPage,People:peoplePage,Sermons:sermonsPage,'Meeting Notes':notesPage,'Weekly Update':weeklyPage,Automations:automationsPage,Admin:adminPage,'Your team and data':tryPage};
  $('#app').innerHTML=(pages[currentPage]||dashboard)();
  bindPage();saveTest();
 }
@@ -1702,15 +1698,15 @@ function bindPage(){
  const ex=$('#exportBtn')||$('#exportBtn2');if(ex)ex.onclick=exportCsv;
  const addRow=$('#addPersonRow');if(addRow)addRow.onclick=()=>{$('#peopleRows').insertAdjacentHTML('beforeend',personRowHtml())};
  const setup=$('#trySetupForm');if(setup)setup.onsubmit=e=>{e.preventDefault();
-  if(!confirm('Clear the sample church and start your test workspace?'))return;
+  if(!confirm('Replace the sample church with your team? What you add clears when you close this window.'))return;
   const d=new FormData(setup);
   const depts=String(d.get('departments')).split(/\n+/).map(x=>x.trim()).filter(Boolean);
   const names=d.getAll('pname'),titles=d.getAll('ptitle'),pdepts=d.getAll('pdept'),roles=d.getAll('prole');
   const people=names.map((name,i)=>({name:String(name).trim(),title:String(titles[i]||'').trim(),dept:String(pdepts[i]||'').trim(),role:roles[i]})).filter(x=>x.name)
    .map((x,i)=>({id:i+1,name:x.name,title:x.title||x.role,dept:x.dept||depts[0]||'Administration',role:x.role,email:'',phone:''}));
-  if(!people.length){const m=$('#tryMsg');m.textContent='Add at least one person to start your test workspace.';m.classList.remove('hidden');return}
+  if(!people.length){const m=$('#tryMsg');m.textContent='Add at least one person to get started.';m.classList.remove('hidden');return}
   applyWorkspace({churchName:String(d.get('church')).trim(),departments:depts.length?depts:departments,users:people,tasks:[],projects:[],sermons:[],notes:[],meetings:[]},'test');
-  currentView='Admin';currentPage='Try it with your team';saveTest();render()};
+  currentView='Admin';currentPage='Your team and data';saveTest();render()};
  const expSetup=$('#exportSetupBtn');if(expSetup)expSetup.onclick=exportSetup;
  const imp=$('#importSetupInput');if(imp)imp.onchange=()=>{if(imp.files[0])importSetup(imp.files[0])};
  const copy=$('#copyWeekly');if(copy)copy.onclick=async()=>{const text=document.querySelector('main').innerText;try{await navigator.clipboard.writeText(text)}catch(e){}const m=$('#weeklyMsg');m.textContent='Weekly update copied for review.';m.classList.remove('hidden')};
@@ -1756,16 +1752,9 @@ document.addEventListener('click',e=>{
  if(a==='dismissSuggestion'){suggestions.splice(Number(el.dataset.index),1);render()}
  if(a==='addAllSuggestions'){suggestions.forEach(s=>tasks.unshift({id:Date.now()+Math.random(),...s}));suggestions=[];currentPage='Tasks';taskFilter='All';render()}
  if(a==='automation'){const i=Number(el.dataset.index);automations[i].on=!automations[i].on;render()}
- if(a==='backToSample'){if(confirm('Switch back to the sample demo? Your test workspace stays saved in this browser.')){applyWorkspace(JSON.parse(JSON.stringify(sampleSnapshot)),'sample');try{const custom=JSON.parse(localStorage.getItem(NOTES_KEY)||'[]');if(Array.isArray(custom))notes=[...custom.map(normalizeNote),...notes];const customSermons=JSON.parse(localStorage.getItem(SERMONS_KEY)||'[]');if(Array.isArray(customSermons))sermons=[...customSermons.map(normalizeSermon),...sermons]}catch(e){}currentPage='Dashboard';render()}}
- if(a==='resetTest'){if(confirm('Reset the test workspace? This clears your test team, tasks, and notes from this browser.')){try{localStorage.removeItem(TEST_KEY)}catch(e){}applyWorkspace(JSON.parse(JSON.stringify(sampleSnapshot)),'sample');currentPage='Try it with your team';render()}}
+ if(a==='backToSample'||a==='resetTest'){if(confirm(a==='resetTest'?'Start over? This clears your team, tasks, and notes.':'Go back to Grace Community Church? This clears your team, tasks, and notes.')){applyWorkspace(JSON.parse(JSON.stringify(sampleSnapshot)),'sample');currentPage=a==='resetTest'?'Your team and data':'Dashboard';render();window.scrollTo(0,0)}}
  if(a==='permission'){const cap=el.dataset.cap,role=el.dataset.role;permissions[cap][role]=permissions[cap][role]?0:1;render()}
 });
-try{const saved=JSON.parse(localStorage.getItem(TEST_KEY)||'null');
- if(saved&&saved.churchName&&Array.isArray(saved.users)&&saved.users.length)applyWorkspace(saved,'test');
- else{const custom=JSON.parse(localStorage.getItem(NOTES_KEY)||'[]');if(Array.isArray(custom)&&custom.length)notes=[...custom.map(normalizeNote),...notes];const customSermons=JSON.parse(localStorage.getItem(SERMONS_KEY)||'[]');if(Array.isArray(customSermons)&&customSermons.length)sermons=[...customSermons.map(normalizeSermon),...sermons];
-  const dueSaved=JSON.parse(localStorage.getItem(TASKS_KEY)||'[]');
-  if(Array.isArray(dueSaved))dueSaved.forEach(saved=>{const t=tasks.find(x=>String(x.id)===String(saved.id)&&x.title===saved.title);
-   if(t){t.due=saved.due;t.history=saved.history||[]}})}
-}catch(e){}
+try{[TEST_KEY,NOTES_KEY,SERMONS_KEY,TASKS_KEY].forEach(k=>localStorage.removeItem(k))}catch(e){}
 render();
 if(window.parent!==window)$('#exitDemo').hidden=false;
