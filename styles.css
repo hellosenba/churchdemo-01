@@ -41,11 +41,12 @@ table{width:100%;border-collapse:collapse;background:#fff}th,td{border-bottom:1p
 @media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static}.sidebar nav{display:flex;flex-wrap:wrap;gap:5px}.navbtn{width:auto}.grid{grid-template-columns:1fr 1fr}.grid2,.org{grid-template-columns:1fr}.topbar-inner{align-items:flex-start;flex-direction:column}.view-banner{text-align:left}table{display:block;overflow-x:auto}}
 @media(max-width:560px){.grid,.formgrid{grid-template-columns:1fr}.brand img{width:230px}}
 
-.try-tab{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:bold;margin-left:auto}
+.demo-tabs .try-tab{background:none;border-color:transparent;color:var(--muted);font-size:12px;padding:8px 2px;margin-left:auto;text-decoration:underline;text-underline-offset:3px}
+.demo-tabs .try-tab:hover,.demo-tabs .try-tab.active{color:var(--navy);border-color:transparent;background:none}
 .try-card{border-top:5px solid var(--gold)}
 .person-row{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:12px;margin-bottom:12px}
 .file-btn{display:inline-flex;align-items:center}
-@media(max-width:900px){.person-row{grid-template-columns:1fr 1fr}.try-tab{margin-left:0}}
+@media(max-width:900px){.person-row{grid-template-columns:1fr 1fr}.demo-tabs .try-tab{margin-left:0}}
 @media(max-width:560px){.person-row{grid-template-columns:1fr}}
 
 .transcript-doc{padding-top:16px}
@@ -73,3 +74,6 @@ mark{background:#f3dfae;color:inherit;padding:0 1px}
 .sermon-point{border-top:1px solid var(--soft);padding:12px 0 4px}
 .sermon-point h3{color:var(--navy);font-family:Georgia,'Times New Roman',serif;font-weight:normal;margin:0 0 5px}
 .sermon-doc li{margin:5px 0}
+
+.pick-new{margin-top:6px}
+.field.toolbar{margin:4px 0 0}

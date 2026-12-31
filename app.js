@@ -1058,7 +1058,7 @@ Pastor:{person:1,label:"Pastor's view",detail:'Pastor Micah Thompson, Senior Pas
 Finance:{person:4,label:'Finance view',detail:'Walter Hughes, Finance Lead',nav:['Dashboard','Tasks','Projects','Upload meeting notes','People','Sermons','Meeting Notes','Weekly Update','Try it with your team']},
 Member:{person:10,label:'Member view',detail:'Maya Ellis, Hospitality Team Member',nav:['Dashboard','Tasks','Projects','Upload meeting notes','People','Sermons','Try it with your team']}
 };
-let currentView='Admin',currentPage='Dashboard',taskFilter='All',taskSearch='',hiddenWidgets=new Set(),suggestions=[],meetings=[];
+let currentView='Admin',currentPage='Dashboard',taskFilter='All',taskSearch='',hiddenWidgets=new Set(),suggestions=[],meetings=[],taskFormOpen=false,projectFormOpen=false,flash='';
 let selectedNoteId=null,noteSearch='',transcriptSearch='';
 let selectedSermonId=null,sermonSearch='',showSermonSummary=false;
 let lastUpload=null,showSummary=false,showTaskReview=false;
@@ -1248,7 +1248,7 @@ function dashboard(){
  ].join('');
  return `<section class="panel try-card"><p class="eyebrow">Test your process</p><h2>Try it with your team</h2><p class="lede">Clear the sample church and plug in your own team and meeting notes to test the system. Nothing is sent anywhere.</p><button class="btn gold" data-action="page" data-page="Try it with your team">${workspaceMode==='test'?'Open your test workspace':'Start with your team'}</button></section><section class="panel"><p class="eyebrow">${esc(viewDefs[currentView].label)}</p><h1>Good morning.</h1><p class="lede">Here is the work that needs attention in your view. Select a number to open the matching tasks.</p>
  <div class="grid">${widgets}</div>
- <div class="toolbar"><button class="btn primary" data-action="page" data-page="Upload meeting notes">Upload meeting notes</button><button class="btn" data-action="page" data-page="Tasks">Create a task</button><button class="btn" id="customizeBtn">Customize widgets</button></div>
+ <div class="toolbar"><button class="btn primary" data-action="page" data-page="Upload meeting notes">Upload meeting notes</button><button class="btn" data-action="newTask">Create a task</button><button class="btn" id="customizeBtn">Customize widgets</button></div>
  <div id="customizeBox" class="hidden notice"><strong>Show widgets</strong>${[['open','Open tasks'],['decision','Needs a decision'],['approval','Waiting for approval'],['complete','Complete']].map(w=>`<label class="checkrow"><input type="checkbox" class="widgetToggle" value="${w[0]}" ${hiddenWidgets.has(w[0])?'':'checked'}> ${w[1]}</label>`).join('')}</div>
  </section>
  <section class="panel"><h2>Needs attention</h2>${taskTable(attention.slice(0,6))}</section>
@@ -1259,28 +1259,64 @@ function taskTable(list){
  if(!list.length)return '<p class="lede">No tasks match this view.</p>';
  return `<table><thead><tr><th>Task</th><th>Owner</th><th>Department</th><th>Due</th><th>Status</th><th>Priority</th></tr></thead><tbody>${list.map(t=>`<tr><td><button class="task-link" data-action="taskDetail" data-id="${t.id}"><strong>${esc(t.title)}</strong></button><br><span class="meta">${esc(t.project||'No project')}</span></td><td>${personCell(t.owner)}</td><td>${esc(t.dept)}</td><td>${dueCell(t)}</td><td><span class="status"><span class="dot ${statusClass(t.status)}"></span>${esc(t.status)}</span></td><td>${esc(t.priority)}</td></tr>`).join('')}</tbody></table>`;
 }
+const priorities=['Normal','High','Urgent','Low'];
+const commonTasks=['Recruit greeters','Confirm usher roster','Schedule volunteers','Order supplies','Submit a budget request','Get a vendor quote','Plan an event','Prepare the bulletin','Follow up with visitors','Book a guest speaker'];
+const ADD='__add';
+// A dropdown whose last choice opens a box for adding something new.
+function pick(name,label,options,addLabel,selected,type){
+ return `<div class="field"><label for="f-${name}">${label}</label><select id="f-${name}" name="${name}" data-pick required>${selected===''?`<option value="" selected disabled>Choose one</option>`:''}${options.map(o=>`<option value="${esc(o.value)}" ${String(o.value)===String(selected)?'selected':''}>${esc(o.label)}</option>`).join('')}<option value="${ADD}">${addLabel}</option></select>
+ <input class="pick-new hidden" name="${name}_new" type="${type||'text'}" aria-label="${addLabel}" placeholder="${addLabel}" disabled></div>`;
+}
+const plain=list=>[...new Set(list)].map(x=>({value:x,label:x}));
+const picked=(d,name)=>d.get(name)===ADD?String(d.get(name+'_new')||'').trim():String(d.get(name)||'');
+function remember(list,value){const hit=list.find(x=>x.toLowerCase()===value.toLowerCase());if(hit)return hit;list.push(value);return value}
+function dueOptions(){
+ const iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+ const now=new Date(),plus=n=>{const x=new Date(now);x.setDate(x.getDate()+n);return x};
+ const show=x=>x.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+ const seen=new Set();
+ return [['Tomorrow',plus(1)],['This Friday',plus((5-now.getDay()+7)%7||7)],['This Sunday',plus((7-now.getDay())%7||7)],['In two weeks',plus(14)],['In one month',plus(30)]]
+  .filter(([,x])=>!seen.has(iso(x))&&seen.add(iso(x))).map(([l,x])=>({value:iso(x),label:l+', '+show(x)}));
+}
+const ownerOptions=()=>scopedPeople().map(u=>({value:u.id,label:u.name+', '+u.dept}));
+function ownerFrom(d,dept){
+ if(d.get('owner')!==ADD)return user(d.get('owner'));
+ const name=picked(d,'owner'),hit=users.find(u=>u.name.toLowerCase()===name.toLowerCase());if(hit)return hit;
+ const u={id:Math.max(0,...users.map(x=>x.id))+1,name,title:'New team member',dept,role:'Member',email:'',phone:''};users.push(u);return u;
+}
+function taskFormHtml(){
+ const me=scopedPeople()[0]||{},dept=me.dept||departments[0];
+ return `<section class="panel" id="taskFormPanel"><h1>Create a task</h1><p class="lede">Choose from each list, or pick the last option to add your own.</p><form id="taskForm" class="formgrid">
+ ${pick('title','Task',plain([...commonTasks,...tasks.map(t=>t.title)]),'Add a new task','')}
+ ${pick('project','Project',plain([...projects.map(p=>p.name),...tasks.map(t=>t.project)].filter(Boolean)),'Add a new project','')}
+ ${pick('owner','Owner',ownerOptions(),'Add a new person',me.id)}
+ ${pick('dept','Department',plain([...departments,...users.map(u=>u.dept)]),'Add a new department',dept)}
+ ${pick('due','Due date',dueOptions(),'Pick another date',dueOptions()[1].value,'date')}
+ ${pick('status','Status',plain(statuses),'Add a new status','Not Started')}
+ ${pick('priority','Priority',plain(priorities),'Add a new priority','Normal')}
+ <div class="field full toolbar"><button class="btn primary" type="submit">Create task</button><button class="btn" type="button" data-action="closeForms">Cancel</button></div></form></section>`;
+}
+function projectFormHtml(){
+ const me=scopedPeople()[0]||{},dept=me.dept||departments[0];
+ return `<section class="panel" id="projectFormPanel"><h1>Create a project</h1><p class="lede">Choose from each list, or pick the last option to add your own.</p><form id="projectForm" class="formgrid">
+ <div class="field"><label for="f-name">Project name</label><input id="f-name" name="name" required></div>
+ ${pick('owner','Owner',ownerOptions(),'Add a new person',me.id)}
+ ${pick('dept','Department',plain([...departments,...users.map(u=>u.dept)]),'Add a new department',dept)}
+ ${pick('due','Due date',dueOptions(),'Pick another date',dueOptions().slice(-1)[0].value,'date')}
+ <div class="field full toolbar"><button class="btn primary" type="submit">Create project</button><button class="btn" type="button" data-action="closeForms">Cancel</button></div></form></section>`;
+}
+const flashHtml=()=>{const m=flash;flash='';return m?`<p class="notice" role="status">${esc(m)}</p>`:''};
 function tasksPage(){
  let list=scopedTasks().filter(t=>(taskFilter==='All'||t.status===taskFilter)&&(t.title+' '+t.dept+' '+user(t.owner).name).toLowerCase().includes(taskSearch.toLowerCase()));
- return `<section class="panel"><p class="eyebrow">Tasks</p><h1>Tasks</h1><p class="lede">Every task has one owner, one department, and one due date. Due dates are editable in this view where your role allows: Admin and Executive Assistant can edit any task, Finance can edit Finance tasks, and members can edit their own tasks.</p>
- <div class="toolbar"><input id="taskSearch" placeholder="Search tasks" value="${esc(taskSearch)}"><select id="taskFilter"><option>All</option>${statuses.map(s=>`<option ${s===taskFilter?'selected':''}>${s}</option>`).join('')}</select>
+ return `${flashHtml()}${taskFormOpen?taskFormHtml():''}<section class="panel"><p class="eyebrow">Tasks</p><h1>Tasks</h1><p class="lede">Every task has one owner, one department, and one due date. Due dates are editable in this view where your role allows: Admin and Executive Assistant can edit any task, Finance can edit Finance tasks, and members can edit their own tasks.</p>
+ <div class="toolbar">${taskFormOpen?'':'<button class="btn primary" data-action="newTask">Create a task</button>'}<input id="taskSearch" placeholder="Search tasks" value="${esc(taskSearch)}"><select id="taskFilter"><option>All</option>${statuses.map(s=>`<option ${s===taskFilter?'selected':''}>${s}</option>`).join('')}</select>
  ${['Admin','Executive Assistant'].includes(currentView)?'<button class="btn" id="exportBtn">Export tasks CSV</button>':''}</div>
- ${taskTable(list)}</section>
- <section class="panel"><h2>Create a task</h2><form id="taskForm" class="formgrid">
- <div class="field full"><label>Task title</label><input name="title" required placeholder="Confirm Sunday greeter roster"></div>
- <div class="field"><label>Owner</label><select name="owner">${scopedPeople().map(u=>`<option value="${u.id}">${esc(u.name)}, ${esc(u.dept)}</option>`).join('')}</select></div>
- <div class="field"><label>Due date</label><input type="date" name="due" required value="2027-01-15"></div>
- <div class="field"><label>Status</label><select name="status">${statuses.map(s=>`<option>${s}</option>`).join('')}</select></div>
- <div class="field"><label>Priority</label><select name="priority"><option>Normal</option><option>High</option><option>Urgent</option><option>Low</option></select></div>
- <div class="field"><label>Project</label><input name="project" placeholder="Sunday Welcome"></div>
- <div class="field"><label>&nbsp;</label><button class="btn primary" type="submit">Create task</button></div></form><p id="taskMsg" class="notice hidden"></p></section>`;
+ ${taskTable(list)}</section>`;
 }
 function projectsPage(){
  const me=currentPerson()||{};const visible=projects.filter(p=>['Finance','Member'].includes(currentView)?p.dept===me.dept:true);
- return `<section class="panel"><p class="eyebrow">Projects</p><h1>Projects</h1><p class="lede">Projects group related tasks and show progress from the work underneath.</p>
- <div class="grid2">${visible.map(p=>{const pt=tasks.filter(t=>t.project===p.name),done=pt.filter(t=>t.status==='Complete').length,pct=pt.length?Math.round(done/pt.length*100):0;return `<article class="card"><h3>${esc(p.name)}</h3><p class="meta">${esc(p.dept)} | Due ${esc(p.due)} | ${done} of ${pt.length} tasks complete</p><div class="progress"><i style="width:${pct}%"></i></div>${personCell(p.owner)}</article>`}).join('')}</div></section>
- <section class="panel"><h2>Create a project</h2><form id="projectForm" class="formgrid"><div class="field"><label>Project name</label><input name="name" required></div>
- <div class="field"><label>Owner</label><select name="owner">${scopedPeople().map(u=>`<option value="${u.id}">${esc(u.name)}, ${esc(u.dept)}</option>`).join('')}</select></div>
- <div class="field"><label>Due date</label><input type="date" name="due" required value="2027-02-01"></div><div class="field"><label>&nbsp;</label><button class="btn primary">Create project</button></div></form><p id="projectMsg" class="notice hidden"></p></section>`;
+ return `${flashHtml()}${projectFormOpen?projectFormHtml():''}<section class="panel"><p class="eyebrow">Projects</p><h1>Projects</h1><p class="lede">Projects group related tasks and show progress from the work underneath.</p>${projectFormOpen?'':'<div class="toolbar"><button class="btn primary" data-action="newProject">Create a project</button></div>'}
+ <div class="grid2">${visible.map(p=>{const pt=tasks.filter(t=>t.project===p.name),done=pt.filter(t=>t.status==='Complete').length,pct=pt.length?Math.round(done/pt.length*100):0;return `<article class="card"><h3>${esc(p.name)}</h3><p class="meta">${esc(p.dept)} | Due ${esc(p.due)} | ${done} of ${pt.length} tasks complete</p><div class="progress"><i style="width:${pct}%"></i></div>${personCell(p.owner)}</article>`}).join('')}</div></section>`;
 }
 function uploadMeetingPage(){
  return `<section class="panel"><p class="eyebrow">Upload meeting notes</p><h1>Upload meeting notes.</h1>
@@ -1607,8 +1643,23 @@ function bindPage(){
  document.querySelectorAll('.widgetToggle').forEach(x=>x.onchange=()=>{x.checked?hiddenWidgets.delete(x.value):hiddenWidgets.add(x.value);render()});
  const ts=$('#taskSearch');if(ts)ts.oninput=()=>{taskSearch=ts.value;const pos=ts.selectionStart;render();const n=$('#taskSearch');n.focus();n.setSelectionRange(pos,pos)};
  const tf=$('#taskFilter');if(tf)tf.onchange=()=>{taskFilter=tf.value;render()};
- const form=$('#taskForm');if(form)form.onsubmit=e=>{e.preventDefault();const d=new FormData(form),owner=user(d.get('owner'));tasks.unshift({id:Date.now(),title:d.get('title'),owner:owner.id,dept:owner.dept,due:d.get('due'),status:d.get('status'),priority:d.get('priority'),project:d.get('project')||'General'});render();const m=$('#taskMsg');m.textContent='Task created and confirmation queued for '+owner.name+'.';m.classList.remove('hidden')};
- const pf=$('#projectForm');if(pf)pf.onsubmit=e=>{e.preventDefault();const d=new FormData(pf),owner=user(d.get('owner'));projects.unshift({name:d.get('name'),owner:owner.id,dept:owner.dept,due:d.get('due')});render();const m=$('#projectMsg');m.textContent='Project created for '+owner.dept+'.';m.classList.remove('hidden')};
+ document.querySelectorAll('[data-pick]').forEach(sel=>sel.onchange=()=>{
+  const box=sel.parentElement.querySelector('.pick-new'),on=sel.value===ADD;
+  box.classList.toggle('hidden',!on);box.disabled=!on;box.required=on;if(on)box.focus();
+  if(sel.name==='owner'&&!on){const dep=sel.form.querySelector('[name="dept"]');if(dep){dep.value=user(sel.value).dept;dep.onchange()}}
+ });
+ const form=$('#taskForm');if(form)form.onsubmit=e=>{e.preventDefault();const d=new FormData(form);
+  if(['title','project','owner','dept','due','status','priority'].some(k=>!picked(d,k)))return;
+  const dept=remember(departments,picked(d,'dept')),owner=ownerFrom(d,dept),project=picked(d,'project'),title=picked(d,'title');
+  if(d.get('project')===ADD&&!projects.some(p=>p.name.toLowerCase()===project.toLowerCase()))projects.unshift({name:project,owner:owner.id,dept,due:picked(d,'due')});
+  if(d.get('title')===ADD)remember(commonTasks,title);
+  tasks.unshift({id:Date.now(),title,owner:owner.id,dept,due:picked(d,'due'),status:remember(statuses,picked(d,'status')),priority:remember(priorities,picked(d,'priority')),project});
+  taskFormOpen=false;taskFilter='All';taskSearch='';flash='Task created and confirmation queued for '+owner.name+'.';render();window.scrollTo(0,0)};
+ const pf=$('#projectForm');if(pf)pf.onsubmit=e=>{e.preventDefault();const d=new FormData(pf);
+  if(!String(d.get('name')).trim()||['owner','dept','due'].some(k=>!picked(d,k)))return;
+  const dept=remember(departments,picked(d,'dept')),owner=ownerFrom(d,dept);
+  projects.unshift({name:String(d.get('name')).trim(),owner:owner.id,dept,due:picked(d,'due')});
+  projectFormOpen=false;flash='Project created for '+dept+'.';render();window.scrollTo(0,0)};
  const ai=$('#uploadMeetingForm');if(ai)ai.onsubmit=e=>{e.preventDefault();const d=new FormData(ai);
   uploadFromText(String(d.get('notes')||''),{title:String(d.get('title')||'Leadership Meeting').trim(),
    date:d.get('date'),attendees:String(d.get('attendees')||'').split(',').map(x=>x.trim()).filter(Boolean)});render()};
@@ -1683,7 +1734,10 @@ function openProfile(id){
 }
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-action]');if(!el)return;const a=el.dataset.action;
+ if(a==='page'||a==='view'||a==='stat')taskFormOpen=projectFormOpen=false;
  if(a==='view'){currentView=el.dataset.view;if(!viewDefs[currentView].nav.includes(currentPage))currentPage='Dashboard';render()}
+ if(a==='newTask'||a==='newProject'){taskFormOpen=a==='newTask';projectFormOpen=a==='newProject';currentPage=taskFormOpen?'Tasks':'Projects';render();if(innerWidth<=900)$('#app').scrollIntoView();else window.scrollTo(0,0);const f=document.querySelector('#app form select, #app form input');if(f)f.focus({preventScroll:true});return}
+ if(a==='closeForms'){taskFormOpen=projectFormOpen=false;render();return}
  if(a==='page'){currentPage=el.dataset.page;render()}
  if(a==='stat'){taskFilter=el.dataset.filter;currentPage='Tasks';render()}
  if(a==='profile')openProfile(el.dataset.id);
