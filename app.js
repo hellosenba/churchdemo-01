@@ -1246,14 +1246,15 @@ function dashboard(){
   widget('approval','Waiting for approval',list.filter(t=>t.status==='Waiting for approval').length,'Waiting for approval'),
   widget('complete','Complete',list.filter(t=>t.status==='Complete').length,'Complete')
  ].join('');
- return `<section class="panel try-card"><p class="eyebrow">Test your process</p><h2>Try it with your team</h2><p class="lede">Clear the sample church and plug in your own team and meeting notes to test the system. Nothing is sent anywhere.</p><button class="btn gold" data-action="page" data-page="Try it with your team">${workspaceMode==='test'?'Open your test workspace':'Start with your team'}</button></section><section class="panel"><p class="eyebrow">${esc(viewDefs[currentView].label)}</p><h1>Good morning.</h1><p class="lede">Here is the work that needs attention in your view. Select a number to open the matching tasks.</p>
+ return `<section class="panel"><p class="eyebrow">${esc(viewDefs[currentView].label)}</p><h1>Good morning.</h1><p class="lede">Here is the work that needs attention in your view. Select a number to open the matching tasks.</p>
  <div class="grid">${widgets}</div>
  <div class="toolbar"><button class="btn primary" data-action="page" data-page="Upload meeting notes">Upload meeting notes</button><button class="btn" data-action="newTask">Create a task</button><button class="btn" id="customizeBtn">Customize widgets</button></div>
  <div id="customizeBox" class="hidden notice"><strong>Show widgets</strong>${[['open','Open tasks'],['decision','Needs a decision'],['approval','Waiting for approval'],['complete','Complete']].map(w=>`<label class="checkrow"><input type="checkbox" class="widgetToggle" value="${w[0]}" ${hiddenWidgets.has(w[0])?'':'checked'}> ${w[1]}</label>`).join('')}</div>
  </section>
  <section class="panel"><h2>Needs attention</h2>${taskTable(attention.slice(0,6))}</section>
  <section class="grid2"><div class="panel"><h2>Latest sermon</h2>${sermons[0]?`<p><strong>${esc(sermons[0].title)}</strong></p><p class="meta">${esc(sermons[0].series)} | ${esc(sermons[0].scripture)} | ${esc(sermons[0].date)}</p>`:'<p class="lede">No sermons in this workspace yet.</p>'}<button class="btn" data-action="page" data-page="Sermons">Open sermon notes</button></div>
- <div class="panel"><h2>Upcoming meetings</h2>${meetings.length?meetings.map(m=>`<p><strong>${esc(m.topic)}</strong><br><span class="meta">With ${esc(user(m.with).name)} | ${esc(m.when)}</span></p>`).join(''):'<p class="lede">No meetings booked in this demo session. Open a profile to book one.</p>'}</div></section>`;
+ <div class="panel"><h2>Upcoming meetings</h2>${meetings.length?meetings.map(m=>`<p><strong>${esc(m.topic)}</strong><br><span class="meta">With ${esc(user(m.with).name)} | ${esc(m.when)}</span></p>`).join(''):'<p class="lede">No meetings booked in this demo session. Open a profile to book one.</p>'}</div></section>
+ <p class="meta">Want to test this with your own people? <button class="task-link try-link" data-action="page" data-page="Try it with your team">${workspaceMode==='test'?'Open your test workspace':'Try it with your team'}</button></p>`;
 }
 function taskTable(list){
  if(!list.length)return '<p class="lede">No tasks match this view.</p>';
