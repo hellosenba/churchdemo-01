@@ -10,21 +10,34 @@ const nextWeekday=d=>{const x=new Date();x.setDate(x.getDate()+((d-x.getDay()+7)
 const stamp=()=>new Date().toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 const repeats=['Does not repeat','Every week','Every two weeks','Every month'];
 const FILE_LIMIT=5*1024*1024;
-let calMonth=null,showPublicForm=false,assignRequest=null,financeForm='';
+let calMonth=null,showPublicForm=false,assignRequest=null,financeForm='',finTab='Overview',finMonth='';
+const expenseCategories=['Supplies','Utilities','Repairs','Events','Printing','Food and supplies','Equipment','Insurance','Missions support','Professional services','Care for a family in need'];
 
+function sampleOfferings(){
+ // Sunday, then in person and online for each fund.
+ const weeks=[['2026-11-01',6120,4380,900,640,1400,900,420,210],['2026-11-08',5875,4410,720,580,1250,860,380,260],['2026-11-15',6340,4625,810,610,1500,940,450,190],['2026-11-22',7210,5180,1240,760,1720,1080,690,340],['2026-11-29',4980,4720,640,590,1100,870,310,280],['2026-12-06',6455,4790,880,650,1380,910,430,240],['2026-12-13',6690,4935,930,720,1450,980,470,260],['2026-12-20',8240,5860,1360,890,1900,1240,720,410],['2026-12-27',5180,4960,760,620,1180,890,360,270]];
+ const out=[];let id=1;
+ weeks.forEach(([date,...n])=>['General Fund','Missions Fund','Building Fund','Benevolence Fund'].forEach((fund,i)=>out.push({id:id++,date,fund,inPerson:n[i*2],online:n[i*2+1]})));
+ [['2026-11-22',820,430],['2026-12-20',1540,960]].forEach(([date,a,b])=>out.push({id:id++,date,fund:'Youth Fund',inPerson:a,online:b}));
+ return out;
+}
+function sampleExpenses(){
+ return [['2026-11-03','Administration','General Fund','Office supplies','Office supply order',640],['2026-11-05','Facilities','Building Fund','Utilities','Electric, water and gas',3150],['2026-11-10','Administration','General Fund','Insurance','Property and liability premium',4200],['2026-11-12','Worship','General Fund','Equipment','Microphones and cables',1850],['2026-11-14','Hospitality','General Fund','Food and supplies','Coffee and welcome table',925],['2026-11-17','Communications','General Fund','Printing','Bulletins and mailers',1450],['2026-11-19','Outreach','Missions Fund','Missions support','Partner support, November',2400],['2026-11-21','Youth','Youth Fund','Events','Fall youth night',1650],['2026-11-24','Finance','General Fund','Professional services','Bookkeeping, November',550],
+  ['2026-12-03','Facilities','Building Fund','Utilities','Electric, water and gas',3480],['2026-12-04','Facilities','Building Fund','Repairs','Roof repair, east wing',5770],['2026-12-08','Worship','General Fund','Events','Christmas program',2250],['2026-12-10','Communications','General Fund','Printing','Christmas invitations',2200],['2026-12-12','Hospitality','General Fund','Food and supplies','Christmas dinner supplies',1950],['2026-12-15','Outreach','Missions Fund','Missions support','Partner support, December',2400],['2026-12-16','Outreach','Missions Fund','Supplies','Winter coat drive',1400],['2026-12-17','Administration','General Fund','Software and subscriptions','Annual renewals',4360],['2026-12-18','Youth','Youth Fund','Events','Winter retreat deposit',2250],['2026-12-22','Finance','General Fund','Professional services','Bookkeeping, December',550]]
+  .map(([date,dept,fund,category,note,amount],i)=>({id:i+1,date,dept,fund,category,note,amount}));
+}
 function resetOps(mode){
  const sample=mode==='sample';
- calMonth=null;showPublicForm=false;assignRequest=null;financeForm='';
+ calMonth=null;showPublicForm=false;assignRequest=null;financeForm='';finTab='Overview';finMonth='';
  ops={
   sending:sample,log:[],audit:[],invites:[],muted:new Set(),
-  funds:sample?[
-   {name:'General Fund',received:186000},{name:'Missions Fund',received:42000},{name:'Building Fund',received:68000},
-   {name:'Benevolence Fund',received:18500},{name:'Youth Fund',received:14000}]:[],
+  funds:sample?[{name:'General Fund',opening:84350},{name:'Missions Fund',opening:28600},{name:'Building Fund',opening:47200},{name:'Benevolence Fund',opening:13800},{name:'Youth Fund',opening:10250}]:[],
+  offerings:sample?sampleOfferings():[],expenses:sample?sampleExpenses():[],
   budgets:sample?[
-   {dept:'Administration',fund:'General Fund',amount:38000,spent:9200},{dept:'Facilities',fund:'Building Fund',amount:31000,spent:12400},
-   {dept:'Worship',fund:'General Fund',amount:17500,spent:4100},{dept:'Communications',fund:'General Fund',amount:12000,spent:3650},
-   {dept:'Hospitality',fund:'General Fund',amount:9000,spent:2875},{dept:'Youth',fund:'Youth Fund',amount:8500,spent:3900},
-   {dept:'Outreach',fund:'Missions Fund',amount:21000,spent:6200},{dept:'Finance',fund:'General Fund',amount:6000,spent:1100}]:[],
+   {dept:'Administration',fund:'General Fund',amount:38000},{dept:'Facilities',fund:'Building Fund',amount:31000},
+   {dept:'Worship',fund:'General Fund',amount:17500},{dept:'Communications',fund:'General Fund',amount:12000},
+   {dept:'Hospitality',fund:'General Fund',amount:9000},{dept:'Youth',fund:'Youth Fund',amount:8500},
+   {dept:'Outreach',fund:'Missions Fund',amount:21000},{dept:'Finance',fund:'General Fund',amount:6000}]:[],
   allocations:sample?[
    {id:1,fund:'Building Fund',dept:'Facilities',amount:8400,purpose:'HVAC repair, main hall',by:'Tony Delgado',date:'2026-12-29',status:'Waiting for approval'},
    {id:2,fund:'Youth Fund',dept:'Youth',amount:1200,purpose:'Volunteer background checks',by:'Hannah Kim',date:'2026-12-28',status:'Waiting for approval'},
@@ -100,53 +113,100 @@ function messageLogHtml(){
 }
 
 /* ---------- finances ---------- */
-const fundUsed=name=>ops.budgets.filter(b=>b.fund===name).reduce((s,b)=>s+b.amount,0);
-const fundLeft=name=>{const f=ops.funds.find(x=>x.name===name);return f?f.received-fundUsed(name):0};
-const bar=(part,whole)=>{const p=whole>0?Math.min(100,Math.round(part/whole*100)):0;return `<div class="progress" role="img" aria-label="${p} percent"><i style="width:${p}%"></i></div>`};
+const total=list=>Math.round(list.reduce((n,x)=>n+x,0)*100)/100;
+const offeringSum=o=>total([o.inPerson,o.online]);
+const fundReceived=name=>{const f=ops.funds.find(x=>x.name===name);return f?total([f.opening,...ops.offerings.filter(o=>o.fund===name).map(offeringSum)]):0};
+const spentOn=b=>total(ops.expenses.filter(x=>x.dept===b.dept&&x.fund===b.fund).map(x=>x.amount));
+const fundUsed=name=>total(ops.budgets.filter(b=>b.fund===name).map(b=>b.amount));
+const fundLeft=name=>total([fundReceived(name),-fundUsed(name)]);
+const bar=(part,whole)=>{const p=whole>0?Math.max(0,Math.min(100,Math.round(part/whole*100))):0;return `<div class="progress" role="img" aria-label="${p} percent"><i style="width:${p}%"></i></div>`};
+const sundayOf=iso=>{const x=new Date(iso+'T00:00:00');x.setDate(x.getDate()-x.getDay());return isoDate(x)};
+const monthName=ym=>new Date(ym+'-01T00:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'});
+const signed=n=>n<0?'-'+money(-n):money(n);
+const statHtml=list=>`<div class="grid">${list.map(([v,l,bad])=>`<div class="widget"><b class="${bad?'over':''}">${v}</b><span>${l}</span></div>`).join('')}</div>`;
+const FIN_TABS=['Overview','Weekly offerings','Monthly','Expenses'];
 function financesPage(){
- const mine=(currentPerson()||{}).dept;
- const received=ops.funds.reduce((s,f)=>s+f.received,0),set=ops.budgets.reduce((s,b)=>s+b.amount,0),spent=ops.budgets.reduce((s,b)=>s+b.spent,0);
+ const edit=can('Allocate funds'),btn=(form,label,main)=>edit?`<button class="btn ${main?'primary':''}" data-action="financeForm" data-form="${form}">${label}</button>`:'';
+ const actions={'Overview':btn('allocate','Request an allocation',1),'Weekly offerings':btn('offering','Record an offering',1),'Monthly':'','Expenses':btn('expense','Record an expense',1)}[finTab]+(can('Export data')?'<button class="btn" data-action="exportFinance">Export finances CSV</button>':'');
+ const body={'Overview':finOverview,'Weekly offerings':finWeekly,'Monthly':finMonthly,'Expenses':finExpenses}[finTab]();
+ return `${flashHtml()}${financeForm?financeFormHtml():''}<section class="panel"><p class="eyebrow">Finances</p><h1>${{'Overview':'Funds and ministry budgets','Monthly':'Monthly summary'}[finTab]||finTab}</h1>
+ <div class="subtabs" role="group" aria-label="Finances sections">${FIN_TABS.map(t=>`<button class="tab ${t===finTab?'active':''}" aria-pressed="${t===finTab}" data-action="finTab" data-tab="${t}">${t}</button>`).join('')}</div>
+ ${workspaceMode==='sample'?'<p class="meta">Sample amounts. Individual giving records are not shown here.</p>':'<p class="meta">Enter totals only. Individual giving records do not belong here.</p>'}
+ ${body.top}${actions?`<div class="toolbar">${actions}</div>`:''}</section>${body.rest}`;
+}
+function finOverview(){
+ const received=total(ops.funds.map(f=>fundReceived(f.name))),set=total(ops.budgets.map(b=>b.amount)),spent=total(ops.budgets.map(spentOn));
  const waiting=ops.allocations.filter(a=>a.status==='Waiting for approval');
- return `${flashHtml()}${financeForm?financeFormHtml():''}<section class="panel"><p class="eyebrow">Finances</p><h1>Funds and ministry budgets</h1>
- <p class="lede">${workspaceMode==='sample'?'Sample amounts. ':''}See what each fund holds, what each ministry has been given, and what is left. Individual giving records are not shown here.</p>
- <div class="grid"><div class="widget"><b>${money(received)}</b><span>Received</span></div><div class="widget"><b>${money(set)}</b><span>Allocated to ministries</span></div><div class="widget"><b>${money(spent)}</b><span>Spent</span></div><div class="widget"><b>${money(received-set)}</b><span>Not yet allocated</span></div></div>
- <div class="toolbar">${can('Allocate funds')?'<button class="btn primary" data-action="financeForm" data-form="allocate">Request an allocation</button><button class="btn" data-action="financeForm" data-form="expense">Record an expense</button><button class="btn" data-action="financeForm" data-form="income">Add money to a fund</button>':''}${can('Export data')?'<button class="btn" data-action="exportFinance">Export finances CSV</button>':''}</div></section>
- <section class="panel"><h2>Allocation requests</h2>${ops.allocations.length?`<table><thead><tr><th>Purpose</th><th>From</th><th>To</th><th>Amount</th><th>Requested by</th><th>Status</th></tr></thead><tbody>${ops.allocations.map(a=>`<tr><td><strong>${esc(a.purpose)}</strong><br><span class="meta">${esc(niceDate(a.date))}</span></td><td>${esc(a.fund)}</td><td>${esc(a.dept)}</td><td>${money(a.amount)}</td><td>${esc(a.by)}</td><td>${esc(a.status)}${a.decided?`<br><span class="meta">${esc(a.decided)}</span>`:''}${a.status==='Waiting for approval'&&can('Approve allocations')?(a.by===meName()?'<br><span class="meta">Someone else must approve your request</span>':`<div class="toolbar tight"><button class="btn small" data-action="allocation" data-id="${a.id}" data-ok="1">Approve</button><button class="btn small" data-action="allocation" data-id="${a.id}">Decline</button></div>`):''}</td></tr>`).join('')}</tbody></table>`:'<p class="lede">No requests yet.</p>'}
+ return {top:statHtml([[money(received),'Received'],[money(set),'Allocated to ministries'],[money(spent),'Spent'],[signed(total([received,-set])),'Not yet allocated']]),
+ rest:`<section class="panel"><h2>Allocation requests</h2>${ops.allocations.length?`<table><thead><tr><th>Purpose</th><th>From</th><th>To</th><th>Amount</th><th>Requested by</th><th>Status</th></tr></thead><tbody>${ops.allocations.map(a=>`<tr><td><strong>${esc(a.purpose)}</strong><br><span class="meta">${esc(niceDate(a.date))}</span></td><td>${esc(a.fund)}</td><td>${esc(a.dept)}</td><td>${money(a.amount)}</td><td>${esc(a.by)}</td><td>${esc(a.status)}${a.decided?`<br><span class="meta">${esc(a.decided)}</span>`:''}${a.status==='Waiting for approval'&&can('Approve allocations')?(a.by===meName()?'<br><span class="meta">Someone else must approve your request</span>':`<div class="toolbar tight"><button class="btn small" data-action="allocation" data-id="${a.id}" data-ok="1">Approve</button><button class="btn small" data-action="allocation" data-id="${a.id}">Decline</button></div>`):''}</td></tr>`).join('')}</tbody></table>`:'<p class="lede">No requests yet.</p>'}
  ${waiting.length&&!can('Approve allocations')?'<p class="meta">Requests wait for the pastor or an admin to approve them.</p>':''}</section>
- <section class="panel"><h2>Funds</h2>${ops.funds.length?`<table><thead><tr><th>Fund</th><th>Received</th><th>Allocated</th><th>Available</th><th>Used</th></tr></thead><tbody>${ops.funds.map(f=>`<tr><td><strong>${esc(f.name)}</strong></td><td>${money(f.received)}</td><td>${money(fundUsed(f.name))}</td><td>${money(fundLeft(f.name))}</td><td>${bar(fundUsed(f.name),f.received)}</td></tr>`).join('')}</tbody></table>`:'<p class="lede">No funds yet. Add money to a fund to start.</p>'}</section>
- <section class="panel"><h2>Ministry budgets</h2>${ops.budgets.length?`<table><thead><tr><th>Ministry</th><th>Fund</th><th>Allocated</th><th>Spent</th><th>Left</th><th>Spent so far</th></tr></thead><tbody>${ops.budgets.map(b=>`<tr><td><strong>${esc(b.dept)}</strong></td><td>${esc(b.fund)}</td><td>${money(b.amount)}</td><td>${money(b.spent)}</td><td class="${b.spent>b.amount?'over':''}">${b.spent>b.amount?'Over by '+money(b.spent-b.amount):money(b.amount-b.spent)}</td><td>${bar(b.spent,b.amount)}</td></tr>`).join('')}</tbody></table>`:'<p class="lede">No budgets yet. Approve an allocation to create one.</p>'}</section>`;
+ <section class="panel"><h2>Funds</h2>${ops.funds.length?`<table><thead><tr><th>Fund</th><th>Received</th><th>Allocated</th><th>Available</th><th>Used</th></tr></thead><tbody>${ops.funds.map(f=>`<tr><td><strong>${esc(f.name)}</strong><br><span class="meta">Includes ${money(f.opening)} starting balance</span></td><td>${money(fundReceived(f.name))}</td><td>${money(fundUsed(f.name))}</td><td class="${fundLeft(f.name)<0?'over':''}">${signed(fundLeft(f.name))}</td><td>${bar(fundUsed(f.name),fundReceived(f.name))}</td></tr>`).join('')}</tbody></table>`:'<p class="lede">No funds yet. Record an offering to start.</p>'}</section>
+ <section class="panel"><h2>Ministry budgets</h2>${ops.budgets.length?`<table><thead><tr><th>Ministry</th><th>Fund</th><th>Allocated</th><th>Spent</th><th>Left</th><th>Spent so far</th></tr></thead><tbody>${ops.budgets.map(b=>{const sp=spentOn(b),left=total([b.amount,-sp]);return `<tr><td><strong>${esc(b.dept)}</strong></td><td>${esc(b.fund)}</td><td>${money(b.amount)}</td><td>${money(sp)}</td><td class="${left<0?'over':''}">${left<0?'Over by '+money(-left):money(left)}</td><td>${bar(sp,b.amount)}</td></tr>`}).join('')}</tbody></table>`:'<p class="lede">No budgets yet. Approve an allocation to create one.</p>'}</section>`};
+}
+function finWeeks(){
+ return [...new Set(ops.offerings.map(o=>sundayOf(o.date)))].sort().reverse().map(w=>{const own=ops.offerings.filter(o=>sundayOf(o.date)===w);return {w,own,inPerson:total(own.map(o=>o.inPerson)),online:total(own.map(o=>o.online)),sum:total(own.map(offeringSum))}});
+}
+const removeCell=(kind,id,label)=>can('Allocate funds')?`<td><button class="foot-link" data-action="removeMoney" data-kind="${kind}" data-id="${id}" aria-label="Remove ${esc(label)}">Remove</button></td>`:'';
+function finWeekly(){
+ const weeks=finWeeks(),last=weeks[0],max=Math.max(1,...weeks.map(x=>x.sum)),avg=weeks.length?total(weeks.map(x=>x.sum))/weeks.length:0,edit=can('Allocate funds');
+ return {top:weeks.length?statHtml([[money(last.sum),'Week of '+niceDate(last.w)],[money(Math.round(avg)),'Weekly average'],[money(last.inPerson),'In person, latest week'],[money(last.online),'Online, latest week']]):'<p class="lede">No offerings yet. Record the first one to see weekly totals.</p>',
+ rest:weeks.length?`<section class="panel"><h2>By week</h2><table><thead><tr><th>Week of</th><th>In person</th><th>Online</th><th>Total</th><th>Change</th><th></th></tr></thead><tbody>${weeks.map((x,i)=>{const p=weeks[i+1],d=p?total([x.sum,-p.sum]):null;return `<tr><td><strong>${esc(niceDate(x.w))}</strong></td><td>${money(x.inPerson)}</td><td>${money(x.online)}</td><td><strong>${money(x.sum)}</strong></td><td>${d===null?'First week':d===0?'No change':(d>0?'Up ':'Down ')+money(Math.abs(d))}</td><td>${bar(x.sum,max)}</td></tr>`}).join('')}</tbody></table></section>
+ <section class="panel"><h2>Offerings recorded</h2><table><thead><tr><th>Date</th><th>Fund</th><th>In person</th><th>Online</th><th>Total</th>${edit?'<th></th>':''}</tr></thead><tbody>${[...ops.offerings].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30).map(o=>`<tr><td>${esc(niceDate(o.date))}</td><td>${esc(o.fund)}</td><td>${money(o.inPerson)}</td><td>${money(o.online)}</td><td>${money(offeringSum(o))}</td>${removeCell('offerings',o.id,o.fund+' offering')}</tr>`).join('')}</tbody></table>${ops.offerings.length>30?'<p class="meta">Showing the latest 30. The export has all of them.</p>':''}</section>`:''};
+}
+function finMonthly(){
+ const months=[...new Set([...ops.offerings,...ops.expenses].map(x=>x.date.slice(0,7)))].sort().reverse();
+ if(!months.length)return {top:'<p class="lede">Record an offering or an expense to see monthly totals.</p>',rest:''};
+ const row=m=>{const o=ops.offerings.filter(x=>x.date.startsWith(m)),e=ops.expenses.filter(x=>x.date.startsWith(m)),i=total(o.map(offeringSum)),x=total(e.map(v=>v.amount));return {m,o,e,income:i,spent:x,net:total([i,-x])}};
+ if(!months.includes(finMonth))finMonth=months[0];
+ const all=months.map(row),cur=all.find(x=>x.m===finMonth),max=Math.max(1,...all.flatMap(x=>[x.income,x.spent]));
+ const group=(list,key,val)=>[...new Set(list.map(x=>x[key]))].map(k=>({k,n:total(list.filter(x=>x[key]===k).map(val))})).sort((a,b)=>b.n-a.n);
+ const table=(label,rows,sum)=>rows.length?`<table><thead><tr><th>${label}</th><th>Amount</th><th>Share</th></tr></thead><tbody>${rows.map(x=>`<tr><td><strong>${esc(x.k)}</strong></td><td>${money(x.n)}</td><td>${bar(x.n,sum)}</td></tr>`).join('')}</tbody></table>`:'<p class="lede">Nothing recorded this month.</p>';
+ return {top:`<div class="toolbar"><label for="finMonth">Month</label><select id="finMonth">${months.map(m=>`<option value="${m}" ${m===finMonth?'selected':''}>${monthName(m)}</option>`).join('')}</select></div>${statHtml([[money(cur.income),'Offerings'],[money(cur.spent),'Expenses'],[signed(cur.net),cur.net<0?'Spent more than received':'Left over',cur.net<0],[money(cur.o.length?Math.round(cur.income/new Set(cur.o.map(x=>sundayOf(x.date))).size):0),'Average week']])}`,
+ rest:`<section class="grid2"><div class="panel"><h2>Offerings by fund</h2>${table('Fund',group(cur.o,'fund',offeringSum),cur.income)}</div><div class="panel"><h2>Expenses by category</h2>${table('Category',group(cur.e,'category',x=>x.amount),cur.spent)}</div></section>
+ <section class="panel"><h2>Month by month</h2><table><thead><tr><th>Month</th><th>Offerings</th><th>Expenses</th><th>Difference</th><th>Offerings and expenses</th></tr></thead><tbody>${all.map(x=>`<tr><td><strong>${monthName(x.m)}</strong></td><td>${money(x.income)}</td><td>${money(x.spent)}</td><td class="${x.net<0?'over':''}">${signed(x.net)}</td><td>${bar(x.income,max)}<div class="spentbar">${bar(x.spent,max)}</div></td></tr>`).join('')}</tbody></table><p class="meta">Gold is offerings, navy is expenses.</p></section>`};
+}
+function finExpenses(){
+ const list=[...ops.expenses].sort((a,b)=>b.date.localeCompare(a.date)),edit=can('Allocate funds'),latest=list[0]?list[0].date.slice(0,7):'';
+ const big=[...new Set(list.map(x=>x.category))].map(k=>({k,n:total(list.filter(x=>x.category===k).map(x=>x.amount))})).sort((a,b)=>b.n-a.n)[0];
+ const over=ops.budgets.filter(b=>spentOn(b)>b.amount).length;
+ return {top:list.length?statHtml([[money(total(list.map(x=>x.amount))),'All expenses'],[money(total(list.filter(x=>x.date.startsWith(latest)).map(x=>x.amount))),monthName(latest)],[money(big.n),'Largest category: '+esc(big.k)],[over,over===1?'Ministry over budget':'Ministries over budget',over>0]]):'<p class="lede">No expenses yet.</p>',
+ rest:list.length?`<section class="panel"><h2>Expenses recorded</h2><table><thead><tr><th>Date</th><th>What it was for</th><th>Category</th><th>Ministry</th><th>Fund</th><th>Amount</th>${edit?'<th></th>':''}</tr></thead><tbody>${list.slice(0,40).map(x=>`<tr><td>${esc(niceDate(x.date))}</td><td><strong>${esc(x.note)}</strong></td><td>${esc(x.category)}</td><td>${esc(x.dept)}</td><td>${esc(x.fund)}</td><td>${money(x.amount)}</td>${removeCell('expenses',x.id,x.note)}</tr>`).join('')}</tbody></table>${list.length>40?'<p class="meta">Showing the latest 40. The export has all of them.</p>':''}</section>`:''};
 }
 function financeFormHtml(){
- const amount='<div class="field"><label for="f-amount">Amount</label><input id="f-amount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="500"></div>';
- const fund=pick('fund','Fund',ops.funds.map(f=>({value:f.name,label:f.name+', '+money(fundLeft(f.name))+' available'})),'Add a new fund',ops.funds[0]?ops.funds[0].name:'');
- const dept=pick('dept','Ministry',plain([...departments,...ops.budgets.map(b=>b.dept)]),'Add a new ministry',(currentPerson()||{}).dept||departments[0]);
+ const amount=(name,label,req)=>`<div class="field"><label for="f-${name}">${label}</label><input id="f-${name}" name="${name}" type="number" min="${req?'0.01':'0'}" step="0.01" inputmode="decimal" ${req?'required':''} placeholder="${req?'500':'0'}"></div>`;
  const buttons=t=>`<div class="field full toolbar"><button class="btn primary">${t}</button><button class="btn" type="button" data-action="financeForm" data-form="">Cancel</button></div>`;
  const box=(t,l,f)=>`<section class="panel"><h1>${t}</h1><p class="lede">${l}</p><form id="financeForm" class="formgrid">${f}</form></section>`;
- if(financeForm==='allocate')return box('Request an allocation','Choose where the money comes from and which ministry it goes to. It takes effect once someone else approves it.',
-  pick('fund','From fund',ops.funds.map(f=>({value:f.name,label:f.name+', '+money(fundLeft(f.name))+' available'})),'Add a new fund',ops.funds[0]?ops.funds[0].name:'')+dept+amount+
-  pick('purpose','Purpose',plain(['Supplies','Event','Repairs','Training','Missions support','Care for a family in need']),'Add a new purpose','')+buttons('Send for approval'));
- if(financeForm==='expense')return box('Record an expense','Spending is taken from the ministry budget you choose.',
-  `<div class="field"><label for="f-line">Ministry budget</label><select id="f-line" name="line" required>${ops.budgets.map((b,i)=>`<option value="${i}">${esc(b.dept)}, ${esc(b.fund)}, ${money(b.amount-b.spent)} left</option>`).join('')}</select></div>`+amount+'<div class="field full"><label for="f-note">What was it for?</label><input id="f-note" name="note" required></div>'+buttons('Record expense'));
- return box('Add money to a fund','Record a total received, such as a weekly offering. Do not enter donor names.',fund+amount+buttons('Add to fund'));
+ const funds=label=>pick('fund',label,ops.funds.map(f=>({value:f.name,label:f.name+', '+signed(fundLeft(f.name))+' available'})),'Add a new fund',ops.funds[0]?ops.funds[0].name:'');
+ const days=list=>[...new Set(list)].map(v=>({value:v,label:new Date(v+'T00:00:00').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}));
+ if(financeForm==='offering'){const sun=sundayOf(todayIso());return box('Record an offering','Enter the totals for the week. Do not enter donor names.',pick('date','Sunday',days([0,7,14,21].map(n=>addDays(sun,-n))),'Pick another date',sun,'date')+funds('Fund')+amount('inPerson','In person total')+amount('online','Online total')+buttons('Save offering'))}
+ if(financeForm==='expense')return ops.budgets.length?box('Record an expense','Spending comes out of the ministry budget you choose.',
+  `<div class="field"><label for="f-line">Ministry budget</label><select id="f-line" name="line" required>${ops.budgets.map((b,i)=>{const left=total([b.amount,-spentOn(b)]);return `<option value="${i}">${esc(b.dept)}, ${esc(b.fund)}, ${left<0?'over by '+money(-left):money(left)+' left'}</option>`}).join('')}</select></div>`+
+  pick('category','Category',plain([...expenseCategories,...ops.expenses.map(x=>x.category)]),'Add a new category','')+pick('date','Date',days([0,1,2,7].map(n=>addDays(todayIso(),-n))),'Pick another date',todayIso(),'date')+amount('amount','Amount',1)+'<div class="field full"><label for="f-note">What was it for?</label><input id="f-note" name="note" required maxlength="120"></div>'+buttons('Save expense'))
+  :box('Set a ministry budget first','Expenses come out of a ministry budget. Request an allocation and have it approved, then come back.','<div class="field full toolbar"><button class="btn" type="button" data-action="financeForm" data-form="">Close</button></div>');
+ return box('Request an allocation','Choose where the money comes from and which ministry it goes to. It takes effect once someone else approves it.',
+  funds('From fund')+pick('dept','Ministry',plain([...departments,...ops.budgets.map(b=>b.dept)]),'Add a new ministry',(currentPerson()||{}).dept||departments[0])+amount('amount','Amount',1)+pick('purpose','Purpose',plain(['Supplies','Event','Repairs','Training','Missions support','Care for a family in need']),'Add a new purpose','')+buttons('Send for approval'));
 }
+const cents=v=>Math.round(Number(v||0)*100)/100;
 function bindFinance(){
+ const m=$('#finMonth');if(m)m.onchange=()=>{finMonth=m.value;render();$('#finMonth').focus()};
  const f=$('#financeForm');if(!f)return;
- f.onsubmit=e=>{e.preventDefault();if(!can('Allocate funds'))return;const d=new FormData(f),amount=Math.round(Number(d.get('amount'))*100)/100;if(!(amount>0))return;
-  if(financeForm==='expense'){const b=ops.budgets[Number(d.get('line'))];if(!b)return;b.spent+=amount;record('Recorded '+money(amount)+' spent by '+b.dept+' for '+d.get('note'));flash=money(amount)+' recorded for '+b.dept+'.'+(b.spent>b.amount?' This ministry is now over its budget.':'')}
-  else{
-   const name=picked(d,'fund');if(!name)return;let fund=ops.funds.find(x=>x.name.toLowerCase()===name.toLowerCase());
-   if(financeForm==='income'){if(!fund){fund={name,received:0};ops.funds.push(fund)}fund.received+=amount;record('Added '+money(amount)+' to '+fund.name);flash=money(amount)+' added to '+fund.name+'.'}
-   else{const dept=picked(d,'dept'),purpose=picked(d,'purpose');if(!dept||!purpose)return;if(!fund){fund={name,received:0};ops.funds.push(fund)}
-    ops.allocations.unshift({id:Date.now(),fund:fund.name,dept:remember(departments,dept),amount,purpose,by:meName(),date:todayIso(),status:'Waiting for approval'});record('Requested '+money(amount)+' from '+fund.name+' for '+dept);flash='Request sent for approval.'}
-  }
+ f.onsubmit=e=>{e.preventDefault();if(!can('Allocate funds'))return;const d=new FormData(f);
+  const fundNamed=name=>{let x=ops.funds.find(v=>v.name.toLowerCase()===name.toLowerCase());if(!x){x={name,opening:0};ops.funds.push(x)}return x};
+  if(financeForm==='offering'){const date=picked(d,'date'),name=picked(d,'fund'),inPerson=cents(d.get('inPerson')),online=cents(d.get('online'));
+   if(!date||!name||inPerson<0||online<0)return;if(!(inPerson+online>0)){const i=$('#f-inPerson');i.setCustomValidity('Enter an in person or online total.');i.reportValidity();i.oninput=()=>i.setCustomValidity('');return}
+   const fund=fundNamed(name),o={id:Date.now(),date,fund:fund.name,inPerson,online};ops.offerings.push(o);record('Recorded an offering of '+money(offeringSum(o))+' to '+fund.name+' for '+niceDate(date));flash=money(offeringSum(o))+' added to '+fund.name+'.'}
+  else if(financeForm==='expense'){const b=ops.budgets[Number(d.get('line'))],amount=cents(d.get('amount')),category=picked(d,'category'),date=picked(d,'date'),note=String(d.get('note')).trim();if(!b||!(amount>0)||!category||!date||!note)return;
+   ops.expenses.push({id:Date.now(),date,dept:b.dept,fund:b.fund,category:remember(expenseCategories,category),note,amount});record('Recorded an expense of '+money(amount)+' for '+b.dept+': '+note);flash=money(amount)+' recorded for '+b.dept+'.'+(spentOn(b)>b.amount?' This ministry is now over its budget.':'')}
+  else{const name=picked(d,'fund'),dept=picked(d,'dept'),purpose=picked(d,'purpose'),amount=cents(d.get('amount'));if(!name||!dept||!purpose||!(amount>0))return;const fund=fundNamed(name);
+   ops.allocations.unshift({id:Date.now(),fund:fund.name,dept:remember(departments,dept),amount,purpose,by:meName(),date:todayIso(),status:'Waiting for approval'});record('Requested '+money(amount)+' from '+fund.name+' for '+dept);flash='Request sent for approval.'}
   financeForm='';render();window.scrollTo(0,0)};
 }
 function decideAllocation(id,ok){
  const a=ops.allocations.find(x=>String(x.id)===String(id));
  if(!a||a.status!=='Waiting for approval'||!can('Approve allocations')||a.by===meName())return;
- if(ok&&a.amount>fundLeft(a.fund)){flash=a.fund+' has '+money(fundLeft(a.fund))+' available, so '+money(a.amount)+' cannot be approved.';render();window.scrollTo(0,0);return}
+ if(ok&&a.amount>fundLeft(a.fund)){flash=a.fund+' has '+signed(fundLeft(a.fund))+' available, so '+money(a.amount)+' cannot be approved.';render();window.scrollTo(0,0);return}
  a.status=ok?'Approved':'Declined';a.decided=meName();
- if(ok){const b=ops.budgets.find(x=>x.dept===a.dept&&x.fund===a.fund);if(b)b.amount+=a.amount;else ops.budgets.push({dept:a.dept,fund:a.fund,amount:a.amount,spent:0})}
+ if(ok){const b=ops.budgets.find(x=>x.dept===a.dept&&x.fund===a.fund);if(b)b.amount+=a.amount;else ops.budgets.push({dept:a.dept,fund:a.fund,amount:a.amount})}
  record(a.status+' '+money(a.amount)+' from '+a.fund+' for '+a.dept);flash=money(a.amount)+' for '+a.dept+' was '+a.status.toLowerCase()+'.';render();window.scrollTo(0,0);
 }
 
@@ -261,10 +321,11 @@ function bindAdmin(){
  document.querySelectorAll('.muteToggle').forEach(x=>x.onchange=()=>{const id=Number(x.value);x.checked?ops.muted.delete(id):ops.muted.add(id);record((x.checked?'Turned on':'Turned off')+' reminder emails for '+user(id).name)});
 }
 function exportAll(){
- saveFile('church-workspace.json','application/json',JSON.stringify({churchName,exported:new Date().toISOString(),departments,people:users,tasks:tasks.map(({files,...t})=>({...t,files:(files||[]).map(f=>f.name)})),projects,meetings,notes,sermons,funds:ops.funds,budgets:ops.budgets,allocations:ops.allocations,requests:ops.requests,activity:ops.audit,messages:ops.log},null,1));record('Exported the workspace');
+ saveFile('church-workspace.json','application/json',JSON.stringify({churchName,exported:new Date().toISOString(),departments,people:users,tasks:tasks.map(({files,...t})=>({...t,files:(files||[]).map(f=>f.name)})),projects,meetings,notes,sermons,funds:ops.funds,offerings:ops.offerings,expenses:ops.expenses,budgets:ops.budgets,allocations:ops.allocations,requests:ops.requests,activity:ops.audit,messages:ops.log},null,1));record('Exported the workspace');
 }
 function exportFinance(){
- saveFile('church-finances.csv','text/csv',csvText([['Ministry','Fund','Allocated','Spent','Left'],...ops.budgets.map(b=>[b.dept,b.fund,b.amount,b.spent,b.amount-b.spent]),[],['Fund','Received','Allocated','Available'],...ops.funds.map(f=>[f.name,f.received,fundUsed(f.name),fundLeft(f.name)])]));record('Exported finances');
+ const by=(a,b)=>a.date.localeCompare(b.date);
+ saveFile('church-finances.csv','text/csv',csvText([['Weekly offerings'],['Date','Fund','In person','Online','Total'],...[...ops.offerings].sort(by).map(o=>[o.date,o.fund,o.inPerson,o.online,offeringSum(o)]),[],['Expenses'],['Date','What for','Category','Ministry','Fund','Amount'],...[...ops.expenses].sort(by).map(x=>[x.date,x.note,x.category,x.dept,x.fund,x.amount]),[],['Ministry budgets'],['Ministry','Fund','Allocated','Spent','Left'],...ops.budgets.map(b=>[b.dept,b.fund,b.amount,spentOn(b),total([b.amount,-spentOn(b)])]),[],['Funds'],['Fund','Starting balance','Received','Allocated','Available'],...ops.funds.map(f=>[f.name,f.opening,fundReceived(f.name),fundUsed(f.name),fundLeft(f.name)])]));record('Exported finances');
 }
 
 /* ---------- navigation rules and actions ---------- */
@@ -274,6 +335,8 @@ const pageAllowed=p=>p==='Your team and data'?navFor(currentView).includes('Admi
 function opsAction(a,el){
  const id=el.dataset.id;
  if(a==='financeForm'){financeForm=el.dataset.form;render();window.scrollTo(0,0);return true}
+ if(a==='finTab'){finTab=el.dataset.tab;financeForm='';render();return true}
+ if(a==='removeMoney'&&can('Allocate funds')){const list=ops[el.dataset.kind],i=list.findIndex(x=>String(x.id)===id),x=list[i];if(x&&confirm('Remove this entry? Totals update right away.')){list.splice(i,1);record('Removed '+(el.dataset.kind==='offerings'?'an offering of '+money(offeringSum(x))+' to '+x.fund:'an expense of '+money(x.amount)+': '+x.note));render()}return true}
  if(a==='allocation'){decideAllocation(id,!!el.dataset.ok);return true}
  if(a==='exportFinance'&&can('Export data')){exportFinance();return true}
  if(a==='exportAll'&&can('Export data')){exportAll();return true}
