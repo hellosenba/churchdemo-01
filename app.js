@@ -1052,11 +1052,11 @@ let notes=[
  }
 ];
 const viewDefs={
-Admin:{person:2,label:'Admin view',detail:'Renee Alvarez, workspace administrator',nav:['Dashboard','Tasks','Projects','Upload meeting notes','People','Sermons','Meeting Notes','Weekly Update','Automations','Admin','Try it with your team']},
-Pastor:{person:1,label:"Pastor's view",detail:'Pastor Micah Thompson, Senior Pastor',nav:['Dashboard','Tasks','Projects','Upload meeting notes','People','Sermons','Meeting Notes','Weekly Update','Try it with your team']},
-'Executive Assistant':{person:2,label:'Executive Assistant view',detail:'Renee Alvarez, Executive Assistant',nav:['Dashboard','Tasks','Projects','Upload meeting notes','People','Sermons','Meeting Notes','Weekly Update','Automations','Try it with your team']},
-Finance:{person:4,label:'Finance view',detail:'Walter Hughes, Finance Lead',nav:['Dashboard','Tasks','Projects','Upload meeting notes','People','Sermons','Meeting Notes','Weekly Update','Try it with your team']},
-Member:{person:10,label:'Member view',detail:'Maya Ellis, Hospitality Team Member',nav:['Dashboard','Tasks','Projects','Upload meeting notes','People','Sermons','Try it with your team']}
+Admin:{person:2,label:'Admin view',detail:'Renee Alvarez, workspace administrator',nav:['Dashboard','Tasks','Projects','Upload meeting notes','People','Sermons','Meeting Notes','Weekly Update','Automations','Admin']},
+Pastor:{person:1,label:"Pastor's view",detail:'Pastor Micah Thompson, Senior Pastor',nav:['Dashboard','Tasks','Projects','Upload meeting notes','People','Sermons','Meeting Notes','Weekly Update']},
+'Executive Assistant':{person:2,label:'Executive Assistant view',detail:'Renee Alvarez, Executive Assistant',nav:['Dashboard','Tasks','Projects','Upload meeting notes','People','Sermons','Meeting Notes','Weekly Update','Automations']},
+Finance:{person:4,label:'Finance view',detail:'Walter Hughes, Finance Lead',nav:['Dashboard','Tasks','Projects','Upload meeting notes','People','Sermons','Meeting Notes','Weekly Update']},
+Member:{person:10,label:'Member view',detail:'Maya Ellis, Hospitality Team Member',nav:['Dashboard','Tasks','Projects','Upload meeting notes','People','Sermons']}
 };
 let currentView='Admin',currentPage='Dashboard',taskFilter='All',taskSearch='',hiddenWidgets=new Set(),suggestions=[],meetings=[],taskFormOpen=false,projectFormOpen=false,flash='';
 let selectedNoteId=null,noteSearch='',transcriptSearch='';
@@ -1177,7 +1177,7 @@ function renderChrome(){
  $('#viewDetail').textContent=(me?me.name+', '+me.title:'')+' | '+churchName+' | '+(workspaceMode==='test'?'Test workspace':'Sample workspace');
  document.title=churchName+' Leadership OS '+(workspaceMode==='test'?'Test Workspace':'Demo');
  const foot=$('#footerText');if(foot)foot.textContent=workspaceMode==='test'?churchName+' test workspace. Your entries stay in this browser until you export them.':'Grace Community Church sample demo. All people and records are fictional.';
- $('#demoTabs').innerHTML='<span>Demo, switch view</span>'+Object.keys(viewDefs).map(v=>`<button class="tab ${v===currentView?'active':''}" data-action="view" data-view="${v}">${v}</button>`).join('')+'<button class="tab try-tab" data-action="page" data-page="Try it with your team">Try it with your team</button>';
+ $('#demoTabs').innerHTML='<span>Demo, switch view</span>'+Object.keys(viewDefs).map(v=>`<button class="tab ${v===currentView?'active':''}" data-action="view" data-view="${v}">${v}</button>`).join('');
  $('#mainNav').innerHTML=viewDefs[currentView].nav.map(p=>`<button class="navbtn ${p===currentPage?'active':''}" data-action="page" data-page="${p}">${p}</button>`).join('');
 }
 function widget(id,label,value,filter){if(hiddenWidgets.has(id))return '';return `<button class="widget" data-action="stat" data-filter="${filter}"><b>${value}</b><span>${label}</span></button>`}
@@ -1253,8 +1253,7 @@ function dashboard(){
  </section>
  <section class="panel"><h2>Needs attention</h2>${taskTable(attention.slice(0,6))}</section>
  <section class="grid2"><div class="panel"><h2>Latest sermon</h2>${sermons[0]?`<p><strong>${esc(sermons[0].title)}</strong></p><p class="meta">${esc(sermons[0].series)} | ${esc(sermons[0].scripture)} | ${esc(sermons[0].date)}</p>`:'<p class="lede">No sermons in this workspace yet.</p>'}<button class="btn" data-action="page" data-page="Sermons">Open sermon notes</button></div>
- <div class="panel"><h2>Upcoming meetings</h2>${meetings.length?meetings.map(m=>`<p><strong>${esc(m.topic)}</strong><br><span class="meta">With ${esc(user(m.with).name)} | ${esc(m.when)}</span></p>`).join(''):'<p class="lede">No meetings booked in this demo session. Open a profile to book one.</p>'}</div></section>
- <p class="meta">Want to test this with your own people? <button class="task-link try-link" data-action="page" data-page="Try it with your team">${workspaceMode==='test'?'Open your test workspace':'Try it with your team'}</button></p>`;
+ <div class="panel"><h2>Upcoming meetings</h2>${meetings.length?meetings.map(m=>`<p><strong>${esc(m.topic)}</strong><br><span class="meta">With ${esc(user(m.with).name)} | ${esc(m.when)}</span></p>`).join(''):'<p class="lede">No meetings booked in this demo session. Open a profile to book one.</p>'}</div></section>`;
 }
 function taskTable(list){
  if(!list.length)return '<p class="lede">No tasks match this view.</p>';
@@ -1735,11 +1734,12 @@ function openProfile(id){
 }
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-action]');if(!el)return;const a=el.dataset.action;
+ if(a==='exitDemo'){e.preventDefault();parent.postMessage('exit-demo','*');return}
  if(a==='page'||a==='view'||a==='stat')taskFormOpen=projectFormOpen=false;
  if(a==='view'){currentView=el.dataset.view;if(!viewDefs[currentView].nav.includes(currentPage))currentPage='Dashboard';render()}
  if(a==='newTask'||a==='newProject'){taskFormOpen=a==='newTask';projectFormOpen=a==='newProject';currentPage=taskFormOpen?'Tasks':'Projects';render();if(innerWidth<=900)$('#app').scrollIntoView();else window.scrollTo(0,0);const f=document.querySelector('#app form select, #app form input');if(f)f.focus({preventScroll:true});return}
  if(a==='closeForms'){taskFormOpen=projectFormOpen=false;render();return}
- if(a==='page'){currentPage=el.dataset.page;render()}
+ if(a==='page'){currentPage=el.dataset.page;render();window.scrollTo(0,0)}
  if(a==='stat'){taskFilter=el.dataset.filter;currentPage='Tasks';render()}
  if(a==='profile')openProfile(el.dataset.id);
  if(a==='taskDetail')openTaskDetail(el.dataset.id);
@@ -1768,3 +1768,4 @@ try{const saved=JSON.parse(localStorage.getItem(TEST_KEY)||'null');
    if(t){t.due=saved.due;t.history=saved.history||[]}})}
 }catch(e){}
 render();
+if(window.parent!==window)$('#exitDemo').hidden=false;
