@@ -46,26 +46,880 @@ let sermons=[
 {title:'When God Builds the House',series:'Kingdom Work',date:'2026-11-29',scripture:'Psalm 127',speaker:'Pastor Micah Thompson'}
 ];
 let notes=[
-{title:'January Leadership Planning',date:'2027-01-04',dept:'Administration',body:'Budget requests, HVAC quote, greeter recruiting, youth background checks, and revival travel were reviewed. Decisions needed on the HVAC quote and benevolence process.'},
-{title:'Finance Committee Notes',date:'2026-12-18',dept:'Finance',body:'Q1 ministry requests are due January 9. December giving report reconciliation is in progress.'},
-{title:'Hospitality Team Notes',date:'2026-12-15',dept:'Hospitality',body:'Welcome table staffing, new member luncheon planning, and usher roster coverage for January.'},
-{title:'Worship Planning Notes',date:'2026-12-12',dept:'Worship',body:'January series music, communion supplies, and guest speaker coordination.'}
+ {
+  "id": "leadership-2027-01-04",
+  "title": "January Leadership Planning",
+  "date": "2027-01-04",
+  "dept": "Administration",
+  "attendees": [
+   "Pastor Micah Thompson",
+   "Renee Alvarez",
+   "Grace Okafor",
+   "Walter Hughes",
+   "Tony Delgado",
+   "Priya Nair",
+   "Caleb Foster",
+   "Hannah Kim",
+   "Victor Ramos"
+  ],
+  "turns": [
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "00:00",
+    "text": "Good morning, everyone. Thank you for starting the year with clear eyes and open hands. Today we will review January priorities, name owners, and leave with dates we can trust."
+   },
+   {
+    "speaker": "Renee Alvarez",
+    "title": "Executive Assistant",
+    "time": "00:42",
+    "text": "I will keep the running list as we go. By the end of the meeting, every assignment needs one owner and one due date, and I will send the weekly update from those items."
+   },
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "01:15",
+    "text": "That is the standard. If it has no owner, it is only a discussion point. If it has no date, it is not assigned yet. Renee, please flag anything that slips through."
+   },
+   {
+    "speaker": "Grace Okafor",
+    "title": "Hospitality Lead",
+    "time": "01:48",
+    "text": "Hospitality is the first pressure point. We had strong attendance on Sunday, but the 11 AM service only had two greeters at the main doors and the welcome table backed up twice."
+   },
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "02:24",
+    "text": "What do you need to make that feel calm instead of rushed?"
+   },
+   {
+    "speaker": "Grace Okafor",
+    "title": "Hospitality Lead",
+    "time": "02:39",
+    "text": "Six trained greeters for the 11 AM service, two at each entrance and two floating near the welcome table. I will recruit six greeters for the 11 AM service by Friday, January 8."
+   },
+   {
+    "speaker": "Renee Alvarez",
+    "title": "Executive Assistant",
+    "time": "03:18",
+    "text": "I have Grace as owner, Hospitality, due January 8. Do you want the names in the weekly update or only the count?"
+   },
+   {
+    "speaker": "Walter Hughes",
+    "title": "Finance Lead",
+    "time": "04:02",
+    "text": "Finance needs the same clarity. Q1 ministry budget requests are still coming in, and two departments have not separated one time costs from monthly costs."
+   },
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "04:38",
+    "text": "What date keeps the review on schedule?"
+   },
+   {
+    "speaker": "Walter Hughes",
+    "title": "Finance Lead",
+    "time": "04:52",
+    "text": "Walter to submit Q1 ministry budget requests by January 9, with one time and monthly costs separated. I also need department leads to send their final requests to Finance by Thursday so I can consolidate them."
+   },
+   {
+    "speaker": "Renee Alvarez",
+    "title": "Executive Assistant",
+    "time": "05:31",
+    "text": "I will note Thursday for department requests and January 9 for the consolidated submission. Walter, the December giving report is also open."
+   },
+   {
+    "speaker": "Walter Hughes",
+    "title": "Finance Lead",
+    "time": "06:04",
+    "text": "Yes. I am reconciling the December giving report now and expect to finish by January 10. The delay is a batch of year end gifts that posted after the first report ran."
+   },
+   {
+    "speaker": "Tony Delgado",
+    "title": "Facilities Lead",
+    "time": "06:42",
+    "text": "Facilities has the decision item. The HVAC vendor quote is in, but the repair touches the sanctuary unit and the classroom wing. Tony is waiting for approval on the HVAC vendor quote before scheduling the work."
+   },
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "07:26",
+    "text": "Walk us through the choice in plain terms."
+   },
+   {
+    "speaker": "Tony Delgado",
+    "title": "Facilities Lead",
+    "time": "07:41",
+    "text": "Option one repairs the failing parts now and keeps both systems running through winter. Option two replaces the sanctuary unit this year and costs more up front, but it lowers the risk of a Sunday failure."
+   },
+   {
+    "speaker": "Walter Hughes",
+    "title": "Finance Lead",
+    "time": "08:22",
+    "text": "Finance can support the repair from the building reserve. Replacement would need a designated gift or a phased plan, so I recommend repair now and plan replacement in the capital budget."
+   },
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "09:03",
+    "text": "I agree with the repair path, but I want the full quote and warranty terms in front of me before final approval. Tony, send the quote packet to Renee and me by Wednesday."
+   },
+   {
+    "speaker": "Tony Delgado",
+    "title": "Facilities Lead",
+    "time": "09:41",
+    "text": "I will send the HVAC quote packet by Wednesday, January 6, and hold the vendor slot until approval comes through."
+   },
+   {
+    "speaker": "Renee Alvarez",
+    "title": "Executive Assistant",
+    "time": "10:12",
+    "text": "Then the task stays Needs a decision until Pastor Micah approves the packet. I will escalate it in the weekly update if approval is still open on Monday."
+   },
+   {
+    "speaker": "Priya Nair",
+    "title": "Communications Lead",
+    "time": "10:44",
+    "text": "Communications is on track for the January series. The main graphic is approved, but the social sizes and lobby slide need final text from the sermon titles."
+   },
+   {
+    "speaker": "Caleb Foster",
+    "title": "Worship Lead",
+    "time": "11:18",
+    "text": "Caleb will confirm the final January sermon titles by Thursday so Priya can finish the graphics without another revision round."
+   },
+   {
+    "speaker": "Priya Nair",
+    "title": "Communications Lead",
+    "time": "11:47",
+    "text": "Priya will finalize the January sermon series graphics by Monday, January 11, once the titles are locked."
+   },
+   {
+    "speaker": "Hannah Kim",
+    "title": "Youth Lead",
+    "time": "12:20",
+    "text": "Youth needs help with background checks. We have new volunteers ready to serve, but several checks are still unscheduled and the renewal list is longer than expected."
+   },
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "12:58",
+    "text": "Safety comes before speed here. No volunteer serves alone with students until the check is complete."
+   },
+   {
+    "speaker": "Hannah Kim",
+    "title": "Youth Lead",
+    "time": "13:24",
+    "text": "Agreed. Hannah needs help scheduling background checks for youth volunteers by January 12. Renee, can Administration send the reminder to volunteers who have not picked a time?"
+   },
+   {
+    "speaker": "Renee Alvarez",
+    "title": "Executive Assistant",
+    "time": "14:02",
+    "text": "Yes. Renee will send background check reminders to youth volunteers by Wednesday, and Hannah will confirm the completed list before the next youth night."
+   },
+   {
+    "speaker": "Victor Ramos",
+    "title": "Outreach Lead",
+    "time": "14:38",
+    "text": "Outreach is looking ahead to Easter. I want the plan to include neighborhood invitations, a service project, and a clear follow up path for guests who attend."
+   },
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "15:16",
+    "text": "What is the first deliverable?"
+   },
+   {
+    "speaker": "Victor Ramos",
+    "title": "Outreach Lead",
+    "time": "15:31",
+    "text": "Victor will draft the Easter outreach plan by January 20, including budget needs and volunteer roles, and I will bring it back for review before anything is printed."
+   },
+   {
+    "speaker": "Caleb Foster",
+    "title": "Worship Lead",
+    "time": "16:08",
+    "text": "Worship also needs communion supplies for the quarter. Caleb will order communion supplies for Q1 by Thursday, January 14, and confirm storage with Facilities."
+   },
+   {
+    "speaker": "Tony Delgado",
+    "title": "Facilities Lead",
+    "time": "16:44",
+    "text": "Please use the locked cabinet by the choir room. I will check the shelf labels this week so the supplies do not end up in the kitchen again."
+   },
+   {
+    "speaker": "Renee Alvarez",
+    "title": "Executive Assistant",
+    "time": "17:12",
+    "text": "Revival week travel is the urgent item. Renee, urgent, confirm guest speaker travel by tomorrow, January 5, including arrival time, hotel, and who is meeting the speaker at the airport."
+   },
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "17:52",
+    "text": "Thank you. Guest care is part of the ministry, not an afterthought. Please send me the confirmed itinerary once it is set."
+   },
+   {
+    "speaker": "Grace Okafor",
+    "title": "Hospitality Lead",
+    "time": "18:24",
+    "text": "The new member luncheon is planned for January 18. Grace will plan the new member luncheon by January 18 and confirm table hosts from each department."
+   },
+   {
+    "speaker": "Walter Hughes",
+    "title": "Finance Lead",
+    "time": "19:32",
+    "text": "One more finance note. The benevolence request process needs a decision before requests increase after the holidays."
+   },
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "20:05",
+    "text": "We will review the benevolence process on January 15. The goal is a clear path that protects dignity and keeps approvals consistent."
+   },
+   {
+    "speaker": "Renee Alvarez",
+    "title": "Executive Assistant",
+    "time": "20:44",
+    "text": "I have decisions recorded: repair path for HVAC pending final packet approval, background checks required before youth service, and benevolence review set for January 15."
+   },
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "21:22",
+    "text": "Good. Let us close by naming the win for January. We want guests welcomed well, leaders clear on their assignments, and no quiet pile of undecided items."
+   },
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "23:36",
+    "text": "Thank you, team. Renee will send the weekly update, and we will review open decisions first next Monday."
+   }
+  ],
+  "decisions": [
+   "Repair the HVAC systems now and plan replacement in the capital budget, pending final quote packet approval.",
+   "No youth volunteer serves alone with students until the background check is complete.",
+   "Review the benevolence request process on January 15."
+  ],
+  "actions": [
+   {
+    "text": "Grace will recruit six greeters for the 11 AM service by Friday, January 8.",
+    "owner": "Grace Okafor",
+    "speaker": "Grace Okafor",
+    "time": "02:39"
+   },
+   {
+    "text": "Walter to submit Q1 ministry budget requests by January 9.",
+    "owner": "Walter Hughes",
+    "speaker": "Walter Hughes",
+    "time": "04:52"
+   },
+   {
+    "text": "Tony will send the HVAC quote packet by Wednesday, January 6.",
+    "owner": "Tony Delgado",
+    "speaker": "Tony Delgado",
+    "time": "09:41"
+   },
+   {
+    "text": "Priya will finalize the January sermon series graphics by Monday, January 11.",
+    "owner": "Priya Nair",
+    "speaker": "Priya Nair",
+    "time": "11:47"
+   },
+   {
+    "text": "Hannah needs help scheduling background checks for youth volunteers by January 12.",
+    "owner": "Hannah Kim",
+    "speaker": "Hannah Kim",
+    "time": "13:24"
+   },
+   {
+    "text": "Victor will draft the Easter outreach plan by January 20.",
+    "owner": "Victor Ramos",
+    "speaker": "Victor Ramos",
+    "time": "15:31"
+   },
+   {
+    "text": "Caleb will order communion supplies for Q1 by Thursday, January 14.",
+    "owner": "Caleb Foster",
+    "speaker": "Caleb Foster",
+    "time": "16:08"
+   },
+   {
+    "text": "Renee, urgent, confirm guest speaker travel by tomorrow, January 5.",
+    "owner": "Renee Alvarez",
+    "speaker": "Renee Alvarez",
+    "time": "17:12"
+   },
+   {
+    "text": "Grace will plan the new member luncheon by January 18.",
+    "owner": "Grace Okafor",
+    "speaker": "Grace Okafor",
+    "time": "18:24"
+   }
+  ]
+ },
+ {
+  "id": "finance-facilities-2026-12-18",
+  "title": "Finance and Facilities Review",
+  "date": "2026-12-18",
+  "dept": "Finance",
+  "attendees": [
+   "Pastor Micah Thompson",
+   "Renee Alvarez",
+   "Walter Hughes",
+   "Tony Delgado",
+   "Grace Okafor",
+   "Priya Nair"
+  ],
+  "turns": [
+   {
+    "speaker": "Renee Alvarez",
+    "title": "Executive Assistant",
+    "time": "00:00",
+    "text": "Thank you for meeting before the holiday schedule gets crowded. We have three items: December giving, Q1 budget requests, and the HVAC quote."
+   },
+   {
+    "speaker": "Walter Hughes",
+    "title": "Finance Lead",
+    "time": "00:31",
+    "text": "December giving is strong, but the first report does not include every year end gift. I do not want leadership making decisions from a partial number."
+   },
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "01:08",
+    "text": "What is the clean reporting date?"
+   },
+   {
+    "speaker": "Walter Hughes",
+    "title": "Finance Lead",
+    "time": "01:22",
+    "text": "Walter will reconcile the December giving report by January 10 and send a one page summary to Pastor Micah and Renee."
+   },
+   {
+    "speaker": "Renee Alvarez",
+    "title": "Executive Assistant",
+    "time": "01:55",
+    "text": "I will keep the giving report open in the weekly update until the summary is sent."
+   },
+   {
+    "speaker": "Tony Delgado",
+    "title": "Facilities Lead",
+    "time": "02:18",
+    "text": "Facilities is seeing the sanctuary unit short cycle on cold mornings. It has not failed during a service, but the pattern is getting worse."
+   },
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "02:57",
+    "text": "What are we choosing between?"
+   },
+   {
+    "speaker": "Tony Delgado",
+    "title": "Facilities Lead",
+    "time": "03:12",
+    "text": "Repair now, or replace the sanctuary unit and repair the classroom wing. Tony will request a revised HVAC vendor quote with warranty terms by December 23."
+   },
+   {
+    "speaker": "Walter Hughes",
+    "title": "Finance Lead",
+    "time": "03:54",
+    "text": "Finance can cover the repair from the building reserve if the quote stays in the range we discussed. Replacement needs a capital plan and should not be rushed in December."
+   },
+   {
+    "speaker": "Grace Okafor",
+    "title": "Hospitality Lead",
+    "time": "04:36",
+    "text": "Hospitality can adjust room assignments if work happens during the week, but Sunday entrances need to stay clear and warm."
+   },
+   {
+    "speaker": "Tony Delgado",
+    "title": "Facilities Lead",
+    "time": "05:08",
+    "text": "The vendor can work Tuesday through Thursday. I will confirm the work window with Grace before any date is locked."
+   },
+   {
+    "speaker": "Priya Nair",
+    "title": "Communications Lead",
+    "time": "05:42",
+    "text": "If the building work affects service times or entrances, Communications needs the exact wording early so guests are not confused."
+   },
+   {
+    "speaker": "Renee Alvarez",
+    "title": "Executive Assistant",
+    "time": "06:15",
+    "text": "Decision for today: repair path first, replacement planned in the capital budget, and no public announcement unless service access changes."
+   },
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "06:52",
+    "text": "Agreed. Tony, bring the quote packet to the January leadership meeting with the warranty terms highlighted."
+   },
+   {
+    "speaker": "Tony Delgado",
+    "title": "Facilities Lead",
+    "time": "07:24",
+    "text": "Tony will bring the HVAC quote packet to the January leadership meeting."
+   },
+   {
+    "speaker": "Walter Hughes",
+    "title": "Finance Lead",
+    "time": "07:52",
+    "text": "On Q1 requests, departments need to separate one time purchases from monthly costs. Last year those were mixed together and the review took twice as long."
+   },
+   {
+    "speaker": "Renee Alvarez",
+    "title": "Executive Assistant",
+    "time": "08:31",
+    "text": "Renee will send the Q1 budget request template to department leads by December 20."
+   },
+   {
+    "speaker": "Grace Okafor",
+    "title": "Hospitality Lead",
+    "time": "09:02",
+    "text": "Hospitality will submit the welcome and luncheon costs in the template, including the January new member luncheon."
+   },
+   {
+    "speaker": "Priya Nair",
+    "title": "Communications Lead",
+    "time": "09:34",
+    "text": "Communications will submit printing, signage, and series graphic costs by January 7."
+   },
+   {
+    "speaker": "Walter Hughes",
+    "title": "Finance Lead",
+    "time": "10:06",
+    "text": "Thank you. Walter to submit Q1 ministry budget requests by January 9 after department requests are consolidated."
+   },
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "10:42",
+    "text": "What about benevolence requests during the holidays?"
+   },
+   {
+    "speaker": "Walter Hughes",
+    "title": "Finance Lead",
+    "time": "11:05",
+    "text": "Requests are steady. The process works, but approvals depend too much on who is available that day."
+   },
+   {
+    "speaker": "Renee Alvarez",
+    "title": "Executive Assistant",
+    "time": "11:38",
+    "text": "Renee will draft a benevolence approval rotation by January 13 for Pastor Micah to review."
+   },
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "12:14",
+    "text": "Good. Dignity and consistency both matter. No names or private details go into the leadership tracker."
+   },
+   {
+    "speaker": "Grace Okafor",
+    "title": "Hospitality Lead",
+    "time": "12:47",
+    "text": "Hospitality also needs lobby directional signs updated before the January series. Guests still ask where the youth rooms are."
+   },
+   {
+    "speaker": "Tony Delgado",
+    "title": "Facilities Lead",
+    "time": "13:20",
+    "text": "Tony will update lobby directional signs by January 22, after Communications confirms the wording."
+   },
+   {
+    "speaker": "Priya Nair",
+    "title": "Communications Lead",
+    "time": "13:52",
+    "text": "Priya will confirm lobby sign wording by January 15."
+   },
+   {
+    "speaker": "Walter Hughes",
+    "title": "Finance Lead",
+    "time": "14:24",
+    "text": "Finance will hold sign costs under Building Care so the project total stays visible."
+   },
+   {
+    "speaker": "Renee Alvarez",
+    "title": "Executive Assistant",
+    "time": "14:55",
+    "text": "I have four dates: template December 20, quote December 23, consolidated budget January 9, and giving summary January 10."
+   },
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "15:31",
+    "text": "That is clean. Let us protect the holiday week, keep Sunday warm and welcoming, and come back in January ready to decide."
+   },
+   {
+    "speaker": "Tony Delgado",
+    "title": "Facilities Lead",
+    "time": "16:04",
+    "text": "Facilities will check the sanctuary temperature before both Sunday services and report any change to Renee."
+   },
+   {
+    "speaker": "Grace Okafor",
+    "title": "Hospitality Lead",
+    "time": "16:36",
+    "text": "Hospitality will place two greeters near the side entrance in case the main doors are cold or crowded."
+   },
+   {
+    "speaker": "Renee Alvarez",
+    "title": "Executive Assistant",
+    "time": "17:08",
+    "text": "I will send these assignments today and carry the open decisions into the January leadership meeting."
+   }
+  ],
+  "decisions": [
+   "Use the repair path for HVAC first and plan replacement in the capital budget.",
+   "No public building announcement unless service access changes.",
+   "Keep private benevolence details out of the leadership tracker."
+  ],
+  "actions": [
+   {
+    "text": "Walter will reconcile the December giving report by January 10.",
+    "owner": "Walter Hughes",
+    "speaker": "Walter Hughes",
+    "time": "01:22"
+   },
+   {
+    "text": "Tony will request a revised HVAC vendor quote with warranty terms by December 23.",
+    "owner": "Tony Delgado",
+    "speaker": "Tony Delgado",
+    "time": "03:12"
+   },
+   {
+    "text": "Renee will send the Q1 budget request template to department leads by December 20.",
+    "owner": "Renee Alvarez",
+    "speaker": "Renee Alvarez",
+    "time": "08:31"
+   },
+   {
+    "text": "Walter to submit Q1 ministry budget requests by January 9.",
+    "owner": "Walter Hughes",
+    "speaker": "Walter Hughes",
+    "time": "10:06"
+   },
+   {
+    "text": "Renee will draft a benevolence approval rotation by January 13.",
+    "owner": "Renee Alvarez",
+    "speaker": "Renee Alvarez",
+    "time": "11:38"
+   },
+   {
+    "text": "Tony will update lobby directional signs by January 22.",
+    "owner": "Tony Delgado",
+    "speaker": "Tony Delgado",
+    "time": "13:20"
+   },
+   {
+    "text": "Priya will confirm lobby sign wording by January 15.",
+    "owner": "Priya Nair",
+    "speaker": "Priya Nair",
+    "time": "13:52"
+   }
+  ]
+ },
+ {
+  "id": "sunday-experience-2026-12-15",
+  "title": "Sunday Experience and Outreach Planning",
+  "date": "2026-12-15",
+  "dept": "Hospitality",
+  "attendees": [
+   "Pastor Micah Thompson",
+   "Renee Alvarez",
+   "Grace Okafor",
+   "Priya Nair",
+   "Caleb Foster",
+   "Hannah Kim",
+   "Victor Ramos"
+  ],
+  "turns": [
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "00:00",
+    "text": "Thank you for planning the Sunday experience as one team. Guests should feel expected, not processed, from the parking lot to the final song."
+   },
+   {
+    "speaker": "Grace Okafor",
+    "title": "Hospitality Lead",
+    "time": "00:38",
+    "text": "The welcome table is working, but the line forms when one person has to greet, answer questions, and hand out materials at the same time."
+   },
+   {
+    "speaker": "Priya Nair",
+    "title": "Communications Lead",
+    "time": "01:14",
+    "text": "Clear signs would help. Guests ask about restrooms, youth rooms, and where to take children during the first ten minutes."
+   },
+   {
+    "speaker": "Grace Okafor",
+    "title": "Hospitality Lead",
+    "time": "01:47",
+    "text": "Grace will prepare welcome table materials by January 9 and assign one host to questions only."
+   },
+   {
+    "speaker": "Renee Alvarez",
+    "title": "Executive Assistant",
+    "time": "02:18",
+    "text": "I will add welcome table materials to Sunday Welcome with Grace as owner."
+   },
+   {
+    "speaker": "Caleb Foster",
+    "title": "Worship Lead",
+    "time": "02:44",
+    "text": "Worship can support the flow by starting the prelude earlier, so the room feels settled before the welcome."
+   },
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "03:16",
+    "text": "That helps. A calm room gives guests time to find a seat without feeling watched."
+   },
+   {
+    "speaker": "Caleb Foster",
+    "title": "Worship Lead",
+    "time": "03:45",
+    "text": "Caleb will confirm the January worship flow by January 7, including prelude timing and communion Sundays."
+   },
+   {
+    "speaker": "Priya Nair",
+    "title": "Communications Lead",
+    "time": "04:20",
+    "text": "Communications needs final sermon titles before the graphics can be finished. Priya will finalize the January sermon series graphics by Monday, January 11."
+   },
+   {
+    "speaker": "Hannah Kim",
+    "title": "Youth Lead",
+    "time": "04:58",
+    "text": "Youth families need the same clarity. Parents ask where students check in and who is responsible for pickup."
+   },
+   {
+    "speaker": "Hannah Kim",
+    "title": "Youth Lead",
+    "time": "05:31",
+    "text": "Hannah will publish the youth check in and pickup guide by January 12."
+   },
+   {
+    "speaker": "Renee Alvarez",
+    "title": "Executive Assistant",
+    "time": "06:02",
+    "text": "Background checks are tied to that guide. Hannah needs help scheduling background checks for youth volunteers by January 12."
+   },
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "06:38",
+    "text": "We will not rush safety to fill a roster. If a volunteer is not cleared, they serve in a public role with another adult present."
+   },
+   {
+    "speaker": "Victor Ramos",
+    "title": "Outreach Lead",
+    "time": "07:15",
+    "text": "Outreach wants to invite nearby apartment communities in January, but I do not want an invitation to outrun our welcome capacity."
+   },
+   {
+    "speaker": "Grace Okafor",
+    "title": "Hospitality Lead",
+    "time": "07:52",
+    "text": "If greeter coverage is strong, Hospitality can receive more guests well. Grace will recruit six greeters for the 11 AM service by Friday, January 8."
+   },
+   {
+    "speaker": "Victor Ramos",
+    "title": "Outreach Lead",
+    "time": "08:31",
+    "text": "Then Victor will draft the Easter outreach plan by January 20 and keep January invitations focused on personal follow up."
+   },
+   {
+    "speaker": "Priya Nair",
+    "title": "Communications Lead",
+    "time": "09:08",
+    "text": "Priya will prepare a guest follow up card by January 13 with service times, next steps, and a simple contact option."
+   },
+   {
+    "speaker": "Renee Alvarez",
+    "title": "Executive Assistant",
+    "time": "09:44",
+    "text": "Who owns follow up after a guest card comes in?"
+   },
+   {
+    "speaker": "Grace Okafor",
+    "title": "Hospitality Lead",
+    "time": "10:05",
+    "text": "Hospitality owns the first contact within two days. Grace will confirm the guest follow up rotation by January 14."
+   },
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "10:42",
+    "text": "Good. A guest should hear from a person, not only receive a printed card."
+   },
+   {
+    "speaker": "Caleb Foster",
+    "title": "Worship Lead",
+    "time": "11:15",
+    "text": "Communion supplies also need to be ready before the January series. Caleb will order communion supplies for Q1 by Thursday, January 14."
+   },
+   {
+    "speaker": "Hannah Kim",
+    "title": "Youth Lead",
+    "time": "11:52",
+    "text": "Youth will host a family lunch after the second service in late January if the room is available."
+   },
+   {
+    "speaker": "Renee Alvarez",
+    "title": "Executive Assistant",
+    "time": "12:24",
+    "text": "Renee will check room availability for the youth family lunch by January 16."
+   },
+   {
+    "speaker": "Grace Okafor",
+    "title": "Hospitality Lead",
+    "time": "12:55",
+    "text": "The new member luncheon is January 18. Grace will plan the new member luncheon by January 18 and confirm table hosts."
+   },
+   {
+    "speaker": "Priya Nair",
+    "title": "Communications Lead",
+    "time": "13:33",
+    "text": "Communications will send the luncheon invitation after Grace confirms the RSVP deadline."
+   },
+   {
+    "speaker": "Victor Ramos",
+    "title": "Outreach Lead",
+    "time": "14:05",
+    "text": "Outreach will invite table hosts to bring one guest connection story, so new members hear how people found community here."
+   },
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "14:42",
+    "text": "That is the heart of it. Faith, family, and community have to be visible in the details."
+   },
+   {
+    "speaker": "Renee Alvarez",
+    "title": "Executive Assistant",
+    "time": "15:16",
+    "text": "Decisions recorded: welcome table gets a questions host, youth safety stays ahead of roster speed, and guest follow up happens within two days."
+   },
+   {
+    "speaker": "Grace Okafor",
+    "title": "Hospitality Lead",
+    "time": "15:55",
+    "text": "Hospitality will report greeter coverage and guest follow up counts each week."
+   },
+   {
+    "speaker": "Hannah Kim",
+    "title": "Youth Lead",
+    "time": "16:27",
+    "text": "Youth will report cleared volunteers and check in coverage before each youth night."
+   },
+   {
+    "speaker": "Caleb Foster",
+    "title": "Worship Lead",
+    "time": "16:58",
+    "text": "Worship will keep the room calm and the transitions clear."
+   },
+   {
+    "speaker": "Pastor Micah Thompson",
+    "title": "Senior Pastor",
+    "time": "17:29",
+    "text": "Thank you. Let us make Sunday feel like a home that was expecting company."
+   },
+   {
+    "speaker": "Renee Alvarez",
+    "title": "Executive Assistant",
+    "time": "18:02",
+    "text": "I will send the assignments today and bring open items to the January leadership meeting."
+   }
+  ],
+  "decisions": [
+   "Assign one welcome table host to questions only during peak arrival.",
+   "Youth safety stays ahead of roster speed.",
+   "Guest follow up happens within two days."
+  ],
+  "actions": [
+   {
+    "text": "Grace will prepare welcome table materials by January 9.",
+    "owner": "Grace Okafor",
+    "speaker": "Grace Okafor",
+    "time": "01:47"
+   },
+   {
+    "text": "Caleb will confirm the January worship flow by January 7.",
+    "owner": "Caleb Foster",
+    "speaker": "Caleb Foster",
+    "time": "03:45"
+   },
+   {
+    "text": "Priya will finalize the January sermon series graphics by Monday, January 11.",
+    "owner": "Priya Nair",
+    "speaker": "Priya Nair",
+    "time": "04:20"
+   },
+   {
+    "text": "Hannah will publish the youth check in and pickup guide by January 12.",
+    "owner": "Hannah Kim",
+    "speaker": "Hannah Kim",
+    "time": "05:31"
+   },
+   {
+    "text": "Grace will recruit six greeters for the 11 AM service by Friday, January 8.",
+    "owner": "Grace Okafor",
+    "speaker": "Grace Okafor",
+    "time": "07:52"
+   },
+   {
+    "text": "Victor will draft the Easter outreach plan by January 20.",
+    "owner": "Victor Ramos",
+    "speaker": "Victor Ramos",
+    "time": "08:31"
+   },
+   {
+    "text": "Priya will prepare a guest follow up card by January 13.",
+    "owner": "Priya Nair",
+    "speaker": "Priya Nair",
+    "time": "09:08"
+   },
+   {
+    "text": "Caleb will order communion supplies for Q1 by Thursday, January 14.",
+    "owner": "Caleb Foster",
+    "speaker": "Caleb Foster",
+    "time": "11:15"
+   },
+   {
+    "text": "Grace will plan the new member luncheon by January 18.",
+    "owner": "Grace Okafor",
+    "speaker": "Grace Okafor",
+    "time": "12:55"
+   }
+  ]
+ }
 ];
 const viewDefs={
-Admin:{person:2,label:'Admin view',detail:'Renee Alvarez, workspace administrator',nav:['Dashboard','Tasks','Projects','Create with AI','People','Sermons','Meeting Notes','Weekly Update','Automations','Admin','Try it with your team']},
-Pastor:{person:1,label:"Pastor's view",detail:'Pastor Micah Thompson, Senior Pastor',nav:['Dashboard','Tasks','Projects','Create with AI','People','Sermons','Meeting Notes','Weekly Update','Try it with your team']},
-'Executive Assistant':{person:2,label:'Executive Assistant view',detail:'Renee Alvarez, Executive Assistant',nav:['Dashboard','Tasks','Projects','Create with AI','People','Sermons','Meeting Notes','Weekly Update','Automations','Try it with your team']},
-Finance:{person:4,label:'Finance view',detail:'Walter Hughes, Finance Lead',nav:['Dashboard','Tasks','Projects','Create with AI','People','Sermons','Meeting Notes','Weekly Update','Try it with your team']},
-Member:{person:10,label:'Member view',detail:'Maya Ellis, Hospitality Team Member',nav:['Dashboard','Tasks','Projects','Create with AI','People','Sermons','Try it with your team']}
+Admin:{person:2,label:'Admin view',detail:'Renee Alvarez, workspace administrator',nav:['Dashboard','Tasks','Projects','Upload meeting notes','People','Sermons','Meeting Notes','Weekly Update','Automations','Admin','Try it with your team']},
+Pastor:{person:1,label:"Pastor's view",detail:'Pastor Micah Thompson, Senior Pastor',nav:['Dashboard','Tasks','Projects','Upload meeting notes','People','Sermons','Meeting Notes','Weekly Update','Try it with your team']},
+'Executive Assistant':{person:2,label:'Executive Assistant view',detail:'Renee Alvarez, Executive Assistant',nav:['Dashboard','Tasks','Projects','Upload meeting notes','People','Sermons','Meeting Notes','Weekly Update','Automations','Try it with your team']},
+Finance:{person:4,label:'Finance view',detail:'Walter Hughes, Finance Lead',nav:['Dashboard','Tasks','Projects','Upload meeting notes','People','Sermons','Meeting Notes','Weekly Update','Try it with your team']},
+Member:{person:10,label:'Member view',detail:'Maya Ellis, Hospitality Team Member',nav:['Dashboard','Tasks','Projects','Upload meeting notes','People','Sermons','Try it with your team']}
 };
 let currentView='Admin',currentPage='Dashboard',taskFilter='All',taskSearch='',hiddenWidgets=new Set(),suggestions=[],meetings=[];
+let selectedNoteId=null,noteSearch='',transcriptSearch='';
+let lastUpload=null,showSummary=false,showTaskReview=false;
 let workspaceMode='sample',churchName='Grace Community Church',departments=['Administration','Communications','Finance','Facilities','Hospitality','Worship','Youth','Outreach'];
 const TEST_KEY='leadershipOsTestWorkspaceV1';
+const NOTES_KEY='leadershipOsCustomTranscriptsV1';
+const TASKS_KEY='leadershipOsTaskDueDatesV1';
 const sampleSnapshot=JSON.parse(JSON.stringify({users,tasks,projects,sermons,notes,departments,churchName}));
 let permissions={
 'View all tasks':{Admin:1,Pastor:1,'Executive Assistant':1,Finance:0,Member:0},
 'Create tasks and projects':{Admin:1,Pastor:1,'Executive Assistant':1,Finance:1,Member:1},
 'Edit people':{Admin:1,Pastor:0,'Executive Assistant':1,Finance:0,Member:0},
+'Edit due dates':{Admin:1,Pastor:0,'Executive Assistant':1,Finance:1,Member:1},
 'View meeting notes':{Admin:1,Pastor:1,'Executive Assistant':1,Finance:1,Member:0},
 'Manage automations':{Admin:1,Pastor:0,'Executive Assistant':1,Finance:0,Member:0},
 'Approve decisions':{Admin:1,Pastor:1,'Executive Assistant':0,Finance:0,Member:0},
@@ -92,13 +946,65 @@ function currentPerson(){
  if(currentView==='Member')return users.find(u=>u.role==='Member')||users[users.length-1]||users[0];
  return users.find(u=>u.role==='Admin')||users.find(u=>u.role==='Executive Assistant')||users[0];
 }
+
+function normalizeNote(n){
+ if(!n)return n;
+ const turns=Array.isArray(n.turns)&&n.turns.length?n.turns:[{speaker:'Meeting notes',title:'',time:'00:00',text:n.body||''}];
+ return {id:n.id||('note-'+Math.random().toString(36).slice(2,9)),title:n.title||'Untitled transcript',date:n.date||'',dept:n.dept||'Administration',
+ attendees:Array.isArray(n.attendees)?n.attendees:[],turns:turns.map(t=>({speaker:t.speaker||'Speaker',title:t.title||'',time:t.time||'',text:t.text||''})),
+ decisions:Array.isArray(n.decisions)?n.decisions:[],actions:Array.isArray(n.actions)?n.actions:[],custom:!!n.custom};
+}
+function noteText(n){return [n.title,n.date,n.dept,(n.attendees||[]).join(' '),(n.decisions||[]).join(' '),
+ (n.actions||[]).map(a=>a.text+' '+a.owner+' '+a.speaker+' '+a.time).join(' '),
+ (n.turns||[]).map(t=>t.speaker+' '+t.title+' '+t.time+' '+t.text).join(' ')].join(' ')}
+function extractDecisions(n){
+ if(n.decisions&&n.decisions.length)return n.decisions;
+ return n.turns.filter(t=>/\b(decided|decision|agreed|approved|we will go with|decision recorded|decisions recorded)\b/i.test(t.text)).map(t=>t.text);
+}
+function extractActions(n){
+ if(n.actions&&n.actions.length)return n.actions;
+ const out=[];
+ n.turns.forEach(t=>{
+  t.text.split(/(?<=[.!?])\s+/).forEach(sentence=>{
+   if(/\b(will|needs help|waiting for approval|to submit|to confirm|to draft|to order|to prepare|to publish|to send|to update)\b/i.test(sentence)&&sentence.length>18){
+    const found=users.find(u=>sentence.toLowerCase().includes(u.name.replace('Pastor ','').split(' ')[0].toLowerCase()));
+    out.push({text:sentence.trim(),owner:found?found.name:t.speaker,speaker:t.speaker,time:t.time});
+   }});
+ });
+ return out.slice(0,14);
+}
+function parseTranscript(text){
+ const turns=[];let current=null;
+ const cleanName=x=>x.replace(/[\[\]()]/g,'').trim();
+ text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).forEach(line=>{
+  let m=line.match(/^\[?(\d{1,2}:\d{2}(?::\d{2})?)\]?\s+([^:]{2,60}):\s*(.+)$/);
+  if(!m){const m2=line.match(/^([^:(]{2,60})\s*\((\d{1,2}:\d{2}(?::\d{2})?)\)\s*:\s*(.+)$/);if(m2)m=[m2[0],m2[2],m2[1],m2[3]]}
+  if(!m){const m3=line.match(/^([A-Z][A-Za-z.' -]{1,58}):\s*(.+)$/);if(m3)m=[m3[0],'',m3[1],m3[2]]}
+  if(m){
+   const speaker=cleanName(m[2]);
+   const known=users.find(u=>u.name.toLowerCase()===speaker.toLowerCase()||u.name.replace('Pastor ','').toLowerCase()===speaker.toLowerCase());
+   current={speaker:known?known.name:speaker,title:known?known.title:'',time:m[1]||'',text:m[3].trim()};
+   turns.push(current);
+  }else if(current){current.text+=' '+line}
+  else{current={speaker:'Speaker',title:'',time:'',text:line};turns.push(current)}
+ });
+ return turns;
+}
+function highlight(text,q){
+ const safe=esc(text);if(!q)return safe;
+ const pattern=q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ return safe.replace(new RegExp('('+pattern+')','ig'),'<mark>$1</mark>');
+}
 function saveTest(){
- if(workspaceMode!=='test')return;
- try{localStorage.setItem(TEST_KEY,JSON.stringify({churchName,departments,users,tasks,projects,sermons,notes,meetings}))}catch(e){}
+ try{
+  if(workspaceMode==='test')localStorage.setItem(TEST_KEY,JSON.stringify({churchName,departments,users,tasks,projects,sermons,notes,meetings}));
+  else{localStorage.setItem(NOTES_KEY,JSON.stringify(notes.filter(n=>n.custom)));
+   localStorage.setItem(TASKS_KEY,JSON.stringify(tasks.map(t=>({id:t.id,title:t.title,due:t.due,history:t.history||[]}))));}
+ }catch(e){}
 }
 function applyWorkspace(data,mode){
  workspaceMode=mode;churchName=data.churchName||'Your Church';departments=data.departments||departments;
- users=data.users||[];tasks=data.tasks||[];projects=data.projects||[];sermons=data.sermons||[];notes=data.notes||[];meetings=data.meetings||[];suggestions=[];
+ users=data.users||[];tasks=data.tasks||[];projects=data.projects||[];sermons=data.sermons||[];notes=(data.notes||[]).map(normalizeNote);meetings=data.meetings||[];suggestions=[];selectedNoteId=null;transcriptSearch='';
 }
 function scopedTasks(){
  if(currentView==='Finance')return tasks.filter(t=>t.dept===(currentPerson()||{}).dept);
@@ -122,9 +1028,65 @@ function renderChrome(){
  $('#mainNav').innerHTML=viewDefs[currentView].nav.map(p=>`<button class="navbtn ${p===currentPage?'active':''}" data-action="page" data-page="${p}">${p}</button>`).join('');
 }
 function widget(id,label,value,filter){if(hiddenWidgets.has(id))return '';return `<button class="widget" data-action="stat" data-filter="${filter}"><b>${value}</b><span>${label}</span></button>`}
+
+function canEditDue(t){
+ if(!permissions['Edit due dates']||!permissions['Edit due dates'][currentView])return false;
+ if(currentView==='Admin'||currentView==='Executive Assistant')return true;
+ if(currentView==='Finance')return t.dept===(currentPerson()||{}).dept;
+ if(currentView==='Member')return t.owner===(currentPerson()||{}).id;
+ return false;
+}
+function taskHealth(t){
+ if(t.status==='Complete')return {label:'Complete',cls:'complete'};
+ if(t.status==='On hold')return {label:'On hold',cls:'hold'};
+ const today=new Date();today.setHours(0,0,0,0);
+ const due=new Date(t.due+'T00:00:00');
+ const days=Math.round((due-today)/86400000);
+ if(isNaN(days))return {label:'No due date',cls:'help'};
+ if(days<0)return {label:'Overdue by '+Math.abs(days)+' day'+(Math.abs(days)===1?'':'s'),cls:'help'};
+ if(days===0)return {label:'Due today',cls:'decision'};
+ if(days<=3)return {label:'Due soon, '+days+' day'+(days===1?'':'s'),cls:'decision'};
+ return {label:'On track',cls:'progress'};
+}
+function dueCell(t){
+ const h=taskHealth(t);
+ const picker=canEditDue(t)
+  ? `<input type="date" class="due-input" data-task-id="${t.id}" value="${esc(t.due)}" aria-label="Due date for ${esc(t.title)}">`
+  : `<span>${esc(t.due)}</span>`;
+ return `${picker}<br><span class="health ${h.cls}">${esc(h.label)}</span>`;
+}
+function changeDueDate(id,newDue){
+ const t=tasks.find(x=>String(x.id)===String(id));
+ if(!t||!newDue||t.due===newDue||!canEditDue(t))return false;
+ const oldDue=t.due,me=currentPerson()||{};
+ t.due=newDue;
+ t.history=Array.isArray(t.history)?t.history:[];
+ t.history.unshift({at:new Date().toISOString(),who:(me.name||currentView)+' ('+currentView+' view)',oldDue,newDue});
+ saveTest();render();
+ return true;
+}
+function openTaskDetail(id){
+ const t=tasks.find(x=>String(x.id)===String(id));if(!t)return;
+ const h=taskHealth(t),history=Array.isArray(t.history)?t.history:[];
+ $('#modalRoot').innerHTML=`<div class="modal-back"><section class="modal" role="dialog" aria-modal="true">
+ <p class="eyebrow">Task detail</p><h2 style="font-family:Georgia,serif;color:var(--navy);margin:0 0 6px">${esc(t.title)}</h2>
+ <p class="meta">${esc(t.project||'No project')} | ${esc(t.dept)} | ${esc(t.status)} | ${esc(t.priority)} priority</p>
+ ${personCell(t.owner)}
+ <div class="field" style="margin-top:14px"><label>Due date ${canEditDue(t)?'(editable in '+esc(currentView)+' view)':'(not editable in '+esc(currentView)+' view)'}</label>
+ ${canEditDue(t)?`<input type="date" class="due-input" data-task-id="${t.id}" value="${esc(t.due)}" aria-label="Due date for ${esc(t.title)}">`:`<input type="date" value="${esc(t.due)}" disabled>`}
+ <span class="health ${h.cls}">${esc(h.label)}</span></div>
+ <h3>History</h3>${history.length?`<ul>${history.map(x=>`<li>Due date changed from ${esc(x.oldDue)} to ${esc(x.newDue)} by ${esc(x.who)} on ${esc(String(x.at).slice(0,10))}.</li>`).join('')}</ul>`:'<p>No changes recorded yet.</p>'}
+ <div class="toolbar"><button class="btn" data-action="closeModal">Close</button></div></section></div>`;
+ bindDueInputs();
+}
+function bindDueInputs(){
+ document.querySelectorAll('.due-input').forEach(input=>{
+  input.onchange=()=>{changeDueDate(input.dataset.taskId,input.value)};
+ });
+}
 function dashboard(){
  const list=scopedTasks(),open=list.filter(t=>t.status!=='Complete');
- const attention=list.filter(t=>['Needs a decision','Waiting for approval','Needs help'].includes(t.status));
+ const attention=list.filter(t=>['Needs a decision','Waiting for approval','Needs help'].includes(t.status)||['help','decision'].includes(taskHealth(t).cls)&&t.status!=='Complete');
  const widgets=[
   widget('open','Open tasks',open.length,'All'),
   widget('decision','Needs a decision',list.filter(t=>t.status==='Needs a decision').length,'Needs a decision'),
@@ -133,7 +1095,7 @@ function dashboard(){
  ].join('');
  return `<section class="panel try-card"><p class="eyebrow">Test your process</p><h2>Try it with your team</h2><p class="lede">Clear the sample church and plug in your own team and meeting notes to test the system. Nothing is sent anywhere.</p><button class="btn gold" data-action="page" data-page="Try it with your team">${workspaceMode==='test'?'Open your test workspace':'Start with your team'}</button></section><section class="panel"><p class="eyebrow">${esc(viewDefs[currentView].label)}</p><h1>Good morning.</h1><p class="lede">Here is the work that needs attention in your view. Select a number to open the matching tasks.</p>
  <div class="grid">${widgets}</div>
- <div class="toolbar"><button class="btn primary" data-action="page" data-page="Create with AI">Create with AI</button><button class="btn" data-action="page" data-page="Tasks">Create a task</button><button class="btn" id="customizeBtn">Customize widgets</button></div>
+ <div class="toolbar"><button class="btn primary" data-action="page" data-page="Upload meeting notes">Upload meeting notes</button><button class="btn" data-action="page" data-page="Tasks">Create a task</button><button class="btn" id="customizeBtn">Customize widgets</button></div>
  <div id="customizeBox" class="hidden notice"><strong>Show widgets</strong>${[['open','Open tasks'],['decision','Needs a decision'],['approval','Waiting for approval'],['complete','Complete']].map(w=>`<label class="checkrow"><input type="checkbox" class="widgetToggle" value="${w[0]}" ${hiddenWidgets.has(w[0])?'':'checked'}> ${w[1]}</label>`).join('')}</div>
  </section>
  <section class="panel"><h2>Needs attention</h2>${taskTable(attention.slice(0,6))}</section>
@@ -142,11 +1104,11 @@ function dashboard(){
 }
 function taskTable(list){
  if(!list.length)return '<p class="lede">No tasks match this view.</p>';
- return `<table><thead><tr><th>Task</th><th>Owner</th><th>Department</th><th>Due</th><th>Status</th><th>Priority</th></tr></thead><tbody>${list.map(t=>`<tr><td><strong>${esc(t.title)}</strong><br><span class="meta">${esc(t.project||'No project')}</span></td><td>${personCell(t.owner)}</td><td>${esc(t.dept)}</td><td>${esc(t.due)}</td><td><span class="status"><span class="dot ${statusClass(t.status)}"></span>${esc(t.status)}</span></td><td>${esc(t.priority)}</td></tr>`).join('')}</tbody></table>`;
+ return `<table><thead><tr><th>Task</th><th>Owner</th><th>Department</th><th>Due</th><th>Status</th><th>Priority</th></tr></thead><tbody>${list.map(t=>`<tr><td><button class="task-link" data-action="taskDetail" data-id="${t.id}"><strong>${esc(t.title)}</strong></button><br><span class="meta">${esc(t.project||'No project')}</span></td><td>${personCell(t.owner)}</td><td>${esc(t.dept)}</td><td>${dueCell(t)}</td><td><span class="status"><span class="dot ${statusClass(t.status)}"></span>${esc(t.status)}</span></td><td>${esc(t.priority)}</td></tr>`).join('')}</tbody></table>`;
 }
 function tasksPage(){
  let list=scopedTasks().filter(t=>(taskFilter==='All'||t.status===taskFilter)&&(t.title+' '+t.dept+' '+user(t.owner).name).toLowerCase().includes(taskSearch.toLowerCase()));
- return `<section class="panel"><p class="eyebrow">Tasks</p><h1>Tasks</h1><p class="lede">Every task has one owner, one department, and one due date.</p>
+ return `<section class="panel"><p class="eyebrow">Tasks</p><h1>Tasks</h1><p class="lede">Every task has one owner, one department, and one due date. Due dates are editable in this view where your role allows: Admin and Executive Assistant can edit any task, Finance can edit Finance tasks, and members can edit their own tasks.</p>
  <div class="toolbar"><input id="taskSearch" placeholder="Search tasks" value="${esc(taskSearch)}"><select id="taskFilter"><option>All</option>${statuses.map(s=>`<option ${s===taskFilter?'selected':''}>${s}</option>`).join('')}</select>
  ${['Admin','Executive Assistant'].includes(currentView)?'<button class="btn" id="exportBtn">Export tasks CSV</button>':''}</div>
  ${taskTable(list)}</section>
@@ -168,9 +1130,16 @@ function projectsPage(){
  <div class="field"><label>Due date</label><input type="date" name="due" required value="2027-02-01"></div><div class="field"><label>&nbsp;</label><button class="btn primary">Create project</button></div></form><p id="projectMsg" class="notice hidden"></p></section>`;
 }
 function aiPage(){
- return `<section class="panel"><p class="eyebrow">Create with AI</p><h1>Turn meeting notes into assigned work.</h1><p class="lede">Paste notes below. The system suggests tasks with owners, departments, dates, and statuses for review before anything is added.</p>
- <form id="aiForm"><div class="field"><label>Meeting notes</label><textarea name="notes" placeholder="Paste your meeting notes here, one action item per line.">${workspaceMode==='sample'?'Grace will recruit 6 greeters for the 11 AM service by Friday.\nWalter to submit Q1 ministry budget requests by January 9.\nTony is waiting for approval on the HVAC vendor quote.\nHannah needs help scheduling background checks for youth volunteers by January 12.\nRenee, urgent, confirm guest speaker travel by tomorrow.':''}</textarea></div>
- <div class="toolbar"><button class="btn primary">Find suggested tasks</button></div></form><div id="suggestionBox">${suggestionHtml()}</div></section>`;
+ return `<section class="panel"><p class="eyebrow">Upload meeting notes</p><h1>Upload meeting notes.</h1>
+ <p class="lede">Upload or paste meeting notes or a full transcript once. Then choose a summary document, tasks for the tracker, or both.</p>
+ <form id="aiForm"><div class="formgrid">
+ <div class="field"><label>Meeting title</label><input name="title" value="Leadership Meeting"></div>
+ <div class="field"><label>Date</label><input type="date" name="date" value="2027-01-04"></div>
+ <div class="field"><label>Attendees, separated by commas</label><input name="attendees" placeholder="Pastor Micah Thompson, Renee Alvarez"></div>
+ <div class="field"><label>Upload notes file</label><input type="file" id="notesFileInput" accept=".txt,.md,text/plain"></div>
+ <div class="field full"><label>Meeting notes or transcript</label><textarea name="notes" id="notesText" placeholder="Paste meeting notes or a transcript with speaker labels and timestamps.">${workspaceMode==='sample'?'[02:39] Grace Okafor: Grace will recruit six greeters for the 11 AM service by Friday, January 8.\n[04:52] Walter Hughes: Walter to submit Q1 ministry budget requests by January 9.\n[07:26] Tony Delgado: Tony is waiting for approval on the HVAC vendor quote.\n[13:24] Hannah Kim: Hannah needs help scheduling background checks for youth volunteers by January 12.\n[17:12] Renee Alvarez: Renee, urgent, confirm guest speaker travel by tomorrow.':''}</textarea></div>
+ </div><div class="toolbar"><button class="btn primary">Upload meeting notes</button></div></form></section>
+ ${uploadOutputHtml()}`;
 }
 function suggestionHtml(){
  if(!suggestions.length)return '';
@@ -207,16 +1176,58 @@ function sermonsPage(){
  <div class="toolbar"><input id="sermonSearch" placeholder="Search sermons"></div><div id="sermonList">${sermonList('')}</div></section>`;
 }
 function sermonList(q){const list=sermons.filter(s=>(s.title+s.series+s.scripture+s.speaker).toLowerCase().includes(q.toLowerCase()));return `<div class="grid2">${list.map(s=>`<article class="card"><h3>${esc(s.title)}</h3><p class="meta">${esc(s.series)} | ${esc(s.date)}</p><p>${esc(s.scripture)}<br><span class="meta">${esc(s.speaker)}</span></p><button class="btn small" data-action="sermon" data-title="${esc(s.title)}">Watch sermon</button></article>`).join('')||'<p>No sermons match.</p>'}</div>`}
+
 function notesPage(){
- return `<section class="panel"><p class="eyebrow">Meeting notes</p><h1>Meeting notes</h1><p class="lede">Searchable notes for users with permission. Create with AI can turn these notes into suggested tasks.</p>
- <div class="toolbar"><input id="noteSearch" placeholder="Search meeting notes"></div><div id="noteList">${noteList('')}</div></section>`;
+ const selected=notes.find(n=>n.id===selectedNoteId);
+ if(selected)return transcriptPage(selected);
+ return `<section class="panel"><p class="eyebrow">Meeting transcripts</p><h1>Meeting transcripts</h1>
+ <p class="lede">Full transcripts for users with permission. Search every word, open a transcript, and turn its action items into suggested tasks.</p>
+ <div class="toolbar"><input id="noteSearch" placeholder="Search all transcripts" value="${esc(noteSearch)}"></div>
+ <div id="noteList">${noteList(noteSearch)}</div></section>
+ <section class="panel"><h2>Paste a transcript</h2>
+ <p class="lede">Paste a full transcript with speaker labels and timestamps when you have them. The system reads the speakers, saves the transcript to this library, and keeps it searchable in this browser.</p>
+ <form id="transcriptForm" class="formgrid">
+ <div class="field"><label>Title</label><input name="title" required placeholder="Leadership Meeting"></div>
+ <div class="field"><label>Date</label><input type="date" name="date" required value="2027-01-11"></div>
+ <div class="field"><label>Department</label><select name="dept">${departments.map(d=>`<option>${esc(d)}</option>`).join('')}</select></div>
+ <div class="field"><label>Attendees, separated by commas</label><input name="attendees" placeholder="Pastor Micah Thompson, Renee Alvarez"></div>
+ <div class="field full"><label>Transcript</label><textarea name="transcript" required style="min-height:180px" placeholder="[00:00] Pastor Micah Thompson: Good morning, everyone.&#10;[00:42] Renee Alvarez: I will send the weekly update on Monday."></textarea></div>
+ <div class="field"><button class="btn primary">Save transcript</button></div>
+ </form><p id="transcriptMsg" class="notice hidden"></p></section>`;
 }
-function noteList(q){const list=notes.filter(n=>(n.title+n.dept+n.body).toLowerCase().includes(q.toLowerCase()));return list.map(n=>`<article class="card" style="margin-bottom:10px"><h3>${esc(n.title)}</h3><p class="meta">${esc(n.dept)} | ${esc(n.date)}</p><p>${esc(n.body)}</p></article>`).join('')||'<p>No notes match.</p>'}
+function noteList(q){
+ const list=notes.filter(n=>noteText(n).toLowerCase().includes(q.toLowerCase()));
+ return list.map(n=>`<article class="card" style="margin-bottom:10px"><h3>${esc(n.title)}</h3>
+ <p class="meta">${esc(n.dept)} | ${esc(n.date)} | ${n.turns.length} speaker turns | ${extractDecisions(n).length} decisions | ${extractActions(n).length} action items</p>
+ <p class="meta">Attendees: ${esc((n.attendees||[]).join(', ')||'Not listed')}</p>
+ <p>${esc((n.turns[0]||{}).text||'')}</p>
+ <button class="btn small" data-action="openNote" data-id="${esc(n.id)}">Open transcript</button>
+ <button class="btn small" data-action="aiFromTranscript" data-id="${esc(n.id)}">Use for summary and tasks</button></article>`).join('')||'<p>No transcripts match.</p>';
+}
+function transcriptPage(n){
+ const q=transcriptSearch.trim();
+ const decisions=extractDecisions(n),actions=extractActions(n);
+ const matchCount=q?n.turns.filter(t=>(t.speaker+' '+t.title+' '+t.text).toLowerCase().includes(q.toLowerCase())).length:0;
+ return `<section class="panel"><button class="btn small" data-action="backNotes">Back to transcripts</button>
+ <p class="eyebrow" style="margin-top:14px">Meeting transcript</p><h1>${esc(n.title)}</h1>
+ <p class="meta">${esc(n.dept)} | ${esc(n.date)} | ${n.turns.length} speaker turns</p>
+ <p class="meta">Attendees: ${esc((n.attendees||[]).join(', ')||'Not listed')}</p>
+ <div class="toolbar"><input id="transcriptSearch" placeholder="Search within this transcript" value="${esc(transcriptSearch)}">
+ <button class="btn gold" data-action="aiFromTranscript" data-id="${esc(n.id)}">Use for summary and tasks</button></div>
+ ${q?`<p class="notice">${matchCount} matching speaker turn${matchCount===1?'':'s'} for "${esc(q)}". Matches are highlighted below.</p>`:''}
+ <div class="grid2">
+ <section class="card"><h3>Decisions</h3>${decisions.length?`<ul>${decisions.map(d=>`<li>${highlight(d,q)}</li>`).join('')}</ul>`:'<p>No decisions were extracted from this transcript.</p>'}</section>
+ <section class="card"><h3>Action items</h3>${actions.length?`<ul>${actions.map(a=>`<li><strong>${highlight(a.text,q)}</strong><br><span class="meta">Owner: ${esc(a.owner||'To confirm')} | Source: ${esc(a.speaker)}${a.time?' at '+esc(a.time):''}</span></li>`).join('')}</ul>`:'<p>No action items were extracted from this transcript.</p>'}</section>
+ </div></section>
+ <section class="panel transcript-doc"><h2>Full transcript</h2>
+ ${n.turns.map(t=>`<article class="turn"><div class="turn-head"><span class="turn-time">${esc(t.time||'--:--')}</span><strong>${highlight(t.speaker,q)}</strong>${t.title?`<span class="meta">${esc(t.title)}</span>`:''}</div><p>${highlight(t.text,q)}</p></article>`).join('')}
+ </section>`;
+}
 function weeklyPage(){
  const list=scopedTasks(),done=list.filter(t=>t.status==='Complete'),decisions=list.filter(t=>['Needs a decision','Waiting for approval'].includes(t.status)),help=list.filter(t=>t.status==='Needs help'),open=list.filter(t=>t.status!=='Complete');
- const section=(title,items)=>`<h2>${title}</h2>${items.length?`<ul>${items.map(t=>`<li><strong>${esc(t.title)}</strong>, ${esc(user(t.owner).name)}, due ${esc(t.due)}, ${esc(t.status)}</li>`).join('')}</ul>`:'<p>None this week.</p>'}`;
+ const section=(title,items)=>`<h2>${title}</h2>${items.length?`<ul>${items.map(t=>`<li><strong>${esc(t.title)}</strong>, ${esc(user(t.owner).name)}, due ${esc(t.due)} (${esc(taskHealth(t).label)}), ${esc(t.status)}</li>`).join('')}</ul>`:'<p>None this week.</p>'}`;
  return `<section class="panel"><p class="eyebrow">Weekly update</p><h1>Leadership weekly update</h1><p class="lede">Generated from current tasks in the ${esc(viewDefs[currentView].label)}. Review before sending.</p>
- ${section('Completed',done)}${section('Decisions needed',decisions)}${section('Needs help',help)}${section('Open work',open)}
+ ${section('Overdue and due soon',open.filter(t=>['help','decision'].includes(taskHealth(t).cls)))}${section('Completed',done)}${section('Decisions needed',decisions)}${section('Needs help',help)}${section('Open work',open)}
  <div class="toolbar"><button class="btn primary" id="copyWeekly">Copy weekly update</button><button class="btn" onclick="window.print()">Print</button></div><p id="weeklyMsg" class="notice hidden"></p></section>`;
 }
 function automationsPage(){
@@ -254,11 +1265,14 @@ function tryPage(){
   <label class="btn file-btn">Import setup file<input type="file" id="importSetupInput" accept="application/json,.json" hidden></label></div>
   <p class="notice">Download the setup file when you are done testing. If you sign and pay, this information carries over into your live workspace, so your team, departments, and tasks do not have to be entered twice.</p>
   <p id="tryMsg" class="notice hidden"></p></section>
-  <section class="panel"><p class="eyebrow">Step 2</p><h2>Paste your meeting notes</h2>
+  <section class="panel"><p class="eyebrow">Step 2</p><h2>Upload meeting notes</h2>
   <p class="lede">One action item per line works best. The system suggests tasks with owners, departments, and dates for your review.</p>
-  <form id="aiForm"><div class="field"><label>Meeting notes</label><textarea name="notes" placeholder="Example: Dana will confirm Sunday greeters by Friday."></textarea></div>
-  <div class="toolbar"><button class="btn primary">Find suggested tasks</button></div></form>
-  <div id="suggestionBox">${suggestionHtml()}</div></section>
+  <form id="aiForm"><div class="formgrid"><div class="field"><label>Meeting title</label><input name="title" value="Leadership Meeting"></div>
+  <div class="field"><label>Date</label><input type="date" name="date" value="2027-01-11"></div>
+  <div class="field"><label>Attendees, separated by commas</label><input name="attendees" placeholder="Names from your team"></div>
+  <div class="field"><label>Upload notes file</label><input type="file" id="notesFileInput" accept=".txt,.md,text/plain"></div>
+  <div class="field full"><label>Meeting notes or transcript</label><textarea name="notes" id="notesText" placeholder="Example: [00:42] Dana Lee: Dana will confirm Sunday greeters by Friday."></textarea></div></div>
+  <div class="toolbar"><button class="btn primary">Upload meeting notes</button></div></form></section>${uploadOutputHtml()}
   <section class="panel"><h2>Your workspace so far</h2><p>${users.length} people | ${departments.length} departments | ${tasks.length} tasks | ${projects.length} projects</p>
   <div class="toolbar"><button class="btn" data-action="page" data-page="Dashboard">Open dashboard</button><button class="btn" data-action="page" data-page="People">Open org chart</button><button class="btn" data-action="page" data-page="Tasks">Open tasks</button></div></section>`;
  }
@@ -300,22 +1314,120 @@ function importSetup(file){
  };
  reader.readAsText(file);
 }
+
+function uploadFromText(text,meta){
+ const turns=parseTranscript(text);
+ const note=normalizeNote({id:'upload-'+Date.now(),title:(meta&&meta.title)||'Leadership Meeting',
+  date:(meta&&meta.date)||'',dept:(meta&&meta.dept)||'Administration',
+  attendees:(meta&&meta.attendees&&meta.attendees.length)?meta.attendees:[...new Set(turns.map(t=>t.speaker))],turns,decisions:[],actions:[]});
+ note.decisions=extractDecisions(note);note.actions=extractActions(note);
+ lastUpload=note;showSummary=false;showTaskReview=false;
+ suggestions=note.actions.length?note.actions.map(a=>{const parsed=parseNotes(a.text)[0]||{};
+  return {...parsed,source:a.speaker+(a.time?' at '+a.time:'')+': '+a.text}}):parseNotes(text);
+ return note;
+}
+function summaryBullets(n){
+ const bullets=[];
+ (n.decisions||[]).forEach(d=>bullets.push('Decision: '+d));
+ const topics=n.turns.filter(t=>t.text.length>70&&!/\b(will|needs help|waiting for approval)\b/i.test(t.text)).slice(0,4);
+ topics.forEach(t=>bullets.push(t.speaker+': '+t.text));
+ if(!bullets.length)n.turns.slice(0,5).forEach(t=>bullets.push(t.speaker+': '+t.text));
+ return bullets.slice(0,8);
+}
+function summaryActionRows(n){
+ return extractActions(n).map(a=>{const parsed=parseNotes(a.text)[0]||{};
+  return {text:a.text,owner:a.owner||user(parsed.owner).name,due:parsed.due||'',speaker:a.speaker,time:a.time||''}});
+}
+function summaryText(n){
+ const lines=[churchName,n.title,(n.date||'')+' | Attendees: '+((n.attendees||[]).join(', ')||'Not listed'),'','Summary'];
+ summaryBullets(n).forEach(b=>lines.push('- '+b));
+ lines.push('','Decisions');
+ (extractDecisions(n).length?extractDecisions(n):['No decisions recorded.']).forEach(d=>lines.push('- '+d));
+ lines.push('','Action items');
+ summaryActionRows(n).forEach(a=>lines.push('- '+a.text+' Owner: '+a.owner+'. Due: '+a.due+'. Source: '+a.speaker+(a.time?' at '+a.time:'')+'.'));
+ return lines.join('\n');
+}
+function summaryHtml(n){
+ const rows=summaryActionRows(n);
+ return `<article class="summary-doc" id="summaryDoc">
+ <div class="summary-head"><img src="logo.svg" alt="${esc(churchName)} logo">
+ <div><p class="eyebrow">Meeting summary</p><h2>${esc(n.title)}</h2>
+ <p class="meta">${esc(churchName)} | ${esc(n.date||'Date not set')}</p>
+ <p class="meta">Attendees: ${esc((n.attendees||[]).join(', ')||'Not listed')}</p></div></div>
+ <h3>Summary</h3><ul>${summaryBullets(n).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+ <h3>Decisions</h3>${extractDecisions(n).length?`<ul>${extractDecisions(n).map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:'<p>No decisions recorded.</p>'}
+ <h3>Action items</h3>${rows.length?`<table><thead><tr><th>Action item</th><th>Owner</th><th>Due</th><th>Source</th></tr></thead>
+ <tbody>${rows.map(a=>`<tr><td>${esc(a.text)}</td><td>${esc(a.owner)}</td><td>${esc(a.due)}</td><td>${esc(a.speaker)}${a.time?' at '+esc(a.time):''}</td></tr>`).join('')}</tbody></table>`:'<p>No action items extracted.</p>'}
+ </article>
+ <div class="toolbar"><button class="btn" id="copySummaryBtn">Copy summary</button>
+ <button class="btn" id="printSummaryBtn">Print summary</button>
+ <button class="btn gold" id="downloadSummaryBtn">Download summary</button></div>
+ <p id="summaryMsg" class="notice hidden"></p>`;
+}
+function uploadOutputHtml(){
+ if(!lastUpload)return '';
+ return `<section class="panel output-panel"><p class="eyebrow">Choose outputs</p>
+ <h2>What should this upload become?</h2>
+ <p class="lede">Choose one or both. Both come from the same upload, with no need to paste the notes again.</p>
+ <form id="outputForm">
+ <label class="checkrow"><input type="checkbox" name="summary" ${showSummary?'checked':''}> <span><strong>Create a summary</strong><br><span class="meta">Bullet summary plus action items as a clean branded document to distribute.</span></span></label>
+ <label class="checkrow"><input type="checkbox" name="tasks" ${showTaskReview?'checked':''}> <span><strong>Add tasks to tracker</strong><br><span class="meta">Review suggested tasks linked to the source speaker and timestamp, then add all.</span></span></label>
+ <div class="toolbar"><button class="btn primary">Generate selected outputs</button></div></form>
+ ${showSummary?summaryHtml(lastUpload):''}
+ ${showTaskReview?`<h2 style="margin-top:18px">Suggested tasks for the tracker</h2><div id="suggestionBox">${suggestionHtml()}</div>`:''}
+ </section>`;
+}
+function downloadSummary(){
+ if(!lastUpload)return;
+ const doc='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>'+esc(lastUpload.title)+' Summary</title>'+
+ '<style>body{font-family:Verdana,Geneva,Tahoma,sans-serif;color:#202833;max-width:820px;margin:32px auto;padding:0 24px;line-height:1.5}h1{font-family:Georgia,serif;color:#16283f;font-weight:normal}.brand{border-bottom:4px solid #b8893b;padding-bottom:14px;margin-bottom:20px}.meta{color:#68707c}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #d9d4c8;padding:8px;text-align:left;vertical-align:top}</style></head><body>'+
+ '<div class="brand"><p class="meta">'+esc(churchName)+'</p><h1>'+esc(lastUpload.title)+'</h1><p class="meta">'+esc(lastUpload.date||'')+' | Attendees: '+esc((lastUpload.attendees||[]).join(', '))+'</p></div>'+
+ '<h2>Summary</h2><ul>'+summaryBullets(lastUpload).map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul>'+
+ '<h2>Decisions</h2><ul>'+extractDecisions(lastUpload).map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul>'+
+ '<h2>Action items</h2><table><thead><tr><th>Action item</th><th>Owner</th><th>Due</th><th>Source</th></tr></thead><tbody>'+
+ summaryActionRows(lastUpload).map(a=>'<tr><td>'+esc(a.text)+'</td><td>'+esc(a.owner)+'</td><td>'+esc(a.due)+'</td><td>'+esc(a.speaker)+(a.time?' at '+esc(a.time):'')+'</td></tr>').join('')+
+ '</tbody></table></body></html>';
+ const slug=lastUpload.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'meeting';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([doc],{type:'text/html'}));
+ a.download=slug+'-summary.html';a.click();URL.revokeObjectURL(a.href);
+}
 function render(){
  renderChrome();
- const pages={Dashboard:dashboard,Tasks:tasksPage,Projects:projectsPage,'Create with AI':aiPage,People:peoplePage,Sermons:sermonsPage,'Meeting Notes':notesPage,'Weekly Update':weeklyPage,Automations:automationsPage,Admin:adminPage,'Try it with your team':tryPage};
+ const pages={Dashboard:dashboard,Tasks:tasksPage,Projects:projectsPage,'Upload meeting notes':aiPage,People:peoplePage,Sermons:sermonsPage,'Meeting Notes':notesPage,'Weekly Update':weeklyPage,Automations:automationsPage,Admin:adminPage,'Try it with your team':tryPage};
  $('#app').innerHTML=(pages[currentPage]||dashboard)();
  bindPage();saveTest();
 }
 function bindPage(){
+ bindDueInputs();
  const cb=$('#customizeBtn');if(cb)cb.onclick=()=>$('#customizeBox').classList.toggle('hidden');
  document.querySelectorAll('.widgetToggle').forEach(x=>x.onchange=()=>{x.checked?hiddenWidgets.delete(x.value):hiddenWidgets.add(x.value);render()});
  const ts=$('#taskSearch');if(ts)ts.oninput=()=>{taskSearch=ts.value;const pos=ts.selectionStart;render();const n=$('#taskSearch');n.focus();n.setSelectionRange(pos,pos)};
  const tf=$('#taskFilter');if(tf)tf.onchange=()=>{taskFilter=tf.value;render()};
  const form=$('#taskForm');if(form)form.onsubmit=e=>{e.preventDefault();const d=new FormData(form),owner=user(d.get('owner'));tasks.unshift({id:Date.now(),title:d.get('title'),owner:owner.id,dept:owner.dept,due:d.get('due'),status:d.get('status'),priority:d.get('priority'),project:d.get('project')||'General'});render();const m=$('#taskMsg');m.textContent='Task created and confirmation queued for '+owner.name+'.';m.classList.remove('hidden')};
  const pf=$('#projectForm');if(pf)pf.onsubmit=e=>{e.preventDefault();const d=new FormData(pf),owner=user(d.get('owner'));projects.unshift({name:d.get('name'),owner:owner.id,dept:owner.dept,due:d.get('due')});render();const m=$('#projectMsg');m.textContent='Project created for '+owner.dept+'.';m.classList.remove('hidden')};
- const ai=$('#aiForm');if(ai)ai.onsubmit=e=>{e.preventDefault();suggestions=parseNotes(new FormData(ai).get('notes'));render()};
+ const ai=$('#aiForm');if(ai)ai.onsubmit=e=>{e.preventDefault();const d=new FormData(ai);
+  uploadFromText(String(d.get('notes')||''),{title:String(d.get('title')||'Leadership Meeting').trim(),
+   date:d.get('date'),attendees:String(d.get('attendees')||'').split(',').map(x=>x.trim()).filter(Boolean)});render()};
+ const nfile=$('#notesFileInput');if(nfile)nfile.onchange=()=>{const f=nfile.files[0];if(!f)return;const reader=new FileReader();
+  reader.onload=()=>{const box=$('#notesText');if(box)box.value=String(reader.result||'')};reader.readAsText(f)};
+ const out=$('#outputForm');if(out)out.onsubmit=e=>{e.preventDefault();const d=new FormData(out);
+  showSummary=!!d.get('summary');showTaskReview=!!d.get('tasks');render()};
+ const copyS=$('#copySummaryBtn');if(copyS)copyS.onclick=async()=>{try{await navigator.clipboard.writeText(summaryText(lastUpload))}catch(e){}
+  const m=$('#summaryMsg');if(m){m.textContent='Summary copied for distribution.';m.classList.remove('hidden')}};
+ const printS=$('#printSummaryBtn');if(printS)printS.onclick=()=>{const w=window.open('','_blank');
+  if(w){w.document.write('<title>'+esc(lastUpload.title)+' Summary</title><pre style="font-family:Verdana,sans-serif;white-space:pre-wrap;line-height:1.5">'+esc(summaryText(lastUpload))+'</pre>');w.document.close();w.focus();w.print()}};
+ const dlS=$('#downloadSummaryBtn');if(dlS)dlS.onclick=downloadSummary;
  const ss=$('#sermonSearch');if(ss)ss.oninput=()=>{$('#sermonList').innerHTML=sermonList(ss.value)};
- const ns=$('#noteSearch');if(ns)ns.oninput=()=>{$('#noteList').innerHTML=noteList(ns.value)};
+ const ns=$('#noteSearch');if(ns)ns.oninput=()=>{noteSearch=ns.value;$('#noteList').innerHTML=noteList(ns.value)};
+ const tsearch=$('#transcriptSearch');if(tsearch)tsearch.oninput=()=>{transcriptSearch=tsearch.value;const pos=tsearch.selectionStart;render();const n=$('#transcriptSearch');if(n){n.focus();n.setSelectionRange(pos,pos)}};
+ const tform=$('#transcriptForm');if(tform)tform.onsubmit=e=>{e.preventDefault();const d=new FormData(tform);
+  const turns=parseTranscript(String(d.get('transcript')||''));
+  if(!turns.length){const m=$('#transcriptMsg');m.textContent='Paste a transcript with at least one speaker turn.';m.classList.remove('hidden');return}
+  const attendees=String(d.get('attendees')||'').split(',').map(x=>x.trim()).filter(Boolean);
+  const note=normalizeNote({id:'transcript-'+Date.now(),title:String(d.get('title')).trim(),date:d.get('date'),dept:d.get('dept'),
+   attendees:attendees.length?attendees:[...new Set(turns.map(t=>t.speaker))],turns,decisions:[],actions:[],custom:true});
+  note.decisions=extractDecisions(note);note.actions=extractActions(note);
+  notes.unshift(note);selectedNoteId=note.id;transcriptSearch='';saveTest();render()};
  const ex=$('#exportBtn')||$('#exportBtn2');if(ex)ex.onclick=exportCsv;
  const addRow=$('#addPersonRow');if(addRow)addRow.onclick=()=>{$('#peopleRows').insertAdjacentHTML('beforeend',personRowHtml())};
  const setup=$('#trySetupForm');if(setup)setup.onsubmit=e=>{e.preventDefault();
@@ -355,15 +1467,27 @@ document.addEventListener('click',e=>{
  if(a==='page'){currentPage=el.dataset.page;render()}
  if(a==='stat'){taskFilter=el.dataset.filter;currentPage='Tasks';render()}
  if(a==='profile')openProfile(el.dataset.id);
+ if(a==='taskDetail')openTaskDetail(el.dataset.id);
  if(a==='closeModal')$('#modalRoot').innerHTML='';
  if(a==='sermon')alert('Demo sermon player: '+el.dataset.title);
+ if(a==='openNote'){selectedNoteId=el.dataset.id;transcriptSearch='';render()}
+ if(a==='backNotes'){selectedNoteId=null;transcriptSearch='';render()}
+ if(a==='aiFromTranscript'){const n=notes.find(x=>x.id===el.dataset.id);if(n){lastUpload=n;showSummary=false;showTaskReview=false;
+  suggestions=extractActions(n).map(a=>{const parsed=parseNotes(a.text)[0]||{};return {...parsed,source:a.speaker+(a.time?' at '+a.time:'')+': '+a.text}});
+  currentPage='Upload meeting notes';render()}}
  if(a==='addSuggestion'){const s=suggestions.splice(Number(el.dataset.index),1)[0];tasks.unshift({id:Date.now(),...s});render()}
  if(a==='dismissSuggestion'){suggestions.splice(Number(el.dataset.index),1);render()}
  if(a==='addAllSuggestions'){suggestions.forEach(s=>tasks.unshift({id:Date.now()+Math.random(),...s}));suggestions=[];currentPage='Tasks';taskFilter='All';render()}
  if(a==='automation'){const i=Number(el.dataset.index);automations[i].on=!automations[i].on;render()}
- if(a==='backToSample'){if(confirm('Switch back to the sample demo? Your test workspace stays saved in this browser.')){applyWorkspace(JSON.parse(JSON.stringify(sampleSnapshot)),'sample');currentPage='Dashboard';render()}}
+ if(a==='backToSample'){if(confirm('Switch back to the sample demo? Your test workspace stays saved in this browser.')){applyWorkspace(JSON.parse(JSON.stringify(sampleSnapshot)),'sample');try{const custom=JSON.parse(localStorage.getItem(NOTES_KEY)||'[]');if(Array.isArray(custom))notes=[...custom.map(normalizeNote),...notes]}catch(e){}currentPage='Dashboard';render()}}
  if(a==='resetTest'){if(confirm('Reset the test workspace? This clears your test team, tasks, and notes from this browser.')){try{localStorage.removeItem(TEST_KEY)}catch(e){}applyWorkspace(JSON.parse(JSON.stringify(sampleSnapshot)),'sample');currentPage='Try it with your team';render()}}
  if(a==='permission'){const cap=el.dataset.cap,role=el.dataset.role;permissions[cap][role]=permissions[cap][role]?0:1;render()}
 });
-try{const saved=JSON.parse(localStorage.getItem(TEST_KEY)||'null');if(saved&&saved.churchName&&Array.isArray(saved.users)&&saved.users.length)applyWorkspace(saved,'test')}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem(TEST_KEY)||'null');
+ if(saved&&saved.churchName&&Array.isArray(saved.users)&&saved.users.length)applyWorkspace(saved,'test');
+ else{const custom=JSON.parse(localStorage.getItem(NOTES_KEY)||'[]');if(Array.isArray(custom)&&custom.length)notes=[...custom.map(normalizeNote),...notes];
+  const dueSaved=JSON.parse(localStorage.getItem(TASKS_KEY)||'[]');
+  if(Array.isArray(dueSaved))dueSaved.forEach(saved=>{const t=tasks.find(x=>String(x.id)===String(saved.id)&&x.title===saved.title);
+   if(t){t.due=saved.due;t.history=saved.history||[]}})}
+}catch(e){}
 render();

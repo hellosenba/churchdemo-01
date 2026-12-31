@@ -47,3 +47,24 @@ table{width:100%;border-collapse:collapse;background:#fff}th,td{border-bottom:1p
 .file-btn{display:inline-flex;align-items:center}
 @media(max-width:900px){.person-row{grid-template-columns:1fr 1fr}.try-tab{margin-left:0}}
 @media(max-width:560px){.person-row{grid-template-columns:1fr}}
+
+.transcript-doc{padding-top:16px}
+.turn{border-top:1px solid var(--soft);padding:12px 2px}
+.turn:first-of-type{border-top:0}
+.turn-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:3px}
+.turn-head strong{color:var(--navy)}
+.turn-time{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:bold;font-size:12px;min-width:44px}
+.turn p{margin:0;max-width:860px}
+mark{background:#f3dfae;color:inherit;padding:0 1px}
+.summary-doc{border:1px solid var(--line);border-top:5px solid var(--gold);background:#fff;padding:22px;margin-top:16px}
+.summary-head{display:flex;gap:18px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
+.summary-head img{width:240px;max-width:55%;background:var(--paper);padding:5px 10px;border:1px solid var(--line)}
+.summary-doc h3{color:var(--navy);font-family:Georgia,'Times New Roman',serif;font-weight:normal;margin:16px 0 6px}
+.output-panel{border-top:5px solid var(--gold)}
+@media(max-width:640px){.summary-head{flex-direction:column;align-items:flex-start}.summary-head img{max-width:100%}}
+
+.due-input{border:1px solid #b9b2a4;border-radius:4px;padding:6px;background:#fff;font:inherit;max-width:150px}
+.health{display:inline-block;margin-top:4px;font-size:12px;font-weight:bold}
+.health.help{color:var(--red)}.health.decision{color:var(--amber)}.health.progress{color:#315f8f}.health.complete{color:var(--green)}.health.hold{color:#666}
+.task-link{background:none;border:0;padding:0;text-align:left;color:var(--navy);font:inherit}
+.task-link:hover{text-decoration:underline}
