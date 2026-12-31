@@ -28,7 +28,8 @@ let tasks=[
 {id:11,title:'Prepare welcome table materials',owner:10,dept:'Hospitality',due:'2027-01-09',status:'In Progress',priority:'Normal',project:'Sunday Welcome'},
 {id:12,title:'Confirm usher roster for Sunday',owner:10,dept:'Hospitality',due:'2027-01-08',status:'Complete',priority:'Normal',project:'Sunday Welcome'},
 {id:13,title:'Review benevolence request process',owner:1,dept:'Administration',due:'2027-01-15',status:'Needs a decision',priority:'High',project:'Care Ministry'},
-{id:14,title:'Update lobby directional signs',owner:5,dept:'Facilities',due:'2027-01-22',status:'On hold',priority:'Low',project:'Building Care'}
+{id:14,title:'Update lobby directional signs',owner:5,dept:'Facilities',due:'2027-01-22',status:'On hold',priority:'Low',project:'Building Care'},
+{id:15,title:'Submit sermon notes to the Communications team',owner:1,dept:'Administration',due:'2027-01-08',status:'Not Started',priority:'High',project:'January Series'}
 ];
 let projects=[
 {name:'Sunday Welcome',owner:3,dept:'Hospitality',due:'2027-01-18'},
@@ -1085,6 +1086,7 @@ let automations=[
 {name:'Due date reminders',detail:'Remind owners 3 days before, 1 day before, and after a missed due date.',on:true},
 {name:'Decision escalation',detail:'Escalate Needs a decision and Waiting for approval items to the approver.',on:true},
 {name:'Monday weekly update',detail:'Draft the leadership update from current task activity.',on:true},
+{name:'Friday sermon notes',detail:'Every Friday, remind the pastor to submit sermon notes to the Communications team.',on:true},
 {name:'Archive completed work',detail:'Archive tasks completed more than 90 days ago.',on:false}
 ];
 const $=s=>document.querySelector(s);
@@ -1255,7 +1257,7 @@ function taskTable(list){
  return `<table><thead><tr><th>Task</th><th>Owner</th><th>Department</th><th>Due</th><th>Status</th><th>Priority</th></tr></thead><tbody>${list.map(t=>`<tr><td><button class="task-link" data-action="taskDetail" data-id="${t.id}"><strong>${esc(t.title)}</strong></button><br><span class="meta">${esc(t.project||'No project')}</span></td><td>${personCell(t.owner)}</td><td>${esc(t.dept)}</td><td>${dueCell(t)}</td><td><span class="status"><span class="dot ${statusClass(t.status)}"></span>${esc(t.status)}</span></td><td>${esc(t.priority)}</td></tr>`).join('')}</tbody></table>`;
 }
 const priorities=['Normal','High','Urgent','Low'];
-const commonTasks=['Recruit greeters','Confirm usher roster','Schedule volunteers','Order supplies','Submit a budget request','Get a vendor quote','Plan an event','Prepare the bulletin','Follow up with visitors','Book a guest speaker'];
+const commonTasks=['Recruit greeters','Confirm usher roster','Schedule volunteers','Order supplies','Submit a budget request','Get a vendor quote','Plan an event','Submit sermon notes to the Communications team','Prepare the bulletin','Follow up with visitors','Book a guest speaker'];
 const ADD='__add';
 // A dropdown whose last choice opens a box for adding something new.
 function pick(name,label,options,addLabel,selected,type){
