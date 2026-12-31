@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 150" role="img" aria-label="Grace Community Church">
+  <g fill="none" stroke="#b8893b" stroke-width="5">
+    <path d="M28 128 V64 C28 34 48 16 75 16 C102 16 122 34 122 64 V128"/>
+    <path d="M43 128 V68 C43 46 57 31 75 31 C93 31 107 46 107 68 V128" stroke="#16283f" stroke-width="3"/>
+  </g>
+  <path d="M75 48 V96 M58 66 H92" stroke="#b8893b" stroke-width="7" stroke-linecap="square"/>
+  <path d="M28 128 C48 116 62 116 75 126 C88 116 102 116 122 128 L122 138 C102 127 88 127 75 136 C62 127 48 127 28 138 Z" fill="#16283f"/>
+  <text x="145" y="68" font-family="Georgia, 'Times New Roman', serif" font-size="35" fill="#16283f">Grace Community</text>
+  <text x="147" y="104" font-family="Georgia, 'Times New Roman', serif" font-size="29" letter-spacing="5" fill="#16283f">CHURCH</text>
+  <text x="148" y="130" font-family="Verdana, Geneva, sans-serif" font-size="13" letter-spacing="2" fill="#8a6a2f">FAITH. FAMILY. COMMUNITY.</text>
+</svg>
