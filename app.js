@@ -29,7 +29,7 @@ let tasks=[
 {id:12,title:'Confirm usher roster for Sunday',owner:10,dept:'Hospitality',due:'2027-01-08',status:'Complete',priority:'Normal',project:'Sunday Welcome'},
 {id:13,title:'Review benevolence request process',owner:1,dept:'Administration',due:'2027-01-15',status:'Needs a decision',priority:'High',project:'Care Ministry'},
 {id:14,title:'Update lobby directional signs',owner:5,dept:'Facilities',due:'2027-01-22',status:'On hold',priority:'Low',project:'Building Care'},
-{id:15,title:'Submit sermon notes to the Communications team',owner:1,dept:'Administration',due:'2027-01-08',status:'Not Started',priority:'High',project:'January Series'}
+{id:15,title:'Submit sermon notes to the Communications team',owner:1,dept:'Administration',due:'2027-01-08',status:'Not Started',priority:'High',project:'January Series',repeat:'Every week'}
 ];
 let projects=[
 {name:'Sunday Welcome',owner:3,dept:'Hospitality',due:'2027-01-18'},
@@ -1053,11 +1053,11 @@ let notes=[
  }
 ];
 const viewDefs={
-Admin:{person:2,label:'Admin view',detail:'Renee Alvarez, workspace administrator',nav:['Dashboard','Tasks','Projects','Upload meeting notes','People','Sermons','Meeting Notes','Weekly Update','Automations','Admin']},
-Pastor:{person:1,label:"Pastor's view",detail:'Pastor Micah Thompson, Senior Pastor',nav:['Dashboard','Tasks','Projects','Upload meeting notes','People','Sermons','Meeting Notes','Weekly Update']},
-'Executive Assistant':{person:2,label:'Executive Assistant view',detail:'Renee Alvarez, Executive Assistant',nav:['Dashboard','Tasks','Projects','Upload meeting notes','People','Sermons','Meeting Notes','Weekly Update','Automations']},
-Finance:{person:4,label:'Finance view',detail:'Walter Hughes, Finance Lead',nav:['Dashboard','Tasks','Projects','Upload meeting notes','People','Sermons','Meeting Notes','Weekly Update']},
-Member:{person:10,label:'Member view',detail:'Maya Ellis, Hospitality Team Member',nav:['Dashboard','Tasks','Projects','Upload meeting notes','People','Sermons']}
+Admin:{person:2,label:'Admin view',detail:'Renee Alvarez, workspace administrator'},
+Pastor:{person:1,label:"Pastor's view",detail:'Pastor Micah Thompson, Senior Pastor'},
+'Executive Assistant':{person:2,label:'Executive Assistant view',detail:'Renee Alvarez, Executive Assistant'},
+Finance:{person:4,label:'Finance view',detail:'Walter Hughes, Finance Lead'},
+Member:{person:10,label:'Member view',detail:'Maya Ellis, Hospitality Team Member'}
 };
 let currentView='Admin',currentPage='Dashboard',taskFilter='All',taskSearch='',hiddenWidgets=new Set(),suggestions=[],meetings=[],taskFormOpen=false,projectFormOpen=false,flash='';
 let selectedNoteId=null,noteSearch='',transcriptSearch='';
@@ -1079,14 +1079,21 @@ let permissions={
 'Approve decisions':{Admin:1,Pastor:1,'Executive Assistant':0,Finance:0,Member:0},
 'Send weekly update':{Admin:1,Pastor:1,'Executive Assistant':1,Finance:0,Member:0},
 'Manage roles and permissions':{Admin:1,Pastor:0,'Executive Assistant':0,Finance:0,Member:0},
-'Export data':{Admin:1,Pastor:0,'Executive Assistant':1,Finance:0,Member:0}
+'Export data':{Admin:1,Pastor:0,'Executive Assistant':1,Finance:1,Member:0},
+'View reports':{Admin:1,Pastor:1,'Executive Assistant':1,Finance:1,Member:0},
+'Handle requests':{Admin:1,Pastor:1,'Executive Assistant':1,Finance:0,Member:0},
+'View church finances':{Admin:1,Pastor:1,'Executive Assistant':1,Finance:1,Member:0},
+'Allocate funds':{Admin:1,Pastor:0,'Executive Assistant':0,Finance:1,Member:0},
+'Approve allocations':{Admin:1,Pastor:1,'Executive Assistant':0,Finance:0,Member:0}
 };
 let automations=[
 {name:'Assignment confirmations',detail:'Send owner, due date, and update link when a task is created.',on:true},
 {name:'Due date reminders',detail:'Remind owners 3 days before, 1 day before, and after a missed due date.',on:true},
+{name:'Status change notices',detail:'Tell the owner when the status of a task changes.',on:true},
 {name:'Decision escalation',detail:'Escalate Needs a decision and Waiting for approval items to the approver.',on:true},
 {name:'Monday weekly update',detail:'Draft the leadership update from current task activity.',on:true},
 {name:'Friday sermon notes',detail:'Every Friday, remind the pastor to submit sermon notes to the Communications team.',on:true},
+{name:'Summary distribution',detail:'Send a meeting summary to everyone who attended.',on:true},
 {name:'Archive completed work',detail:'Archive tasks completed more than 90 days ago.',on:false}
 ];
 const $=s=>document.querySelector(s);
@@ -1154,9 +1161,11 @@ function highlight(text,q){
 function saveTest(){}
 function applyWorkspace(data,mode){
  workspaceMode=mode;churchName=data.churchName||'Your Church';departments=data.departments||departments;
- users=data.users||[];tasks=data.tasks||[];projects=data.projects||[];sermons=(data.sermons||[]).map(normalizeSermon);notes=(data.notes||[]).map(normalizeNote);meetings=data.meetings||[];suggestions=[];selectedNoteId=null;transcriptSearch='';selectedSermonId=null;showSermonSummary=false;
+ users=data.users||[];tasks=data.tasks||[];projects=data.projects||[];sermons=(data.sermons||[]).map(normalizeSermon);notes=(data.notes||[]).map(normalizeNote);meetings=data.meetings||[];suggestions=[];selectedNoteId=null;transcriptSearch='';selectedSermonId=null;showSermonSummary=false;resetOps(mode);
 }
 function scopedTasks(){
+ if(can('View all tasks'))return tasks;
+ if(currentView==='Pastor'||currentView==='Executive Assistant'||currentView==='Admin')return tasks.filter(t=>t.owner===(currentPerson()||{}).id);
  if(currentView==='Finance')return tasks.filter(t=>t.dept===(currentPerson()||{}).dept);
  if(currentView==='Member')return tasks.filter(t=>t.owner===(currentPerson()||{}).id);
  return tasks;
@@ -1175,7 +1184,7 @@ function renderChrome(){
  document.title=churchName+' Leadership OS '+(workspaceMode==='test'?'':'Demo');
  const foot=$('#footerText');if(foot)foot.textContent=workspaceMode==='test'?churchName+' workspace. Everything you add clears when you close this window.':'Grace Community Church sample demo. All people and records are fictional.';
  $('#demoTabs').innerHTML='<span>Demo, switch view</span>'+Object.keys(viewDefs).map(v=>`<button class="tab ${v===currentView?'active':''}" data-action="view" data-view="${v}">${v}</button>`).join('');
- $('#mainNav').innerHTML=viewDefs[currentView].nav.map(p=>`<button class="navbtn ${p===currentPage||(p==='Admin'&&currentPage==='Your team and data')?'active':''}" data-action="page" data-page="${p}">${p}</button>`).join('');
+ $('#mainNav').innerHTML=navFor(currentView).map(p=>`<button class="navbtn ${p===currentPage||(p==='Admin'&&currentPage==='Your team and data')?'active':''}" data-action="page" data-page="${p}">${p}</button>`).join('');
 }
 function widget(id,label,value,filter){if(hiddenWidgets.has(id))return '';return `<button class="widget" data-action="stat" data-filter="${filter}"><b>${value}</b><span>${label}</span></button>`}
 
@@ -1183,8 +1192,7 @@ function canEditDue(t){
  if(!permissions['Edit due dates']||!permissions['Edit due dates'][currentView])return false;
  if(currentView==='Admin'||currentView==='Executive Assistant')return true;
  if(currentView==='Finance')return t.dept===(currentPerson()||{}).dept;
- if(currentView==='Member')return t.owner===(currentPerson()||{}).id;
- return false;
+ return t.owner===(currentPerson()||{}).id||currentView==='Pastor';
 }
 function taskHealth(t){
  if(t.status==='Complete')return {label:'Complete',cls:'complete'};
@@ -1212,6 +1220,7 @@ function changeDueDate(id,newDue){
  t.due=newDue;
  t.history=Array.isArray(t.history)?t.history:[];
  t.history.unshift({at:new Date().toISOString(),who:(me.name||currentView)+' ('+currentView+' view)',oldDue,newDue});
+ record('Moved "'+t.title+'" from '+niceDate(oldDue)+' to '+niceDate(newDue));
  saveTest();render();
  return true;
 }
@@ -1225,9 +1234,10 @@ function openTaskDetail(id){
  <div class="field" style="margin-top:14px"><label>Due date ${canEditDue(t)?'(editable in '+esc(currentView)+' view)':'(not editable in '+esc(currentView)+' view)'}</label>
  ${canEditDue(t)?`<input type="date" class="due-input" data-task-id="${t.id}" value="${esc(t.due)}" aria-label="Due date for ${esc(t.title)}">`:`<input type="date" value="${esc(t.due)}" disabled>`}
  <span class="health ${h.cls}">${esc(h.label)}</span></div>
- <h3>History</h3>${history.length?`<ul>${history.map(x=>`<li>Due date changed from ${esc(x.oldDue)} to ${esc(x.newDue)} by ${esc(x.who)} on ${esc(String(x.at).slice(0,10))}.</li>`).join('')}</ul>`:'<p>No changes recorded yet.</p>'}
+ ${taskExtras(t)}
+ <h3>History</h3>${history.length?`<ul>${history.map(x=>`<li>${x.text?esc(x.text):`Due date changed from ${esc(x.oldDue)} to ${esc(x.newDue)}`} by ${esc(x.who)} on ${esc(String(x.at).slice(0,10))}.</li>`).join('')}</ul>`:'<p>No changes recorded yet.</p>'}
  <div class="toolbar"><button class="btn" data-action="closeModal">Close</button></div></section></div>`;
- bindDueInputs();
+ bindDueInputs();bindTaskExtras(t);
 }
 function bindDueInputs(){
  document.querySelectorAll('.due-input').forEach(input=>{
@@ -1245,7 +1255,7 @@ function dashboard(){
  ].join('');
  return `<section class="panel"><p class="eyebrow">${esc(viewDefs[currentView].label)}</p><h1>Good morning.</h1><p class="lede">Here is the work that needs attention in your view. Select a number to open the matching tasks.</p>
  <div class="grid">${widgets}</div>
- <div class="toolbar"><button class="btn primary" data-action="page" data-page="Upload meeting notes">Upload meeting notes</button><button class="btn" data-action="newTask">Create a task</button><button class="btn" id="customizeBtn">Customize widgets</button></div>
+ <div class="toolbar">${can('Create tasks and projects')?'<button class="btn primary" data-action="page" data-page="Upload meeting notes">Upload meeting notes</button><button class="btn" data-action="newTask">Create a task</button>':''}<button class="btn" id="customizeBtn">Customize widgets</button></div>
  <div id="customizeBox" class="hidden notice"><strong>Show widgets</strong>${[['open','Open tasks'],['decision','Needs a decision'],['approval','Waiting for approval'],['complete','Complete']].map(w=>`<label class="checkrow"><input type="checkbox" class="widgetToggle" value="${w[0]}" ${hiddenWidgets.has(w[0])?'':'checked'}> ${w[1]}</label>`).join('')}</div>
  </section>
  <section class="panel"><h2>Needs attention</h2>${taskTable(attention.slice(0,6))}</section>
@@ -1291,6 +1301,7 @@ function taskFormHtml(){
  ${pick('due','Due date',dueOptions(),'Pick another date',dueOptions()[1].value,'date')}
  ${pick('status','Status',plain(statuses),'Add a new status','Not Started')}
  ${pick('priority','Priority',plain(priorities),'Add a new priority','Normal')}
+ <div class="field"><label for="f-repeat">Repeats</label><select id="f-repeat" name="repeat">${repeats.map(x=>`<option>${x}</option>`).join('')}</select></div>
  <div class="field full toolbar"><button class="btn primary" type="submit">Create task</button><button class="btn" type="button" data-action="closeForms">Cancel</button></div></form></section>`;
 }
 function projectFormHtml(){
@@ -1305,14 +1316,14 @@ function projectFormHtml(){
 const flashHtml=()=>{const m=flash;flash='';return m?`<p class="notice" role="status">${esc(m)}</p>`:''};
 function tasksPage(){
  let list=scopedTasks().filter(t=>(taskFilter==='All'||t.status===taskFilter)&&(t.title+' '+t.dept+' '+user(t.owner).name).toLowerCase().includes(taskSearch.toLowerCase()));
- return `${flashHtml()}${taskFormOpen?taskFormHtml():''}<section class="panel"><p class="eyebrow">Tasks</p><h1>Tasks</h1><p class="lede">Every task has one owner, one department, and one due date. Due dates are editable in this view where your role allows: Admin and Executive Assistant can edit any task, Finance can edit Finance tasks, and members can edit their own tasks.</p>
- <div class="toolbar">${taskFormOpen?'':'<button class="btn primary" data-action="newTask">Create a task</button>'}<input id="taskSearch" placeholder="Search tasks" value="${esc(taskSearch)}"><select id="taskFilter"><option>All</option>${statuses.map(s=>`<option ${s===taskFilter?'selected':''}>${s}</option>`).join('')}</select>
- ${['Admin','Executive Assistant'].includes(currentView)?'<button class="btn" id="exportBtn">Export tasks CSV</button>':''}</div>
+ return `${flashHtml()}${taskFormOpen?taskFormHtml():''}<section class="panel"><p class="eyebrow">Tasks</p><h1>Tasks</h1><p class="lede">Every task has one owner, one department, and one due date. Select a task to change its status, repeat it, or attach a file.</p>
+ <div class="toolbar">${taskFormOpen?'':can('Create tasks and projects')?'<button class="btn primary" data-action="newTask">Create a task</button>':''}<input id="taskSearch" placeholder="Search tasks" value="${esc(taskSearch)}"><select id="taskFilter"><option>All</option>${statuses.map(s=>`<option ${s===taskFilter?'selected':''}>${s}</option>`).join('')}</select>
+ ${can('Export data')?'<button class="btn" id="exportBtn">Export tasks CSV</button>':''}</div>
  ${taskTable(list)}</section>`;
 }
 function projectsPage(){
  const me=currentPerson()||{};const visible=projects.filter(p=>['Finance','Member'].includes(currentView)?p.dept===me.dept:true);
- return `${flashHtml()}${projectFormOpen?projectFormHtml():''}<section class="panel"><p class="eyebrow">Projects</p><h1>Projects</h1><p class="lede">Projects group related tasks and show progress from the work underneath.</p>${projectFormOpen?'':'<div class="toolbar"><button class="btn primary" data-action="newProject">Create a project</button></div>'}
+ return `${flashHtml()}${projectFormOpen?projectFormHtml():''}<section class="panel"><p class="eyebrow">Projects</p><h1>Projects</h1><p class="lede">Projects group related tasks and show progress from the work underneath.</p>${projectFormOpen||!can('Create tasks and projects')?'':'<div class="toolbar"><button class="btn primary" data-action="newProject">Create a project</button></div>'}
  <div class="grid2">${visible.map(p=>{const pt=tasks.filter(t=>t.project===p.name),done=pt.filter(t=>t.status==='Complete').length,pct=pt.length?Math.round(done/pt.length*100):0;return `<article class="card"><h3>${esc(p.name)}</h3><p class="meta">${esc(p.dept)} | Due ${esc(p.due)} | ${done} of ${pt.length} tasks complete</p><div class="progress"><i style="width:${pct}%"></i></div>${personCell(p.owner)}</article>`}).join('')}</div></section>`;
 }
 function uploadMeetingPage(){
@@ -1343,10 +1354,12 @@ function parseNotes(text){
   if(low.includes('needs a decision')||low.includes('decide'))status='Needs a decision';
   if(low.includes('needs help')||low.includes('help'))status='Needs help';
   if(low.includes('on hold')||low.includes('paused'))status='On hold';
-  let due='2027-01-15';
-  const jan=low.match(/january\s+(\d{1,2})/);if(jan)due='2027-01-'+String(jan[1]).padStart(2,'0');
-  if(low.includes('tomorrow'))due='2027-01-06';if(low.includes('friday'))due='2027-01-08';if(low.includes('monday'))due='2027-01-11';if(low.includes('thursday'))due='2027-01-14';
-  let title=line;users.forEach(u=>{u.name.replace('Pastor ','').split(' ').forEach(n=>{title=title.replace(new RegExp('^'+n+'\\b[:,]?\\s*','i'),'')})});title=title.replace(/\bwill\b/i,'').trim();
+  let due=addDays(todayIso(),14);
+  ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'].forEach((d,i)=>{if(low.includes(d))due=nextWeekday(i)});
+  if(low.includes('tomorrow'))due=addDays(todayIso(),1);
+  const md=low.match(/\b(january|february|march|april|may|june|july|august|september|october|november|december)\s+(\d{1,2})\b/);
+  if(md){const mo=['january','february','march','april','may','june','july','august','september','october','november','december'].indexOf(md[1]),n=new Date();let x=new Date(n.getFullYear(),mo,Number(md[2]));if(isoDate(x)<todayIso())x=new Date(n.getFullYear()+1,mo,Number(md[2]));due=isoDate(x)}
+  let title=line;users.forEach(u=>{u.name.replace('Pastor ','').split(' ').forEach(n=>{title=title.replace(new RegExp('^'+n+'\\b[:,]?\\s*','i'),'')})});title=title.replace(/\bwill\b\s*/i,'').trim().replace(/^(?:needs to|has to|is going to|to)\s+/i,'').replace(/^is waiting for approval (?:on|for)\s+/i,'Get approval for ').replace(/^needs help (?:with\s+)?/i,'Get help ').replace(/^urgent[,:]?\s*/i,'').replace(/[.\s]+$/,'');
   title=title.charAt(0).toUpperCase()+title.slice(1);
   return {title,owner,dept:user(owner).dept,due,status,priority:low.includes('urgent')?'Urgent':'Normal',project:'Leadership Meeting',source:line};
  });
@@ -1468,21 +1481,22 @@ function weeklyPage(){
  <div class="toolbar"><button class="btn primary" id="copyWeekly">Copy weekly update</button><button class="btn" onclick="window.print()">Print</button></div><p id="weeklyMsg" class="notice hidden"></p></section>`;
 }
 function automationsPage(){
- return `<section class="panel"><p class="eyebrow">Automations</p><h1>Automations</h1><p class="lede">Visible to Admin and Executive Assistant views only. In this demo, messages are queued and logged in the workspace.</p>
- ${automations.map((a,i)=>`<article class="card" style="margin-bottom:10px"><h3>${esc(a.name)}</h3><p>${esc(a.detail)}</p><button class="switch ${a.on?'on':''}" data-action="automation" data-index="${i}" aria-label="Toggle ${esc(a.name)}"></button> <span class="meta">${a.on?'On':'Off'}</span></article>`).join('')}
- <h2>Recent activity</h2><ul><li>Reminder queued for HVAC vendor quote decision.</li><li>Confirmation queued for guest speaker travel task.</li><li>Weekly update draft prepared for Monday review.</li></ul></section>`;
+ return `${flashHtml()}<section class="panel"><p class="eyebrow">Automations</p><h1>Automations</h1><p class="lede">Choose which messages go out. This demo shows each message and logs it, and never sends one.</p>
+ <div class="card spaced"><h3>All sending</h3><p>Nothing goes out unless this is on.</p><button class="switch ${ops.sending?'on':''}" data-action="sending" aria-pressed="${ops.sending}" aria-label="All sending"></button> <span class="meta">${ops.sending?'On':'Off'}</span></div>
+ ${automations.map((a,i)=>`<article class="card spaced"><h3>${esc(a.name)}</h3><p>${esc(a.detail)}</p><button class="switch ${a.on?'on':''}" data-action="automation" data-index="${i}" aria-pressed="${a.on}" aria-label="${esc(a.name)}"></button> <span class="meta">${a.on?'On':'Off'}</span>${a.name==='Archive completed work'?'':` <button class="btn small" data-action="previewAutomation" data-index="${i}">Preview email</button>`}</article>`).join('')}
+ <div class="toolbar"><button class="btn primary" data-action="runReminders">Run today's reminders</button></div></section>${messageLogHtml()}`;
 }
 function adminPage(){
  const roles=Object.keys(viewDefs);
- return `<section class="panel"><p class="eyebrow">Admin</p><h1>Roles and permissions</h1><p class="lede">Admin controls what each role can see and do. Changes take effect immediately in this demo.</p>
+ return `${flashHtml()}<section class="panel"><p class="eyebrow">Admin</p><h1>Roles and permissions</h1><p class="lede">Admin controls what each role can see and do. Changes take effect immediately in this demo.</p>
  <table><thead><tr><th>Capability</th>${roles.map(r=>`<th>${r}</th>`).join('')}</tr></thead><tbody>
  ${Object.keys(permissions).map(cap=>`<tr><td>${esc(cap)}</td>${roles.map(r=>`<td><button class="switch ${permissions[cap][r]?'on':''}" data-action="permission" data-cap="${esc(cap)}" data-role="${r}" aria-label="${esc(cap)} for ${r}"></button></td>`).join('')}</tr>`).join('')}
  </tbody></table></section>
+ ${teamAccessHtml()}
  <section class="panel"><h2>Build your team and data</h2><p class="lede">${workspaceMode==='test'?'You are using your own team. Everything you add clears when you close this window.':'Try the system with your own people, departments, and meeting notes. Everything you add clears when you close this window.'}</p><button class="btn" data-action="page" data-page="Your team and data">${workspaceMode==='test'?'Open your team and data':'Build your team'}</button></section>
+ ${auditHtml()}${securityHtml()}
  <section class="panel"><h2>Branding</h2><p><img src="logo.svg" alt="Grace Community Church logo" style="width:320px;max-width:100%;background:var(--paper);padding:8px;border:1px solid var(--line)"></p>
- <p class="meta">Church name: Grace Community Church | Tagline: Faith. Family. Community. | Palette: deep navy and warm gold.</p>
- <h2>Launch checklist</h2><ul><li>Custom domain: pending client setup</li><li>Favicon: added</li><li>Privacy policy: added</li><li>Terms and conditions: added</li><li>Sample data labeled</li></ul>
- <div class="toolbar"><button class="btn" id="exportBtn2">Export tasks CSV</button></div></section>`;
+ <p class="meta">Church name: Grace Community Church | Tagline: Faith. Family. Community. | Palette: deep navy and warm gold.</p></section>`;
 }
 
 function personRowHtml(){
@@ -1599,6 +1613,7 @@ function summaryHtml(n){
  </article>
  <div class="toolbar"><button class="btn" id="copySummaryBtn">Copy summary</button>
  <button class="btn" id="printSummaryBtn">Print summary</button>
+ <button class="btn" data-action="sendSummary">Send to attendees</button>
  <button class="btn gold" id="downloadSummaryBtn">Download summary</button></div>
  <p id="summaryMsg" class="notice hidden"></p>`;
 }
@@ -1630,13 +1645,14 @@ function downloadSummary(){
  a.download=slug+'-summary.html';a.click();URL.revokeObjectURL(a.href);
 }
 function render(){
+ if(!pageAllowed(currentPage))currentPage='Dashboard';
  renderChrome();
- const pages={Dashboard:dashboard,Tasks:tasksPage,Projects:projectsPage,'Upload meeting notes':uploadMeetingPage,People:peoplePage,Sermons:sermonsPage,'Meeting Notes':notesPage,'Weekly Update':weeklyPage,Automations:automationsPage,Admin:adminPage,'Your team and data':tryPage};
+ const pages={Dashboard:dashboard,Tasks:tasksPage,Projects:projectsPage,'Upload meeting notes':uploadMeetingPage,People:peoplePage,Sermons:sermonsPage,'Meeting Notes':notesPage,'Weekly Update':weeklyPage,Automations:automationsPage,Admin:adminPage,Calendar:calendarPage,Requests:requestsPage,'Church Finances':financesPage,Reports:reportsPage,'Your team and data':tryPage};
  $('#app').innerHTML=(pages[currentPage]||dashboard)();
  bindPage();saveTest();
 }
 function bindPage(){
- bindDueInputs();
+ bindDueInputs();bindFinance();bindRequests();bindAdmin();
  const cb=$('#customizeBtn');if(cb)cb.onclick=()=>$('#customizeBox').classList.toggle('hidden');
  document.querySelectorAll('.widgetToggle').forEach(x=>x.onchange=()=>{x.checked?hiddenWidgets.delete(x.value):hiddenWidgets.add(x.value);render()});
  const ts=$('#taskSearch');if(ts)ts.oninput=()=>{taskSearch=ts.value;const pos=ts.selectionStart;render();const n=$('#taskSearch');n.focus();n.setSelectionRange(pos,pos)};
@@ -1646,13 +1662,13 @@ function bindPage(){
   box.classList.toggle('hidden',!on);box.disabled=!on;box.required=on;if(on)box.focus();
   if(sel.name==='owner'&&!on){const dep=sel.form.querySelector('[name="dept"]');if(dep){dep.value=user(sel.value).dept;dep.onchange()}}
  });
- const form=$('#taskForm');if(form)form.onsubmit=e=>{e.preventDefault();const d=new FormData(form);
+ const form=$('#taskForm');if(form)form.onsubmit=e=>{e.preventDefault();if(!can('Create tasks and projects'))return;const d=new FormData(form);
   if(['title','project','owner','dept','due','status','priority'].some(k=>!picked(d,k)))return;
   const dept=remember(departments,picked(d,'dept')),owner=ownerFrom(d,dept),project=picked(d,'project'),title=picked(d,'title');
   if(d.get('project')===ADD&&!projects.some(p=>p.name.toLowerCase()===project.toLowerCase()))projects.unshift({name:project,owner:owner.id,dept,due:picked(d,'due')});
   if(d.get('title')===ADD)remember(commonTasks,title);
-  tasks.unshift({id:Date.now(),title,owner:owner.id,dept,due:picked(d,'due'),status:remember(statuses,picked(d,'status')),priority:remember(priorities,picked(d,'priority')),project});
-  taskFormOpen=false;taskFilter='All';taskSearch='';flash='Task created and confirmation queued for '+owner.name+'.';render();window.scrollTo(0,0)};
+  tasks.unshift({id:Date.now(),title,owner:owner.id,dept,due:picked(d,'due'),status:remember(statuses,picked(d,'status')),priority:remember(priorities,picked(d,'priority')),project,repeat:d.get('repeat')});onTaskCreated(tasks[0]);
+  taskFormOpen=false;taskFilter='All';taskSearch='';flash='Task created for '+owner.name+'.'+(automationOn('Assignment confirmations')?' A confirmation is in the message log.':'');render();window.scrollTo(0,0)};
  const pf=$('#projectForm');if(pf)pf.onsubmit=e=>{e.preventDefault();const d=new FormData(pf);
   if(!String(d.get('name')).trim()||['owner','dept','due'].some(k=>!picked(d,k)))return;
   const dept=remember(departments,picked(d,'dept')),owner=ownerFrom(d,dept);
@@ -1716,25 +1732,29 @@ function bindPage(){
 function exportCsv(){
  const rows=[['Title','Owner','Department','Due','Status','Priority','Project'],...scopedTasks().map(t=>[t.title,user(t.owner).name,t.dept,t.due,t.status,t.priority,t.project])];
  const csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='grace-community-church-tasks.csv';a.click();URL.revokeObjectURL(a.href);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csvText(rows)],{type:'text/csv'}));a.download='grace-community-church-tasks.csv';a.click();URL.revokeObjectURL(a.href);
 }
 function openProfile(id){
  const u=user(id),mine=tasks.filter(t=>t.owner===u.id&&t.status!=='Complete');
  $('#modalRoot').innerHTML=`<div class="modal-back"><section class="modal" role="dialog" aria-modal="true">
  <div class="person"><span class="avatar large" tabindex="0" data-tip="${esc(u.name)}, ${esc(u.title)}">${initials(u.name)}</span><span><h2 style="font-family:Georgia,serif;color:var(--navy);margin:0">${esc(u.name)}</h2><span class="meta">${esc(u.title)} | ${esc(u.dept)} | ${esc(u.role)}</span></span></div>
  <p>Email: <a href="mailto:${esc(u.email)}">${esc(u.email)}</a><br>Phone: <a href="tel:${esc(u.phone.replace(/[^0-9]/g,''))}">${esc(u.phone)}</a></p>
+ ${can('Edit people')?`<form id="personForm" class="formgrid"><div class="field"><label for="p-title">Title</label><input id="p-title" name="title" value="${esc(u.title)}" required></div><div class="field"><label for="p-dept">Department</label><select id="p-dept" name="dept">${[...new Set([...departments,u.dept])].map(d=>`<option ${d===u.dept?'selected':''}>${esc(d)}</option>`).join('')}</select></div><div class="field"><button class="btn">Save changes</button></div></form>`:''}
  <h3>Open tasks</h3>${mine.length?`<ul>${mine.map(t=>`<li>${esc(t.title)} <span class="meta">due ${esc(t.due)}, ${esc(t.status)}</span></li>`).join('')}</ul>`:'<p>No open tasks.</p>'}
  <h3>Book a meeting</h3><form id="meetingForm" class="formgrid"><div class="field"><label>Date and time</label><input type="datetime-local" name="when" required value="2027-01-12T10:00"></div>
  <div class="field"><label>Topic</label><input name="topic" required placeholder="Weekly check-in"></div>
  <div class="field"><button class="btn primary">Book meeting</button></div><div class="field"><button class="btn" type="button" data-action="closeModal">Close</button></div></form>
  <p id="meetingMsg" class="notice hidden"></p></section></div>`;
- $('#meetingForm').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);meetings.unshift({with:u.id,when:d.get('when').replace('T',' '),topic:d.get('topic')});const m=$('#meetingMsg');m.textContent='Meeting booked with '+u.name+'. Calendar invite queued for both people.';m.classList.remove('hidden')};
+ const pform=$('#personForm');if(pform)pform.onsubmit=e=>{e.preventDefault();const d=new FormData(pform);u.title=String(d.get('title')).trim()||u.title;u.dept=d.get('dept');record('Updated '+u.name+': '+u.title+', '+u.dept);render();openProfile(u.id)};
+ $('#meetingForm').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);meetings.unshift({with:u.id,when:d.get('when').replace('T',' '),topic:d.get('topic')});const m=$('#meetingMsg');m.textContent='Meeting booked with '+u.name+'. It is on the calendar.';m.classList.remove('hidden')};
 }
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-action]');if(!el)return;const a=el.dataset.action;
  if(a==='exitDemo'){e.preventDefault();parent.postMessage('exit-demo','*');return}
- if(a==='page'||a==='view'||a==='stat')taskFormOpen=projectFormOpen=false;
- if(a==='view'){currentView=el.dataset.view;if(!viewDefs[currentView].nav.includes(currentPage))currentPage='Dashboard';render()}
+ if(opsAction(a,el))return;
+ if((a==='newTask'||a==='newProject')&&!can('Create tasks and projects'))return;
+ if(a==='page'||a==='view'||a==='stat'){taskFormOpen=projectFormOpen=false;financeForm='';showPublicForm=false;assignRequest=null}
+ if(a==='view'){currentView=el.dataset.view;if(!pageAllowed(currentPage))currentPage='Dashboard';financeForm='';showPublicForm=false;assignRequest=null;render()}
  if(a==='newTask'||a==='newProject'){taskFormOpen=a==='newTask';projectFormOpen=a==='newProject';currentPage=taskFormOpen?'Tasks':'Projects';render();if(innerWidth<=900)$('#app').scrollIntoView();else window.scrollTo(0,0);const f=document.querySelector('#app form select, #app form input');if(f)f.focus({preventScroll:true});return}
  if(a==='closeForms'){taskFormOpen=projectFormOpen=false;render();return}
  if(a==='page'){currentPage=el.dataset.page;render();window.scrollTo(0,0)}
@@ -1750,12 +1770,12 @@ document.addEventListener('click',e=>{
  if(a==='uploadFromTranscript'){const n=notes.find(x=>x.id===el.dataset.id);if(n){lastUpload=n;showSummary=false;showTaskReview=false;
   suggestions=extractActions(n).map(a=>{const parsed=parseNotes(a.text)[0]||{};return {...parsed,source:a.speaker+(a.time?' at '+a.time:'')+': '+a.text}});
   currentPage='Upload meeting notes';render()}}
- if(a==='addSuggestion'){const s=suggestions.splice(Number(el.dataset.index),1)[0];tasks.unshift({id:Date.now(),...s});render()}
+ if(a==='addSuggestion'){const s=suggestions.splice(Number(el.dataset.index),1)[0];tasks.unshift({id:Date.now(),...s});onTaskCreated(tasks[0]);render()}
  if(a==='dismissSuggestion'){suggestions.splice(Number(el.dataset.index),1);render()}
- if(a==='addAllSuggestions'){suggestions.forEach(s=>tasks.unshift({id:Date.now()+Math.random(),...s}));suggestions=[];currentPage='Tasks';taskFilter='All';render()}
- if(a==='automation'){const i=Number(el.dataset.index);automations[i].on=!automations[i].on;render()}
+ if(a==='addAllSuggestions'){suggestions.forEach(s=>{tasks.unshift({id:Date.now()+Math.random(),...s});onTaskCreated(tasks[0])});suggestions=[];currentPage='Tasks';taskFilter='All';render()}
+ if(a==='automation'){const i=Number(el.dataset.index);automations[i].on=!automations[i].on;record('Turned '+(automations[i].on?'on ':'off ')+automations[i].name);render()}
  if(a==='backToSample'||a==='resetTest'){if(confirm(a==='resetTest'?'Start over? This clears your team, tasks, and notes.':'Go back to Grace Community Church? This clears your team, tasks, and notes.')){applyWorkspace(JSON.parse(JSON.stringify(sampleSnapshot)),'sample');currentPage=a==='resetTest'?'Your team and data':'Dashboard';render();window.scrollTo(0,0)}}
- if(a==='permission'){const cap=el.dataset.cap,role=el.dataset.role;permissions[cap][role]=permissions[cap][role]?0:1;render()}
+ if(a==='permission'){const cap=el.dataset.cap,role=el.dataset.role;if(cap==='Manage roles and permissions'&&role==='Admin'){flash='Admin always keeps this one, so no one gets locked out.';render();window.scrollTo(0,0);return}permissions[cap][role]=permissions[cap][role]?0:1;record((permissions[cap][role]?'Allowed ':'Blocked ')+role+': '+cap);render()}
 });
 try{[TEST_KEY,NOTES_KEY,SERMONS_KEY,TASKS_KEY].forEach(k=>localStorage.removeItem(k))}catch(e){}
 render();
