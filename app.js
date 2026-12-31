@@ -1082,7 +1082,7 @@ let permissions={
 'Export data':{Admin:1,Pastor:0,'Executive Assistant':1,Finance:1,Member:0},
 'View reports':{Admin:1,Pastor:1,'Executive Assistant':1,Finance:1,Member:0},
 'Handle requests':{Admin:1,Pastor:1,'Executive Assistant':1,Finance:0,Member:0},
-'View church finances':{Admin:1,Pastor:1,'Executive Assistant':1,Finance:1,Member:0},
+'View finances':{Admin:1,Pastor:1,'Executive Assistant':1,Finance:1,Member:0},
 'Allocate funds':{Admin:1,Pastor:0,'Executive Assistant':0,Finance:1,Member:0},
 'Approve allocations':{Admin:1,Pastor:1,'Executive Assistant':0,Finance:0,Member:0}
 };
@@ -1647,7 +1647,7 @@ function downloadSummary(){
 function render(){
  if(!pageAllowed(currentPage))currentPage='Dashboard';
  renderChrome();
- const pages={Dashboard:dashboard,Tasks:tasksPage,Projects:projectsPage,'Upload meeting notes':uploadMeetingPage,People:peoplePage,Sermons:sermonsPage,'Meeting Notes':notesPage,'Weekly Update':weeklyPage,Automations:automationsPage,Admin:adminPage,Calendar:calendarPage,Requests:requestsPage,'Church Finances':financesPage,Reports:reportsPage,'Your team and data':tryPage};
+ const pages={Dashboard:dashboard,Tasks:tasksPage,Projects:projectsPage,'Upload meeting notes':uploadMeetingPage,People:peoplePage,Sermons:sermonsPage,'Meeting Notes':notesPage,'Weekly Update':weeklyPage,Automations:automationsPage,Admin:adminPage,Calendar:calendarPage,Requests:requestsPage,'Finances':financesPage,Reports:reportsPage,'Your team and data':tryPage};
  $('#app').innerHTML=(pages[currentPage]||dashboard)();
  bindPage();saveTest();
 }

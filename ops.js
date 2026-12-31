@@ -107,7 +107,7 @@ function financesPage(){
  const mine=(currentPerson()||{}).dept;
  const received=ops.funds.reduce((s,f)=>s+f.received,0),set=ops.budgets.reduce((s,b)=>s+b.amount,0),spent=ops.budgets.reduce((s,b)=>s+b.spent,0);
  const waiting=ops.allocations.filter(a=>a.status==='Waiting for approval');
- return `${flashHtml()}${financeForm?financeFormHtml():''}<section class="panel"><p class="eyebrow">Church finances</p><h1>Funds and ministry budgets</h1>
+ return `${flashHtml()}${financeForm?financeFormHtml():''}<section class="panel"><p class="eyebrow">Finances</p><h1>Funds and ministry budgets</h1>
  <p class="lede">${workspaceMode==='sample'?'Sample amounts. ':''}See what each fund holds, what each ministry has been given, and what is left. Individual giving records are not shown here.</p>
  <div class="grid"><div class="widget"><b>${money(received)}</b><span>Received</span></div><div class="widget"><b>${money(set)}</b><span>Allocated to ministries</span></div><div class="widget"><b>${money(spent)}</b><span>Spent</span></div><div class="widget"><b>${money(received-set)}</b><span>Not yet allocated</span></div></div>
  <div class="toolbar">${can('Allocate funds')?'<button class="btn primary" data-action="financeForm" data-form="allocate">Request an allocation</button><button class="btn" data-action="financeForm" data-form="expense">Record an expense</button><button class="btn" data-action="financeForm" data-form="income">Add money to a fund</button>':''}${can('Export data')?'<button class="btn" data-action="exportFinance">Export finances CSV</button>':''}</div></section>
@@ -268,7 +268,7 @@ function exportFinance(){
 }
 
 /* ---------- navigation rules and actions ---------- */
-const NAV=[['Dashboard'],['Tasks'],['Projects'],['Calendar'],['Requests','Handle requests'],['Church Finances','View church finances'],['Upload meeting notes','Create tasks and projects'],['Meeting Notes','View meeting notes'],['Sermons'],['People'],['Weekly Update','Send weekly update'],['Reports','View reports'],['Automations','Manage automations'],['Admin','Manage roles and permissions']];
+const NAV=[['Dashboard'],['Tasks'],['Projects'],['Calendar'],['Requests','Handle requests'],['Finances','View finances'],['Upload meeting notes','Create tasks and projects'],['Meeting Notes','View meeting notes'],['Sermons'],['People'],['Weekly Update','Send weekly update'],['Reports','View reports'],['Automations','Manage automations'],['Admin','Manage roles and permissions']];
 const navFor=view=>NAV.filter(([,cap])=>!cap||can(cap,view)).map(([p])=>p);
 const pageAllowed=p=>p==='Your team and data'?navFor(currentView).includes('Admin'):navFor(currentView).includes(p);
 function opsAction(a,el){
