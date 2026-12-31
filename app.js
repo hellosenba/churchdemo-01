@@ -1,4 +1,4 @@
-const users=[
+let users=[
 {id:1,name:'Pastor Micah Thompson',title:'Senior Pastor',dept:'Administration',role:'Pastor',email:'micah.thompson@example.org',phone:'(555) 010-1001'},
 {id:2,name:'Renee Alvarez',title:'Executive Assistant',dept:'Administration',role:'Executive Assistant',email:'renee.alvarez@example.org',phone:'(555) 010-1002'},
 {id:3,name:'Grace Okafor',title:'Hospitality Lead',dept:'Hospitality',role:'Department Lead',email:'grace.okafor@example.org',phone:'(555) 010-1003'},
@@ -37,7 +37,7 @@ let projects=[
 {name:'January Series',owner:6,dept:'Communications',due:'2027-01-31'},
 {name:'Revival Week',owner:2,dept:'Administration',due:'2027-02-12'}
 ];
-const sermons=[
+let sermons=[
 {title:'Grace for the Road Ahead',series:'New Beginnings',date:'2027-01-03',scripture:'Joshua 1:1-9',speaker:'Pastor Micah Thompson'},
 {title:'A Table in the Wilderness',series:'New Beginnings',date:'2026-12-27',scripture:'Exodus 16:1-18',speaker:'Pastor Micah Thompson'},
 {title:'The Work of Welcome',series:'Faith. Family. Community.',date:'2026-12-20',scripture:'Romans 15:1-7',speaker:'Pastor Micah Thompson'},
@@ -45,20 +45,23 @@ const sermons=[
 {title:'Hands Open, Hearts Ready',series:'Stewardship',date:'2026-12-06',scripture:'2 Corinthians 9:6-15',speaker:'Pastor Micah Thompson'},
 {title:'When God Builds the House',series:'Kingdom Work',date:'2026-11-29',scripture:'Psalm 127',speaker:'Pastor Micah Thompson'}
 ];
-const notes=[
+let notes=[
 {title:'January Leadership Planning',date:'2027-01-04',dept:'Administration',body:'Budget requests, HVAC quote, greeter recruiting, youth background checks, and revival travel were reviewed. Decisions needed on the HVAC quote and benevolence process.'},
 {title:'Finance Committee Notes',date:'2026-12-18',dept:'Finance',body:'Q1 ministry requests are due January 9. December giving report reconciliation is in progress.'},
 {title:'Hospitality Team Notes',date:'2026-12-15',dept:'Hospitality',body:'Welcome table staffing, new member luncheon planning, and usher roster coverage for January.'},
 {title:'Worship Planning Notes',date:'2026-12-12',dept:'Worship',body:'January series music, communion supplies, and guest speaker coordination.'}
 ];
 const viewDefs={
-Admin:{person:2,label:'Admin view',detail:'Renee Alvarez, workspace administrator',nav:['Dashboard','Tasks','Projects','Create with AI','People','Sermons','Meeting Notes','Weekly Update','Automations','Admin']},
-Pastor:{person:1,label:"Pastor's view",detail:'Pastor Micah Thompson, Senior Pastor',nav:['Dashboard','Tasks','Projects','Create with AI','People','Sermons','Meeting Notes','Weekly Update']},
-'Executive Assistant':{person:2,label:'Executive Assistant view',detail:'Renee Alvarez, Executive Assistant',nav:['Dashboard','Tasks','Projects','Create with AI','People','Sermons','Meeting Notes','Weekly Update','Automations']},
-Finance:{person:4,label:'Finance view',detail:'Walter Hughes, Finance Lead',nav:['Dashboard','Tasks','Projects','Create with AI','People','Sermons','Meeting Notes','Weekly Update']},
-Member:{person:10,label:'Member view',detail:'Maya Ellis, Hospitality Team Member',nav:['Dashboard','Tasks','Projects','Create with AI','People','Sermons']}
+Admin:{person:2,label:'Admin view',detail:'Renee Alvarez, workspace administrator',nav:['Dashboard','Tasks','Projects','Create with AI','People','Sermons','Meeting Notes','Weekly Update','Automations','Admin','Try it with your team']},
+Pastor:{person:1,label:"Pastor's view",detail:'Pastor Micah Thompson, Senior Pastor',nav:['Dashboard','Tasks','Projects','Create with AI','People','Sermons','Meeting Notes','Weekly Update','Try it with your team']},
+'Executive Assistant':{person:2,label:'Executive Assistant view',detail:'Renee Alvarez, Executive Assistant',nav:['Dashboard','Tasks','Projects','Create with AI','People','Sermons','Meeting Notes','Weekly Update','Automations','Try it with your team']},
+Finance:{person:4,label:'Finance view',detail:'Walter Hughes, Finance Lead',nav:['Dashboard','Tasks','Projects','Create with AI','People','Sermons','Meeting Notes','Weekly Update','Try it with your team']},
+Member:{person:10,label:'Member view',detail:'Maya Ellis, Hospitality Team Member',nav:['Dashboard','Tasks','Projects','Create with AI','People','Sermons','Try it with your team']}
 };
 let currentView='Admin',currentPage='Dashboard',taskFilter='All',taskSearch='',hiddenWidgets=new Set(),suggestions=[],meetings=[];
+let workspaceMode='sample',churchName='Grace Community Church',departments=['Administration','Communications','Finance','Facilities','Hospitality','Worship','Youth','Outreach'];
+const TEST_KEY='leadershipOsTestWorkspaceV1';
+const sampleSnapshot=JSON.parse(JSON.stringify({users,tasks,projects,sermons,notes,departments,churchName}));
 let permissions={
 'View all tasks':{Admin:1,Pastor:1,'Executive Assistant':1,Finance:0,Member:0},
 'Create tasks and projects':{Admin:1,Pastor:1,'Executive Assistant':1,Finance:1,Member:1},
@@ -79,24 +82,43 @@ let automations=[
 ];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const user=id=>users.find(u=>u.id===Number(id))||users[0];
+const user=id=>users.find(u=>u.id===Number(id))||users[0]||{id:0,name:'No person yet',title:'Add your team',dept:'Administration',role:'Member',email:'',phone:''};
 const initials=n=>n.replace('Pastor ','').split(' ').map(x=>x[0]).slice(0,2).join('');
+function currentPerson(){
+ if(workspaceMode==='sample')return user(viewDefs[currentView].person);
+ if(currentView==='Pastor')return users.find(u=>u.role==='Pastor')||users[0];
+ if(currentView==='Executive Assistant')return users.find(u=>u.role==='Executive Assistant')||users[0];
+ if(currentView==='Finance')return users.find(u=>u.dept==='Finance'&&u.role==='Department Lead')||users.find(u=>u.dept==='Finance')||users[0];
+ if(currentView==='Member')return users.find(u=>u.role==='Member')||users[users.length-1]||users[0];
+ return users.find(u=>u.role==='Admin')||users.find(u=>u.role==='Executive Assistant')||users[0];
+}
+function saveTest(){
+ if(workspaceMode!=='test')return;
+ try{localStorage.setItem(TEST_KEY,JSON.stringify({churchName,departments,users,tasks,projects,sermons,notes,meetings}))}catch(e){}
+}
+function applyWorkspace(data,mode){
+ workspaceMode=mode;churchName=data.churchName||'Your Church';departments=data.departments||departments;
+ users=data.users||[];tasks=data.tasks||[];projects=data.projects||[];sermons=data.sermons||[];notes=data.notes||[];meetings=data.meetings||[];suggestions=[];
+}
 function scopedTasks(){
- if(currentView==='Finance')return tasks.filter(t=>t.dept==='Finance');
- if(currentView==='Member')return tasks.filter(t=>t.owner===10);
+ if(currentView==='Finance')return tasks.filter(t=>t.dept===(currentPerson()||{}).dept);
+ if(currentView==='Member')return tasks.filter(t=>t.owner===(currentPerson()||{}).id);
  return tasks;
 }
 function scopedPeople(){
- if(currentView==='Finance')return users.filter(u=>u.dept==='Finance'||u.dept==='Administration');
- if(currentView==='Member')return users.filter(u=>u.dept==='Hospitality'||u.id===1||u.id===2);
+ if(currentView==='Finance')return users.filter(u=>u.dept===(currentPerson()||{}).dept||u.dept==='Administration');
+ if(currentView==='Member'){const me=currentPerson()||{};return users.filter(u=>u.dept===me.dept||u.role==='Pastor'||u.role==='Executive Assistant')}
  return users;
 }
 function statusClass(s){return {'In Progress':'progress','Waiting for approval':'approval','Needs a decision':'decision','Needs help':'help','On hold':'hold','Complete':'complete'}[s]||''}
 function personCell(id){const u=user(id);return `<span class="person"><span class="avatar" tabindex="0" data-tip="${esc(u.name)}, ${esc(u.title)}">${initials(u.name)}</span><span>${esc(u.name)}<small>${esc(u.title)}</small></span></span>`}
 function renderChrome(){
+ const me=currentPerson();
  $('#viewName').textContent=viewDefs[currentView].label;
- $('#viewDetail').textContent=viewDefs[currentView].detail+' | Sample workspace';
- $('#demoTabs').innerHTML='<span>Demo, switch view</span>'+Object.keys(viewDefs).map(v=>`<button class="tab ${v===currentView?'active':''}" data-action="view" data-view="${v}">${v==='Finance'?'Finance':v}</button>`).join('');
+ $('#viewDetail').textContent=(me?me.name+', '+me.title:'')+' | '+churchName+' | '+(workspaceMode==='test'?'Test workspace':'Sample workspace');
+ document.title=churchName+' Leadership OS '+(workspaceMode==='test'?'Test Workspace':'Demo');
+ const foot=$('#footerText');if(foot)foot.textContent=workspaceMode==='test'?churchName+' test workspace. Your entries stay in this browser until you export them.':'Grace Community Church sample demo. All people and records are fictional.';
+ $('#demoTabs').innerHTML='<span>Demo, switch view</span>'+Object.keys(viewDefs).map(v=>`<button class="tab ${v===currentView?'active':''}" data-action="view" data-view="${v}">${v}</button>`).join('')+'<button class="tab try-tab" data-action="page" data-page="Try it with your team">Try it with your team</button>';
  $('#mainNav').innerHTML=viewDefs[currentView].nav.map(p=>`<button class="navbtn ${p===currentPage?'active':''}" data-action="page" data-page="${p}">${p}</button>`).join('');
 }
 function widget(id,label,value,filter){if(hiddenWidgets.has(id))return '';return `<button class="widget" data-action="stat" data-filter="${filter}"><b>${value}</b><span>${label}</span></button>`}
@@ -109,13 +131,13 @@ function dashboard(){
   widget('approval','Waiting for approval',list.filter(t=>t.status==='Waiting for approval').length,'Waiting for approval'),
   widget('complete','Complete',list.filter(t=>t.status==='Complete').length,'Complete')
  ].join('');
- return `<section class="panel"><p class="eyebrow">${esc(viewDefs[currentView].label)}</p><h1>Good morning.</h1><p class="lede">Here is the work that needs attention in your view. Select a number to open the matching tasks.</p>
+ return `<section class="panel try-card"><p class="eyebrow">Test your process</p><h2>Try it with your team</h2><p class="lede">Clear the sample church and plug in your own team and meeting notes to test the system. Nothing is sent anywhere.</p><button class="btn gold" data-action="page" data-page="Try it with your team">${workspaceMode==='test'?'Open your test workspace':'Start with your team'}</button></section><section class="panel"><p class="eyebrow">${esc(viewDefs[currentView].label)}</p><h1>Good morning.</h1><p class="lede">Here is the work that needs attention in your view. Select a number to open the matching tasks.</p>
  <div class="grid">${widgets}</div>
  <div class="toolbar"><button class="btn primary" data-action="page" data-page="Create with AI">Create with AI</button><button class="btn" data-action="page" data-page="Tasks">Create a task</button><button class="btn" id="customizeBtn">Customize widgets</button></div>
  <div id="customizeBox" class="hidden notice"><strong>Show widgets</strong>${[['open','Open tasks'],['decision','Needs a decision'],['approval','Waiting for approval'],['complete','Complete']].map(w=>`<label class="checkrow"><input type="checkbox" class="widgetToggle" value="${w[0]}" ${hiddenWidgets.has(w[0])?'':'checked'}> ${w[1]}</label>`).join('')}</div>
  </section>
  <section class="panel"><h2>Needs attention</h2>${taskTable(attention.slice(0,6))}</section>
- <section class="grid2"><div class="panel"><h2>Latest sermon</h2><p><strong>${sermons[0].title}</strong></p><p class="meta">${sermons[0].series} | ${sermons[0].scripture} | ${sermons[0].date}</p><button class="btn" data-action="page" data-page="Sermons">Open sermon library</button></div>
+ <section class="grid2"><div class="panel"><h2>Latest sermon</h2>${sermons[0]?`<p><strong>${esc(sermons[0].title)}</strong></p><p class="meta">${esc(sermons[0].series)} | ${esc(sermons[0].scripture)} | ${esc(sermons[0].date)}</p>`:'<p class="lede">No sermons in this workspace yet.</p>'}<button class="btn" data-action="page" data-page="Sermons">Open sermon library</button></div>
  <div class="panel"><h2>Upcoming meetings</h2>${meetings.length?meetings.map(m=>`<p><strong>${esc(m.topic)}</strong><br><span class="meta">With ${esc(user(m.with).name)} | ${esc(m.when)}</span></p>`).join(''):'<p class="lede">No meetings booked in this demo session. Open a profile to book one.</p>'}</div></section>`;
 }
 function taskTable(list){
@@ -138,7 +160,7 @@ function tasksPage(){
  <div class="field"><label>&nbsp;</label><button class="btn primary" type="submit">Create task</button></div></form><p id="taskMsg" class="notice hidden"></p></section>`;
 }
 function projectsPage(){
- const visible=projects.filter(p=>currentView==='Finance'?p.dept==='Finance':currentView==='Member'?p.dept==='Hospitality':true);
+ const me=currentPerson()||{};const visible=projects.filter(p=>['Finance','Member'].includes(currentView)?p.dept===me.dept:true);
  return `<section class="panel"><p class="eyebrow">Projects</p><h1>Projects</h1><p class="lede">Projects group related tasks and show progress from the work underneath.</p>
  <div class="grid2">${visible.map(p=>{const pt=tasks.filter(t=>t.project===p.name),done=pt.filter(t=>t.status==='Complete').length,pct=pt.length?Math.round(done/pt.length*100):0;return `<article class="card"><h3>${esc(p.name)}</h3><p class="meta">${esc(p.dept)} | Due ${esc(p.due)} | ${done} of ${pt.length} tasks complete</p><div class="progress"><i style="width:${pct}%"></i></div>${personCell(p.owner)}</article>`}).join('')}</div></section>
  <section class="panel"><h2>Create a project</h2><form id="projectForm" class="formgrid"><div class="field"><label>Project name</label><input name="name" required></div>
@@ -147,11 +169,7 @@ function projectsPage(){
 }
 function aiPage(){
  return `<section class="panel"><p class="eyebrow">Create with AI</p><h1>Turn meeting notes into assigned work.</h1><p class="lede">Paste notes below. The system suggests tasks with owners, departments, dates, and statuses for review before anything is added.</p>
- <form id="aiForm"><div class="field"><label>Meeting notes</label><textarea name="notes">Grace will recruit 6 greeters for the 11 AM service by Friday.
-Walter to submit Q1 ministry budget requests by January 9.
-Tony is waiting for approval on the HVAC vendor quote.
-Hannah needs help scheduling background checks for youth volunteers by January 12.
-Renee, urgent, confirm guest speaker travel by tomorrow.</textarea></div>
+ <form id="aiForm"><div class="field"><label>Meeting notes</label><textarea name="notes" placeholder="Paste your meeting notes here, one action item per line.">${workspaceMode==='sample'?'Grace will recruit 6 greeters for the 11 AM service by Friday.\nWalter to submit Q1 ministry budget requests by January 9.\nTony is waiting for approval on the HVAC vendor quote.\nHannah needs help scheduling background checks for youth volunteers by January 12.\nRenee, urgent, confirm guest speaker travel by tomorrow.':''}</textarea></div>
  <div class="toolbar"><button class="btn primary">Find suggested tasks</button></div></form><div id="suggestionBox">${suggestionHtml()}</div></section>`;
 }
 function suggestionHtml(){
@@ -161,10 +179,10 @@ function suggestionHtml(){
  <button class="btn gold" data-action="addAllSuggestions">Add all suggested tasks</button>`;
 }
 function parseNotes(text){
- const firstNames={grace:3,walter:4,tony:5,priya:6,caleb:7,hannah:8,victor:9,renee:2,micah:1,maya:10};
  return text.split(/\n+/).map(x=>x.trim()).filter(Boolean).map(line=>{
-  const low=line.toLowerCase();let owner=2;
-  Object.keys(firstNames).forEach(n=>{if(low.includes(n))owner=firstNames[n]});
+  const low=line.toLowerCase();let owner=(users.find(u=>u.role==='Executive Assistant')||users[0]||{}).id;
+  users.forEach(u=>{const parts=u.name.replace('Pastor ','').toLowerCase().split(' ');if(parts.some(n=>n.length>2&&new RegExp('\\b'+n+'\\b').test(low)))owner=u.id});
+  const deptMatch=departments.find(d=>low.includes(d.toLowerCase()));if(deptMatch&&!users.some(u=>u.id===owner&&u.dept===deptMatch)){const lead=users.find(u=>u.dept===deptMatch);if(lead)owner=lead.id}
   let status='Not Started';
   if(low.includes('waiting for approval')||low.includes('approve'))status='Waiting for approval';
   if(low.includes('needs a decision')||low.includes('decide'))status='Needs a decision';
@@ -173,7 +191,7 @@ function parseNotes(text){
   let due='2027-01-15';
   const jan=low.match(/january\s+(\d{1,2})/);if(jan)due='2027-01-'+String(jan[1]).padStart(2,'0');
   if(low.includes('tomorrow'))due='2027-01-06';if(low.includes('friday'))due='2027-01-08';if(low.includes('monday'))due='2027-01-11';if(low.includes('thursday'))due='2027-01-14';
-  let title=line.replace(/^(grace|walter|tony|priya|caleb|hannah|victor|renee|micah|maya)\b[:,]?\s*/i,'').replace(/\bwill\b/i,'').trim();
+  let title=line;users.forEach(u=>{u.name.replace('Pastor ','').split(' ').forEach(n=>{title=title.replace(new RegExp('^'+n+'\\b[:,]?\\s*','i'),'')})});title=title.replace(/\bwill\b/i,'').trim();
   title=title.charAt(0).toUpperCase()+title.slice(1);
   return {title,owner,dept:user(owner).dept,due,status,priority:low.includes('urgent')?'Urgent':'Normal',project:'Leadership Meeting',source:line};
  });
@@ -181,7 +199,7 @@ function parseNotes(text){
 function peoplePage(){
  const people=scopedPeople(),depts=[...new Set(people.map(u=>u.dept))];
  return `<section class="panel"><p class="eyebrow">People</p><h1>Org chart</h1><p class="lede">Hover a photo for name and title. Select a person to open the profile and book a meeting.</p>
- <div class="notice"><strong>${esc(users[0].name)}</strong>, Senior Pastor, leads the leadership team. Department leads report through the Executive Assistant for weekly follow-up.</div>
+ ${users[0]?`<div class="notice"><strong>${esc((users.find(u=>u.role==='Pastor')||users[0]).name)}</strong>, ${esc((users.find(u=>u.role==='Pastor')||users[0]).title)}, leads the leadership team. Department leads report through the Executive Assistant for weekly follow-up.</div>`:'<div class="notice">No people yet. Add your team in Try it with your team.</div>'}
  <div class="org">${depts.map(d=>`<section class="dept"><h3>${esc(d)}</h3>${people.filter(u=>u.dept===d).map(u=>`<button class="member" data-action="profile" data-id="${u.id}"><span class="avatar" tabindex="0" data-tip="${esc(u.name)}, ${esc(u.title)}">${initials(u.name)}</span><span><strong>${esc(u.name)}</strong><br><span class="meta">${esc(u.title)}</span></span></button>`).join('')}</section>`).join('')}</div></section>`;
 }
 function sermonsPage(){
@@ -217,11 +235,76 @@ function adminPage(){
  <h2>Launch checklist</h2><ul><li>Custom domain: pending client setup</li><li>Favicon: added</li><li>Privacy policy: added</li><li>Terms and conditions: added</li><li>Sample data labeled</li></ul>
  <div class="toolbar"><button class="btn" id="exportBtn2">Export tasks CSV</button></div></section>`;
 }
+
+function personRowHtml(){
+ return `<div class="person-row">
+ <div class="field"><label>Name</label><input name="pname" placeholder="Full name"></div>
+ <div class="field"><label>Title</label><input name="ptitle" placeholder="Finance Lead"></div>
+ <div class="field"><label>Department</label><input name="pdept" list="deptList" placeholder="Finance"></div>
+ <div class="field"><label>Role</label><select name="prole"><option>Department Lead</option><option>Pastor</option><option>Executive Assistant</option><option>Admin</option><option>Member</option></select></div>
+ </div>`;
+}
+function tryPage(){
+ if(workspaceMode==='test'){
+  return `<section class="panel try-card"><p class="eyebrow">Test your process</p><h1>Try it with your team</h1>
+  <p class="lede">You are in the ${esc(churchName)} test workspace. Your entries stay in this browser. Nothing is sent anywhere.</p>
+  <div class="toolbar"><button class="btn" data-action="backToSample">Switch back to sample demo</button>
+  <button class="btn" data-action="resetTest">Reset test workspace</button>
+  <button class="btn gold" id="exportSetupBtn">Export setup file</button>
+  <label class="btn file-btn">Import setup file<input type="file" id="importSetupInput" accept="application/json,.json" hidden></label></div>
+  <p class="notice">Download the setup file when you are done testing. If you sign and pay, this information carries over into your live workspace, so your team, departments, and tasks do not have to be entered twice.</p>
+  <p id="tryMsg" class="notice hidden"></p></section>
+  <section class="panel"><p class="eyebrow">Step 2</p><h2>Paste your meeting notes</h2>
+  <p class="lede">One action item per line works best. The system suggests tasks with owners, departments, and dates for your review.</p>
+  <form id="aiForm"><div class="field"><label>Meeting notes</label><textarea name="notes" placeholder="Example: Dana will confirm Sunday greeters by Friday."></textarea></div>
+  <div class="toolbar"><button class="btn primary">Find suggested tasks</button></div></form>
+  <div id="suggestionBox">${suggestionHtml()}</div></section>
+  <section class="panel"><h2>Your workspace so far</h2><p>${users.length} people | ${departments.length} departments | ${tasks.length} tasks | ${projects.length} projects</p>
+  <div class="toolbar"><button class="btn" data-action="page" data-page="Dashboard">Open dashboard</button><button class="btn" data-action="page" data-page="People">Open org chart</button><button class="btn" data-action="page" data-page="Tasks">Open tasks</button></div></section>`;
+ }
+ return `<section class="panel try-card"><p class="eyebrow">Test your process</p><h1>Try it with your team</h1>
+ <p class="lede">Clear the sample church and plug in your own team and meeting notes to test the system. Nothing is sent anywhere.</p>
+ <form id="trySetupForm">
+ <p class="eyebrow">Step 1</p><h2>Your church and departments</h2>
+ <div class="formgrid">
+ <div class="field"><label>Church name</label><input name="church" required placeholder="Your church name"></div>
+ <div class="field"><label>Departments, one per line</label><textarea name="departments" style="min-height:86px">${departments.join('\n')}</textarea></div>
+ </div>
+ <datalist id="deptList">${departments.map(d=>`<option value="${esc(d)}">`).join('')}</datalist>
+ <h2 style="margin-top:18px">Your people</h2>
+ <p class="lede">Add the pastor, the executive assistant, and a few department leads. You can test with a small team.</p>
+ <div id="peopleRows">${personRowHtml()}${personRowHtml()}${personRowHtml()}</div>
+ <div class="toolbar"><button class="btn" type="button" id="addPersonRow">Add another person</button></div>
+ <p class="notice">Starting clears the sample church from this browser session. You can switch back to the sample demo at any time. If you sign and pay, the information you enter here can carry over into your live workspace.</p>
+ <div class="toolbar"><button class="btn gold" type="submit">Clear sample and start my test workspace</button>
+ <label class="btn file-btn">Import setup file<input type="file" id="importSetupInput" accept="application/json,.json" hidden></label></div>
+ <p id="tryMsg" class="notice hidden"></p>
+ </form></section>`;
+}
+function exportSetup(){
+ const data={format:'leadership-os-setup',version:1,exportedAt:new Date().toISOString(),note:'Setup file for carry-over into a live workspace after signing and payment.',churchName,departments,users,tasks,projects,notes,meetings};
+ const slug=churchName.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'church';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download=slug+'-test-workspace-setup.json';a.click();URL.revokeObjectURL(a.href);
+}
+function importSetup(file){
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   if(!data||!Array.isArray(data.users)||!data.churchName)throw new Error('bad file');
+   if(!confirm('Import this setup file and replace the current workspace in this browser?'))return;
+   applyWorkspace({churchName:data.churchName,departments:data.departments||departments,users:data.users,tasks:data.tasks||[],projects:data.projects||[],sermons:[],notes:data.notes||[],meetings:data.meetings||[]},'test');
+   currentPage='Try it with your team';saveTest();render();
+  }catch(e){alert('That file could not be imported. Please choose a setup file exported from this demo.')}
+ };
+ reader.readAsText(file);
+}
 function render(){
  renderChrome();
- const pages={Dashboard:dashboard,Tasks:tasksPage,Projects:projectsPage,'Create with AI':aiPage,People:peoplePage,Sermons:sermonsPage,'Meeting Notes':notesPage,'Weekly Update':weeklyPage,Automations:automationsPage,Admin:adminPage};
+ const pages={Dashboard:dashboard,Tasks:tasksPage,Projects:projectsPage,'Create with AI':aiPage,People:peoplePage,Sermons:sermonsPage,'Meeting Notes':notesPage,'Weekly Update':weeklyPage,Automations:automationsPage,Admin:adminPage,'Try it with your team':tryPage};
  $('#app').innerHTML=(pages[currentPage]||dashboard)();
- bindPage();
+ bindPage();saveTest();
 }
 function bindPage(){
  const cb=$('#customizeBtn');if(cb)cb.onclick=()=>$('#customizeBox').classList.toggle('hidden');
@@ -234,6 +317,19 @@ function bindPage(){
  const ss=$('#sermonSearch');if(ss)ss.oninput=()=>{$('#sermonList').innerHTML=sermonList(ss.value)};
  const ns=$('#noteSearch');if(ns)ns.oninput=()=>{$('#noteList').innerHTML=noteList(ns.value)};
  const ex=$('#exportBtn')||$('#exportBtn2');if(ex)ex.onclick=exportCsv;
+ const addRow=$('#addPersonRow');if(addRow)addRow.onclick=()=>{$('#peopleRows').insertAdjacentHTML('beforeend',personRowHtml())};
+ const setup=$('#trySetupForm');if(setup)setup.onsubmit=e=>{e.preventDefault();
+  if(!confirm('Clear the sample church and start your test workspace?'))return;
+  const d=new FormData(setup);
+  const depts=String(d.get('departments')).split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  const names=d.getAll('pname'),titles=d.getAll('ptitle'),pdepts=d.getAll('pdept'),roles=d.getAll('prole');
+  const people=names.map((name,i)=>({name:String(name).trim(),title:String(titles[i]||'').trim(),dept:String(pdepts[i]||'').trim(),role:roles[i]})).filter(x=>x.name)
+   .map((x,i)=>({id:i+1,name:x.name,title:x.title||x.role,dept:x.dept||depts[0]||'Administration',role:x.role,email:'',phone:''}));
+  if(!people.length){const m=$('#tryMsg');m.textContent='Add at least one person to start your test workspace.';m.classList.remove('hidden');return}
+  applyWorkspace({churchName:String(d.get('church')).trim(),departments:depts.length?depts:departments,users:people,tasks:[],projects:[],sermons:[],notes:[],meetings:[]},'test');
+  currentView='Admin';currentPage='Try it with your team';saveTest();render()};
+ const expSetup=$('#exportSetupBtn');if(expSetup)expSetup.onclick=exportSetup;
+ const imp=$('#importSetupInput');if(imp)imp.onchange=()=>{if(imp.files[0])importSetup(imp.files[0])};
  const copy=$('#copyWeekly');if(copy)copy.onclick=async()=>{const text=document.querySelector('main').innerText;try{await navigator.clipboard.writeText(text)}catch(e){}const m=$('#weeklyMsg');m.textContent='Weekly update copied for review.';m.classList.remove('hidden')};
 }
 function exportCsv(){
@@ -265,6 +361,9 @@ document.addEventListener('click',e=>{
  if(a==='dismissSuggestion'){suggestions.splice(Number(el.dataset.index),1);render()}
  if(a==='addAllSuggestions'){suggestions.forEach(s=>tasks.unshift({id:Date.now()+Math.random(),...s}));suggestions=[];currentPage='Tasks';taskFilter='All';render()}
  if(a==='automation'){const i=Number(el.dataset.index);automations[i].on=!automations[i].on;render()}
+ if(a==='backToSample'){if(confirm('Switch back to the sample demo? Your test workspace stays saved in this browser.')){applyWorkspace(JSON.parse(JSON.stringify(sampleSnapshot)),'sample');currentPage='Dashboard';render()}}
+ if(a==='resetTest'){if(confirm('Reset the test workspace? This clears your test team, tasks, and notes from this browser.')){try{localStorage.removeItem(TEST_KEY)}catch(e){}applyWorkspace(JSON.parse(JSON.stringify(sampleSnapshot)),'sample');currentPage='Try it with your team';render()}}
  if(a==='permission'){const cap=el.dataset.cap,role=el.dataset.role;permissions[cap][role]=permissions[cap][role]?0:1;render()}
 });
+try{const saved=JSON.parse(localStorage.getItem(TEST_KEY)||'null');if(saved&&saved.churchName&&Array.isArray(saved.users)&&saved.users.length)applyWorkspace(saved,'test')}catch(e){}
 render();
