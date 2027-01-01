@@ -1084,7 +1084,12 @@ let permissions={
 'Handle requests':{Admin:1,Pastor:1,'Executive Assistant':1,Finance:0,Member:0},
 'View finances':{Admin:1,Pastor:1,'Executive Assistant':1,Finance:1,Member:0},
 'Allocate funds':{Admin:1,Pastor:0,'Executive Assistant':0,Finance:1,Member:0},
-'Approve allocations':{Admin:1,Pastor:1,'Executive Assistant':0,Finance:0,Member:0}
+'Approve allocations':{Admin:1,Pastor:1,'Executive Assistant':0,Finance:0,Member:0},
+'Submit expenses':{Admin:1,Pastor:1,'Executive Assistant':1,Finance:1,Member:1},
+'Review expenses':{Admin:1,Pastor:0,'Executive Assistant':0,Finance:1,Member:0},
+'View travel':{Admin:1,Pastor:1,'Executive Assistant':1,Finance:1,Member:1},
+'Manage travel':{Admin:1,Pastor:0,'Executive Assistant':1,Finance:0,Member:0},
+'Approve travel':{Admin:1,Pastor:1,'Executive Assistant':0,Finance:1,Member:0}
 };
 let automations=[
 {name:'Assignment confirmations',detail:'Send owner, due date, and update link when a task is created.',on:true},
@@ -1094,11 +1099,14 @@ let automations=[
 {name:'Monday weekly update',detail:'Draft the leadership update from current task activity.',on:true},
 {name:'Friday sermon notes',detail:'Every Friday, remind the pastor to submit sermon notes to the Communications team.',on:true},
 {name:'Summary distribution',detail:'Send a meeting summary to everyone who attended.',on:true},
+{name:'Expense updates',detail:'Tell Finance about a new expense, and tell the person when it is approved, sent back, or paid back.',on:true},
+{name:'Travel updates',detail:'Tell the approver about a new trip, and tell the planner what was decided.',on:true},
 {name:'Archive completed work',detail:'Archive tasks completed more than 90 days ago.',on:false}
 ];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const user=id=>users.find(u=>u.id===Number(id))||users[0]||{id:0,name:'No person yet',title:'Add your team',dept:'Administration',role:'Member',email:'',phone:''};
+resetSpend(true);
 const initials=n=>n.replace('Pastor ','').split(' ').map(x=>x[0]).slice(0,2).join('');
 function currentPerson(){
  if(workspaceMode==='sample')return user(viewDefs[currentView].person);
@@ -1647,12 +1655,12 @@ function downloadSummary(){
 function render(){
  if(!pageAllowed(currentPage))currentPage='Dashboard';
  renderChrome();
- const pages={Dashboard:dashboard,Tasks:tasksPage,Projects:projectsPage,'Upload meeting notes':uploadMeetingPage,People:peoplePage,Sermons:sermonsPage,'Meeting Notes':notesPage,'Weekly Update':weeklyPage,Automations:automationsPage,Admin:adminPage,Calendar:calendarPage,Requests:requestsPage,'Finances':financesPage,Reports:reportsPage,'Your team and data':tryPage};
+ const pages={Dashboard:dashboard,Tasks:tasksPage,Projects:projectsPage,'Upload meeting notes':uploadMeetingPage,People:peoplePage,Sermons:sermonsPage,'Meeting Notes':notesPage,'Weekly Update':weeklyPage,Automations:automationsPage,Admin:adminPage,Calendar:calendarPage,Requests:requestsPage,'My expenses':myExpensesPage,Travel:travelPage,'Finances':financesPage,Reports:reportsPage,'Your team and data':tryPage};
  $('#app').innerHTML=(pages[currentPage]||dashboard)();
  bindPage();saveTest();
 }
 function bindPage(){
- bindDueInputs();bindFinance();bindRequests();bindAdmin();
+ bindDueInputs();bindFinance();bindClaims();bindReview();bindTravel();bindRequests();bindAdmin();
  const cb=$('#customizeBtn');if(cb)cb.onclick=()=>$('#customizeBox').classList.toggle('hidden');
  document.querySelectorAll('.widgetToggle').forEach(x=>x.onchange=()=>{x.checked?hiddenWidgets.delete(x.value):hiddenWidgets.add(x.value);render()});
  const ts=$('#taskSearch');if(ts)ts.oninput=()=>{taskSearch=ts.value;const pos=ts.selectionStart;render();const n=$('#taskSearch');n.focus();n.setSelectionRange(pos,pos)};

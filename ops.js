@@ -46,6 +46,7 @@ function resetOps(mode){
    {id:1,name:'Angela Morris',email:'angela.morris@example.org',type:'Room or building use',details:'Fellowship hall for a family reunion lunch, about 60 people, Saturday afternoon.',date:'2026-12-29',status:'New'},
    {id:2,name:'David Osei',email:'david.osei@example.org',type:'Volunteer',details:'I would like to help with the welcome table once or twice a month.',date:'2026-12-28',status:'New'}]:[]
  };
+ if(typeof resetSpend==='function')resetSpend(sample);
 }
 resetOps('sample');
 function can(cap,view){const p=permissions[cap];return !!(p&&p[view||currentView])}
@@ -56,6 +57,7 @@ function record(what){ops.audit.unshift({at:stamp(),who:meName()+' ('+currentVie
 const automationOn=name=>{const a=automations.find(x=>x.name===name);return !!(a&&a.on)};
 function draftMessage(kind,t,extra){
  const u=t?user(t.owner):(extra&&extra.to)||currentPerson()||{},first=(u.name||'').replace('Pastor ','').split(' ')[0]||'there';
+ if(extra&&extra.subject)return {kind,to:u.email||'',name:u.name||u.email||'',userId:u.id,subject:extra.subject,body:extra.body.startsWith('Hi ')?extra.body:'Hi '+first+',\n\n'+extra.body};
  const line=t?t.title+'\nDue: '+niceDate(t.due)+'\nStatus: '+t.status+'\nProject: '+(t.project||'None'):'';
  const copy={
   'Assignment confirmations':['You have a new task: '+(t||{}).title,'Hi '+first+',\n\nThis task is now yours.\n\n'+line+'\n\nOpen it to update the status or ask for help.'],
@@ -74,10 +76,11 @@ function weeklyLines(){
  return 'Open: '+open.length+'\nPast due: '+late.length+'\nNeeds a decision: '+tasks.filter(t=>['Needs a decision','Waiting for approval'].includes(t.status)).length+'\nCompleted: '+tasks.filter(t=>t.status==='Complete').length;
 }
 function queue(kind,t,extra){
- if(kind!=='Team invitation'&&!automationOn(kind))return null;
+ const direct=['Team invitation','Travel itinerary'].includes(kind);
+ if(!direct&&!automationOn(kind))return null;
  const m=draftMessage(kind,t,extra);
  m.at=stamp();
- m.result=!ops.sending?'Held, sending is off':ops.muted.has(m.userId)&&kind!=='Team invitation'?'Skipped, unsubscribed':!m.to?'Skipped, no email address':'Sample, not sent';
+ m.result=!ops.sending?'Held, sending is off':ops.muted.has(m.userId)&&!direct?'Skipped, unsubscribed':!m.to?'Skipped, no email address':'Sample, not sent';
  ops.log.unshift(m);return m;
 }
 function onTaskCreated(t){t.created=t.created||todayIso();queue('Assignment confirmations',t);record('Created task "'+t.title+'" for '+user(t.owner).name)}
@@ -96,10 +99,11 @@ function previewMessage(m){
  <p class="meta">Sample message. Nothing is sent from this demo.</p>
  <table class="mail-head"><tbody><tr><th>From</th><td>${esc(churchName)}</td></tr><tr><th>To</th><td>${esc(m.name)}${m.to&&m.to!==m.name?', '+esc(m.to):''}</td></tr><tr><th>Subject</th><td><strong>${esc(m.subject)}</strong></td></tr></tbody></table>
  <div class="mail-body">${esc(m.body)}</div>
- <p class="meta">You receive this because you are on the ${esc(churchName)} team. Unsubscribe from reminders at any time.</p>
+ <p class="meta">${m.kind==='Travel itinerary'?'Sent by the '+esc(churchName)+' office.':'You receive this because you are on the '+esc(churchName)+' team. Unsubscribe from reminders at any time.'}</p>
  <div class="toolbar"><button class="btn" data-action="closeModal">Close</button></div></section></div>`;
 }
 const samplesFor=name=>{
+ const own=spendSample(name);if(own)return own;
  const t=tasks.find(x=>x.status!=='Complete')||{title:'Sample task',owner:(users[0]||{}).id,due:todayIso(),status:'Not Started',project:'Sample'};
  const pastor=users.find(u=>u.role==='Pastor')||users[0];
  if(name==='Friday sermon notes'||name==='Monday weekly update')return draftMessage(name,null,{to:pastor});
@@ -124,13 +128,13 @@ const sundayOf=iso=>{const x=new Date(iso+'T00:00:00');x.setDate(x.getDate()-x.g
 const monthName=ym=>new Date(ym+'-01T00:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'});
 const signed=n=>n<0?'-'+money(-n):money(n);
 const statHtml=list=>`<div class="grid">${list.map(([v,l,bad])=>`<div class="widget"><b class="${bad?'over':''}">${v}</b><span>${l}</span></div>`).join('')}</div>`;
-const FIN_TABS=['Overview','Weekly offerings','Monthly','Expenses'];
+const FIN_TABS=['Overview','Submitted expenses','Weekly offerings','Monthly','Expenses'];
 function financesPage(){
  const edit=can('Allocate funds'),btn=(form,label,main)=>edit?`<button class="btn ${main?'primary':''}" data-action="financeForm" data-form="${form}">${label}</button>`:'';
- const actions={'Overview':btn('allocate','Request an allocation',1),'Weekly offerings':btn('offering','Record an offering',1),'Monthly':'','Expenses':btn('expense','Record an expense',1)}[finTab]+(can('Export data')?'<button class="btn" data-action="exportFinance">Export finances CSV</button>':'');
- const body={'Overview':finOverview,'Weekly offerings':finWeekly,'Monthly':finMonthly,'Expenses':finExpenses}[finTab]();
+ const actions={'Overview':btn('allocate','Request an allocation',1),'Weekly offerings':btn('offering','Record an offering',1),'Monthly':'','Submitted expenses':'','Expenses':btn('expense','Record an expense',1)}[finTab]+(can('Export data')?'<button class="btn" data-action="exportFinance">Export finances CSV</button>':'');
+ const body={'Overview':finOverview,'Weekly offerings':finWeekly,'Monthly':finMonthly,'Expenses':finExpenses,'Submitted expenses':finReview}[finTab]();
  return `${flashHtml()}${financeForm?financeFormHtml():''}<section class="panel"><p class="eyebrow">Finances</p><h1>${{'Overview':'Funds and ministry budgets','Monthly':'Monthly summary'}[finTab]||finTab}</h1>
- <div class="subtabs" role="group" aria-label="Finances sections">${FIN_TABS.map(t=>`<button class="tab ${t===finTab?'active':''}" aria-pressed="${t===finTab}" data-action="finTab" data-tab="${t}">${t}</button>`).join('')}</div>
+ <div class="subtabs" role="group" aria-label="Finances sections">${FIN_TABS.map(t=>`<button class="tab ${t===finTab?'active':''}" aria-pressed="${t===finTab}" data-action="finTab" data-tab="${t}">${t}${t==='Submitted expenses'&&ops.claims.some(c=>c.status==='Submitted')?' ('+ops.claims.filter(c=>c.status==='Submitted').length+')':''}</button>`).join('')}</div>
  ${workspaceMode==='sample'?'<p class="meta">Sample amounts. Individual giving records are not shown here.</p>':'<p class="meta">Enter totals only. Individual giving records do not belong here.</p>'}
  ${body.top}${actions?`<div class="toolbar">${actions}</div>`:''}</section>${body.rest}`;
 }
@@ -170,7 +174,7 @@ function finExpenses(){
  const big=[...new Set(list.map(x=>x.category))].map(k=>({k,n:total(list.filter(x=>x.category===k).map(x=>x.amount))})).sort((a,b)=>b.n-a.n)[0];
  const over=ops.budgets.filter(b=>spentOn(b)>b.amount).length;
  return {top:list.length?statHtml([[money(total(list.map(x=>x.amount))),'All expenses'],[money(total(list.filter(x=>x.date.startsWith(latest)).map(x=>x.amount))),monthName(latest)],[money(big.n),'Largest category: '+esc(big.k)],[over,over===1?'Ministry over budget':'Ministries over budget',over>0]]):'<p class="lede">No expenses yet.</p>',
- rest:list.length?`<section class="panel"><h2>Expenses recorded</h2><table><thead><tr><th>Date</th><th>What it was for</th><th>Category</th><th>Ministry</th><th>Fund</th><th>Amount</th>${edit?'<th></th>':''}</tr></thead><tbody>${list.slice(0,40).map(x=>`<tr><td>${esc(niceDate(x.date))}</td><td><strong>${esc(x.note)}</strong></td><td>${esc(x.category)}</td><td>${esc(x.dept)}</td><td>${esc(x.fund)}</td><td>${money(x.amount)}</td>${removeCell('expenses',x.id,x.note)}</tr>`).join('')}</tbody></table>${list.length>40?'<p class="meta">Showing the latest 40. The export has all of them.</p>':''}</section>`:''};
+ rest:list.length?`<section class="panel"><h2>Expenses recorded</h2><table><thead><tr><th>Date</th><th>What it was for</th><th>Category</th><th>Ministry</th><th>Fund</th><th>Amount</th>${edit?'<th></th>':''}</tr></thead><tbody>${list.slice(0,40).map(x=>`<tr><td>${esc(niceDate(x.date))}</td><td><strong>${esc(x.note)}</strong></td><td>${esc(x.category)}</td><td>${esc(x.dept)}</td><td>${esc(x.fund)}</td><td>${money(x.amount)}</td>${x.claimId||x.tripId?(edit?`<td>${x.claimId?`<button class="foot-link" data-action="openClaim" data-id="${x.claimId}">Receipt</button>`:'<span class="meta">From Travel</span>'}</td>`:''):removeCell('expenses',x.id,x.note)}</tr>`).join('')}</tbody></table>${list.length>40?'<p class="meta">Showing the latest 40. The export has all of them.</p>':''}</section>`:''};
 }
 function financeFormHtml(){
  const amount=(name,label,req)=>`<div class="field"><label for="f-${name}">${label}</label><input id="f-${name}" name="${name}" type="number" min="${req?'0.01':'0'}" step="0.01" inputmode="decimal" ${req?'required':''} placeholder="${req?'500':'0'}"></div>`;
@@ -321,18 +325,19 @@ function bindAdmin(){
  document.querySelectorAll('.muteToggle').forEach(x=>x.onchange=()=>{const id=Number(x.value);x.checked?ops.muted.delete(id):ops.muted.add(id);record((x.checked?'Turned on':'Turned off')+' reminder emails for '+user(id).name)});
 }
 function exportAll(){
- saveFile('church-workspace.json','application/json',JSON.stringify({churchName,exported:new Date().toISOString(),departments,people:users,tasks:tasks.map(({files,...t})=>({...t,files:(files||[]).map(f=>f.name)})),projects,meetings,notes,sermons,funds:ops.funds,offerings:ops.offerings,expenses:ops.expenses,budgets:ops.budgets,allocations:ops.allocations,requests:ops.requests,activity:ops.audit,messages:ops.log},null,1));record('Exported the workspace');
+ saveFile('church-workspace.json','application/json',JSON.stringify({churchName,exported:new Date().toISOString(),departments,people:users,tasks:tasks.map(({files,...t})=>({...t,files:(files||[]).map(f=>f.name)})),projects,meetings,notes,sermons,funds:ops.funds,offerings:ops.offerings,expenses:ops.expenses,budgets:ops.budgets,allocations:ops.allocations,claims:ops.claims.map(({receipt,...c})=>({...c,receipt:receipt?receipt.name:''})),cards:ops.cards,trips:ops.trips,requests:ops.requests,activity:ops.audit,messages:ops.log},null,1));record('Exported the workspace');
 }
 function exportFinance(){
  const by=(a,b)=>a.date.localeCompare(b.date);
- saveFile('church-finances.csv','text/csv',csvText([['Weekly offerings'],['Date','Fund','In person','Online','Total'],...[...ops.offerings].sort(by).map(o=>[o.date,o.fund,o.inPerson,o.online,offeringSum(o)]),[],['Expenses'],['Date','What for','Category','Ministry','Fund','Amount'],...[...ops.expenses].sort(by).map(x=>[x.date,x.note,x.category,x.dept,x.fund,x.amount]),[],['Ministry budgets'],['Ministry','Fund','Allocated','Spent','Left'],...ops.budgets.map(b=>[b.dept,b.fund,b.amount,spentOn(b),total([b.amount,-spentOn(b)])]),[],['Funds'],['Fund','Starting balance','Received','Allocated','Available'],...ops.funds.map(f=>[f.name,f.opening,fundReceived(f.name),fundUsed(f.name),fundLeft(f.name)])]));record('Exported finances');
+ saveFile('church-finances.csv','text/csv',csvText([['Weekly offerings'],['Date','Fund','In person','Online','Total'],...[...ops.offerings].sort(by).map(o=>[o.date,o.fund,o.inPerson,o.online,offeringSum(o)]),[],['Expenses'],['Date','What for','Category','Ministry','Fund','Amount'],...[...ops.expenses].sort(by).map(x=>[x.date,x.note,x.category,x.dept,x.fund,x.amount]),[],['Ministry budgets'],['Ministry','Fund','Allocated','Spent','Left'],...ops.budgets.map(b=>[b.dept,b.fund,b.amount,spentOn(b),total([b.amount,-spentOn(b)])]),[],['Funds'],['Fund','Starting balance','Received','Allocated','Available'],...ops.funds.map(f=>[f.name,f.opening,fundReceived(f.name),fundUsed(f.name),fundLeft(f.name)]),[],['Submitted expenses'],['Date','Person','Where','What for','Category','Ministry','Paid with','Amount','Stage','Receipt'],...ops.claims.filter(c=>c.status!=='Draft').sort(by).map(c=>[c.date,user(c.userId).name,c.merchant,c.note,c.category,c.dept,c.paid,c.amount,c.status,c.receipt?'Yes':'No'])]));record('Exported finances');
 }
 
 /* ---------- navigation rules and actions ---------- */
-const NAV=[['Dashboard'],['Tasks'],['Projects'],['Calendar'],['Requests','Handle requests'],['Finances','View finances'],['Upload meeting notes','Create tasks and projects'],['Meeting Notes','View meeting notes'],['Sermons'],['People'],['Weekly Update','Send weekly update'],['Reports','View reports'],['Automations','Manage automations'],['Admin','Manage roles and permissions']];
+const NAV=[['Dashboard'],['Tasks'],['Projects'],['Calendar'],['Requests','Handle requests'],['My expenses','Submit expenses'],['Travel','View travel'],['Finances','View finances'],['Upload meeting notes','Create tasks and projects'],['Meeting Notes','View meeting notes'],['Sermons'],['People'],['Weekly Update','Send weekly update'],['Reports','View reports'],['Automations','Manage automations'],['Admin','Manage roles and permissions']];
 const navFor=view=>NAV.filter(([,cap])=>!cap||can(cap,view)).map(([p])=>p);
 const pageAllowed=p=>p==='Your team and data'?navFor(currentView).includes('Admin'):navFor(currentView).includes(p);
 function opsAction(a,el){
+ if(spendAction(a,el))return true;
  const id=el.dataset.id;
  if(a==='financeForm'){financeForm=el.dataset.form;render();window.scrollTo(0,0);return true}
  if(a==='finTab'){finTab=el.dataset.tab;financeForm='';render();return true}
