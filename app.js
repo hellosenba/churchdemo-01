@@ -1660,7 +1660,7 @@ function render(){
  bindPage();saveTest();
 }
 function bindPage(){
- bindDueInputs();bindFinance();bindClaims();bindReview();bindTravel();bindRequests();bindAdmin();
+ bindDueInputs();bindFinance();bindClaims();bindReview();bindTravel();bindProfiles();bindRequests();bindAdmin();
  const cb=$('#customizeBtn');if(cb)cb.onclick=()=>$('#customizeBox').classList.toggle('hidden');
  document.querySelectorAll('.widgetToggle').forEach(x=>x.onchange=()=>{x.checked?hiddenWidgets.delete(x.value):hiddenWidgets.add(x.value);render()});
  const ts=$('#taskSearch');if(ts)ts.oninput=()=>{taskSearch=ts.value;const pos=ts.selectionStart;render();const n=$('#taskSearch');n.focus();n.setSelectionRange(pos,pos)};

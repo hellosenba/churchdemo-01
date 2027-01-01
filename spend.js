@@ -6,7 +6,7 @@ const TRIP_STAGES=['Planning','Waiting for approval','Booking','Booked','Sent'];
 const TRIP_HELP={'Planning':'Add flights, a hotel, and a car, then send it for approval.','Waiting for approval':'Someone other than the planner and the traveler approves the cost.','Booking':'Book each part, then enter its confirmation number here.','Booked':'Everything is confirmed. Build the itinerary and send it.','Sent':'The traveler has one itinerary with everything in it.'};
 const OWN='My own money',CARD='Church card';
 let sp={};
-function resetSpendView(){sp={view:typeof currentView==='undefined'?'':currentView,claimStage:'',claimForm:null,receipt:null,tripStage:'',trip:null,tripForm:false,itemForm:null,share:false}}
+function resetSpendView(){sp={view:typeof currentView==='undefined'?'':currentView,claimStage:'',claimForm:null,receipt:null,tripStage:'',trip:null,tripForm:false,profiles:false,profile:'',itemForm:null,share:false}}
 resetSpendView();
 const syncSpendView=()=>{if(sp.view!==currentView){const trip=sp.trip;resetSpendView();sp.trip=trip}};
 ['Travel','Meals','Fuel and mileage'].forEach(x=>{if(!expenseCategories.includes(x))expenseCategories.push(x)});
@@ -78,13 +78,21 @@ function sampleTrips(){
   T(6,'Sent','Hospitality team training','Training','Maya Ellis','maya.ellis@example.org',10,'Austin, TX','Hospitality','General Fund',[
    C('Crestline Rental','450 Commerce Drive, Dallas, TX','2027-01-22T08:00','2027-01-23T18:00','CR-52260',96,'Compact'),H('Lakeline Inn','700 Shore Lane, Austin, TX','2027-01-22T15:00','2027-01-23T11:00','LI-41175',129,'Two queens'),E('Welcome team workshop','Lakeline Inn, Hall B','2027-01-22T17:00','2027-01-22T20:00','Dinner is included.')],{...ok(225,'Pastor Micah Thompson'),sent:[{name:'Maya Ellis',to:'maya.ellis@example.org',at:'Dec 29, 2026'}]})];
 }
+function sampleTravelers(){
+ const A='Flight',H='Hotel',C='Rental car';
+ return [['Pastor Micah Thompson','Aisle seat, near the front','King room, quiet floor',[[A,'Northline Air','NL-12345',1],[A,'Bluefield Airways','BF-60718',0],[H,'Peachtree House','PH-4482',1],[C,'Crestline Rental','CL-90021',1]]],
+  ['Dr. Lena Whitfield','Aisle seat','King room',[[A,'Northline Air','NL-77310',1],[H,'The Alder Hotel','AH-2056',1],[C,'Crestline Rental','CL-55148',1]]],
+  ['Maya Ellis','','Two queens',[[H,'Lakeline Inn','LI-3390',1],[C,'Crestline Rental','CL-20417',1]]],
+  ['Victor Ramos','Window seat','',[[A,'Northline Air','NL-40962',1]]]]
+  .map(([name,seat,room,list],n)=>({name,seat,room,saved:list.map(([type,company,number,preferred],i)=>({id:n*10+i+1,type,company,number,preferred:!!preferred}))}));
+}
 function resetSpend(sample){
  resetSpendView();
- ops.claims=sample?sampleClaims():[];ops.trips=sample?sampleTrips():[];
+ ops.travelers=sample?sampleTravelers():[];ops.claims=sample?sampleClaims():[];ops.trips=sample?sampleTrips():[];
  ops.cards=sample?[{userId:1,limit:1000},{userId:2,limit:1500},{userId:4,limit:750},{userId:5,limit:1200},{userId:8,limit:250}]:[];
  const fundOf={Youth:'Youth Fund',Facilities:'Building Fund',Outreach:'Missions Fund'};
  ops.claims.filter(c=>['Approved','Paid back'].includes(c.status)).forEach(c=>{c.fund=fundOf[c.dept]||'General Fund';claimLedger(c)});
- ops.trips.forEach(t=>tripLedger(t,'2026-12-29'));
+ ops.trips.forEach(t=>{t.items.forEach(x=>{const s=savedFor(t.traveler,x.type,x.provider);if(s)x.member=s.number});tripLedger(t,'2026-12-29')});
 }
 
 /* ---------- shared pieces ---------- */
@@ -202,6 +210,51 @@ function bindReview(){
  const f=$('#cardForm');if(f)f.onsubmit=e=>{e.preventDefault();const id=Number(new FormData(f).get('who'));if(!can('Review expenses')||ops.cards.some(k=>k.userId===id))return;ops.cards.push({userId:id,limit:500});record('Added a church card for '+user(id).name);render()};
 }
 
+/* ---------- traveler profiles ---------- */
+const COMPANY={Flight:'Airline',Hotel:'Hotel','Rental car':'Rental company'};
+const same=(a,b)=>String(a).toLowerCase()===String(b).toLowerCase();
+const profileOf=name=>ops.travelers.find(p=>same(p.name,name));
+const savedFor=(name,type,company)=>((profileOf(name)||{saved:[]}).saved).find(s=>s.type===type&&same(s.company,company));
+const profileFor=name=>{let p=profileOf(name);if(!p){p={name,seat:'',room:'',saved:[]};ops.travelers.push(p)}return p};
+const companies=type=>[...new Set([...ops.travelers.flatMap(p=>p.saved.filter(s=>s.type===type).map(s=>s.company)),...ops.trips.flatMap(t=>t.items.filter(x=>x.type===type).map(x=>x.provider))])].sort();
+function saveCompany(name,type,company,number,preferred){
+ const p=profileFor(name);let s=p.saved.find(x=>x.type===type&&same(x.company,company));
+ if(!s){s={id:newId(),type,company,number:'',preferred:!p.saved.some(x=>x.type===type)};p.saved.push(s)}
+ if(number)s.number=number;if(preferred)p.saved.forEach(x=>{if(x.type===type)x.preferred=x===s});
+}
+// Stops a payment card number from being saved as a member number.
+const looksLikeCard=v=>{const d=String(v).replace(/[\s-]/g,'');if(!/^\d{15,16}$/.test(d))return false;return [...d].reverse().reduce((n,c,i)=>{let k=Number(c);if(i%2){k*=2;if(k>9)k-=9}return n+k},0)%10===0};
+const mayEditProfile=name=>can('Manage travel')||same(name,meName());
+function profilesPage(){
+ const manage=can('Manage travel'),name=manage?sp.profile:meName();
+ const names=[...new Set([...users.map(u=>u.name),...ops.trips.map(t=>t.traveler),...ops.travelers.map(p=>p.name)])].sort((a,b)=>!!(profileOf(b)||{saved:[]}).saved.length-!!(profileOf(a)||{saved:[]}).saved.length||a.localeCompare(b));
+ const fav=(p,type)=>{const s=p&&(p.saved.find(x=>x.type===type&&x.preferred)||p.saved.find(x=>x.type===type));return s?`${esc(s.company)}<br><span class="meta">${esc(s.number||'No member number')}</span>`:''};
+ return `${flashHtml()}${name?profileHtml(name):''}${manage?`<section class="panel"><p><button class="foot-link" data-action="closeProfiles">Back to trips</button></p><h1>Traveler profiles</h1><p class="lede">Save each person's preferred companies and member numbers once. They fill in when you plan a trip.</p>
+ <table><thead><tr><th>Traveler</th><th>Airline</th><th>Hotel</th><th>Rental car</th><th></th></tr></thead><tbody>${names.map(n=>{const p=profileOf(n);return `<tr><td><strong>${esc(n)}</strong></td><td>${fav(p,'Flight')}</td><td>${fav(p,'Hotel')}</td><td>${fav(p,'Rental car')}</td><td><button class="btn small" data-action="openProfileTravel" data-name="${esc(n)}">${p&&p.saved.length?'Edit':'Set up'}</button></td></tr>`}).join('')}</tbody></table></section>`:''}`;
+}
+function profileHtml(name){
+ const p=profileOf(name)||{saved:[],seat:'',room:''};
+ return `<section class="panel"><p><button class="foot-link" data-action="${can('Manage travel')?'closeProfile':'closeProfiles'}">${can('Manage travel')?'Close':'Back to trips'}</button></p><h1>${esc(name)}</h1><p class="lede">Only the traveler and the people who plan travel see member numbers.</p>
+ ${p.saved.length?`<table><thead><tr><th>Type</th><th>Company</th><th>Member number</th><th>Preferred</th><th></th></tr></thead><tbody>${Object.keys(COMPANY).flatMap(type=>p.saved.filter(s=>s.type===type)).map(s=>`<tr><td>${COMPANY[s.type]}</td><td><strong>${esc(s.company)}</strong></td><td><input class="due-input memberNo" data-id="${s.id}" maxlength="30" value="${esc(s.number)}" aria-label="Member number for ${esc(s.company)}"></td><td>${s.preferred?'Preferred':`<button class="btn small" data-action="preferCompany" data-id="${s.id}">Make preferred</button>`}</td><td><button class="foot-link" data-action="removeCompany" data-id="${s.id}" aria-label="Remove ${esc(s.company)}">Remove</button></td></tr>`).join('')}</tbody></table>`:'<p class="lede">Nothing saved yet. Add a company below.</p>'}
+ <h2 class="gap">Add a company</h2><form id="companyForm" class="formgrid" data-name="${esc(name)}"><div class="field"><label for="m-type">Type</label><select id="m-type" name="type">${Object.entries(COMPANY).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></div>
+ <div class="field"><label for="m-company">Company</label><input id="m-company" name="company" required maxlength="60" list="m-list"><datalist id="m-list">${[...new Set(Object.keys(COMPANY).flatMap(companies))].map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div>
+ <div class="field"><label for="m-number">Member number</label><input id="m-number" name="number" maxlength="30"></div><div class="field"><label class="checkrow lower"><input type="checkbox" name="preferred"> Use this one first</label></div>
+ <p id="companyMsg" class="over field full" role="alert"></p><div class="field full toolbar"><button class="btn primary">Save company</button></div></form>
+ <h2 class="gap">Preferences</h2><form id="prefForm" class="formgrid" data-name="${esc(name)}"><div class="field"><label for="m-seat">Seat</label><input id="m-seat" name="seat" maxlength="80" value="${esc(p.seat)}" placeholder="Aisle, near the front"></div><div class="field"><label for="m-room">Hotel room</label><input id="m-room" name="room" maxlength="80" value="${esc(p.room)}" placeholder="King room, quiet floor"></div><div class="field full toolbar"><button class="btn">Save preferences</button></div></form>
+ <p class="meta">Save member numbers only. Do not enter passwords, card numbers, or passport numbers.</p></section>`;
+}
+const CARD_MSG='That looks like a payment card number. Enter the member number instead.';
+function bindProfiles(){
+ const f=$('#companyForm'),g=$('#prefForm');
+ if(f)f.onsubmit=e=>{e.preventDefault();const name=f.dataset.name,d=new FormData(f),company=String(d.get('company')).trim(),number=String(d.get('number')).trim();if(!mayEditProfile(name)||!company)return;
+  if(looksLikeCard(number)){$('#companyMsg').textContent=CARD_MSG;return}
+  saveCompany(name,d.get('type'),company,number,!!d.get('preferred'));record('Saved '+company+' to the travel profile for '+name);flash=company+' saved for '+name+'.';render();toTop()};
+ if(g)g.onsubmit=e=>{e.preventDefault();if(!mayEditProfile(g.dataset.name))return;const d=new FormData(g);Object.assign(profileFor(g.dataset.name),{seat:String(d.get('seat')).trim(),room:String(d.get('room')).trim()});record('Updated travel preferences for '+g.dataset.name);flash='Preferences saved for '+g.dataset.name+'.';render();toTop()};
+ document.querySelectorAll('.memberNo').forEach(x=>x.onchange=()=>{const name=f.dataset.name,s=profileFor(name).saved.find(v=>String(v.id)===x.dataset.id);if(!s||!mayEditProfile(name))return;
+  if(looksLikeCard(x.value)){x.value=s.number;$('#companyMsg').textContent=CARD_MSG;return}
+  s.number=x.value.trim();record('Updated the '+s.company+' member number for '+name);flash='Member number saved for '+s.company+'.';render();toTop()});
+}
+
 /* ---------- travel ---------- */
 const tripTotal=t=>total(t.items.map(x=>x.cost||0));
 const sorted=t=>[...t.items].sort((a,b)=>a.start.localeCompare(b.start));
@@ -229,10 +282,11 @@ function tripChanged(t){
 }
 function travelPage(){
  syncSpendView();
+ if(sp.profiles)return profilesPage();
  const open=sp.trip&&myTrips().find(t=>t.id===sp.trip);if(open)return tripPage(open);
  const all=myTrips(),list=all.filter(t=>!sp.tripStage||t.status===sp.tripStage),manage=can('Manage travel');
  return `${flashHtml()}${sp.tripForm&&manage?tripFormHtml():''}<section class="panel"><p class="eyebrow">Travel</p><h1>${seesAllTrips()?'Trips':'Your trips'}</h1><p class="lede">${manage?'Plan a trip, get it approved, book it, and send the traveler one itinerary with everything in it.':seesAllTrips()?'Approve trips and open any itinerary.':'Itineraries that were shared with you.'}</p>
- ${manage?'<div class="toolbar"><button class="btn primary" data-action="newTrip">Plan a trip</button></div>':''}
+ <div class="toolbar">${manage?'<button class="btn primary" data-action="newTrip">Plan a trip</button>':''}<button class="btn" data-action="openProfiles">${manage?'Traveler profiles':'Your travel preferences'}</button></div>
  ${seesAllTrips()&&all.length?stageFilter(TRIP_STAGES,s=>all.filter(t=>t.status===s).length,sp.tripStage,'tripStage'):''}
  ${list.length?`<table><thead><tr><th>Trip</th><th>Traveler</th><th>Dates</th>${seesAllTrips()?'<th>Cost</th>':''}<th>Stage</th><th></th></tr></thead><tbody>${list.map(t=>`<tr><td><button class="task-link" data-action="openTrip" data-id="${t.id}"><strong>${esc(t.title)}</strong></button><br><span class="meta">${esc(t.city)}</span></td><td>${esc(t.traveler)}</td><td>${esc(tripDates(t))}</td>${seesAllTrips()?`<td>${money(tripTotal(t))}</td>`:''}<td>${tripTag(t.status)}</td><td><button class="btn small" data-action="openTrip" data-id="${t.id}">${mayApprove(t)?'Review':'Open'}</button></td></tr>`).join('')}</tbody></table>`:`<p class="lede">${all.length?'No trips are at this stage.':'No trips yet.'}</p>`}</section>`;
 }
@@ -251,11 +305,14 @@ const ITEM_FIELDS={
  Event:[['provider','Event',1],['place','Where',1],['start','Starts',1],['end','Ends',1],['details','Notes']]};
 const article=type=>type==='Event'?'an event':'a '+type.toLowerCase();
 function itemFormHtml(t){
- const x=sp.itemForm,isEvent=x.type==='Event';
- return `<section class="panel"><h2>${x.id?'Update '+esc(x.provider):'Add '+article(x.type)}</h2><form id="itemForm" class="formgrid">${ITEM_FIELDS[x.type].map(([n,l,req,ph])=>`<div class="field"><label for="i-${n}">${l}</label><input id="i-${n}" name="${n}" ${['start','end'].includes(n)?'type="datetime-local"':'maxlength="140"'} ${req?'required':''} ${ph?`placeholder="${ph}"`:''} value="${esc(x[n]||'')}"></div>`).join('')}
+ const x=sp.itemForm,isEvent=x.type==='Event',p=profileOf(t.traveler)||{saved:[]},mine=p.saved.filter(s=>s.type===x.type).sort((a,b)=>b.preferred-a.preferred),first=x.id?x.provider:mine[0]?mine[0].company:'';
+ const list=[...mine.map(s=>({value:s.company,label:s.company+(s.number?', member '+s.number:'')+(s.preferred?', preferred':'')})),...[...companies(x.type),...(x.provider?[x.provider]:[])].filter((c,i,all)=>all.indexOf(c)===i&&!mine.some(s=>same(s.company,c))).map(c=>({value:c,label:c}))];
+ const wish=x.type==='Flight'?p.seat:x.type==='Hotel'?p.room:'',member=x.member!=null?x.member:(mine.find(s=>s.company===first)||{}).number||'';
+ return `<section class="panel"><h2>${x.id?'Update '+esc(x.provider):'Add '+article(x.type)}</h2><form id="itemForm" class="formgrid">${ITEM_FIELDS[x.type].map(([n,l,req,ph])=>n==='provider'&&!isEvent?pick('provider',l,list,'Add a new company',first)+`<div class="field"><label for="i-member">Member number</label><input id="i-member" name="member" maxlength="30" value="${esc(member)}"></div>`:`<div class="field"><label for="i-${n}">${l}</label><input id="i-${n}" name="${n}" ${['start','end'].includes(n)?'type="datetime-local"':'maxlength="140"'} ${req?'required':''} ${ph?`placeholder="${ph}"`:''} value="${esc(x[n]||'')}"></div>`).join('')}
  ${isEvent?'':`<div class="field"><label for="i-cost">Cost</label><input id="i-cost" name="cost" type="number" min="0" step="0.01" inputmode="decimal" required value="${x.cost==null?'':x.cost}"></div><div class="field"><label for="i-conf">Confirmation number, once booked</label><input id="i-conf" name="conf" maxlength="40" value="${esc(x.conf||'')}"></div>`}
  <div class="field"><label for="i-phone">Phone</label><input id="i-phone" name="phone" type="tel" maxlength="30" value="${esc(x.phone||'')}"></div>
- <p class="meta field full">Use the local time in each city.</p><p id="itemMsg" class="over field full" role="alert"></p>
+ ${isEvent?'':`<label class="checkrow field full lower"><input type="checkbox" name="save" checked> Save this company and member number for ${esc(t.traveler)}</label>`}
+ <p class="meta field full">${wish?esc(t.traveler)+' prefers: '+esc(wish)+'. ':''}Use the local time in each city.</p><p id="itemMsg" class="over field full" role="alert"></p>
  <div class="field full toolbar"><button class="btn primary">Save</button><button class="btn" type="button" data-action="cancelItem">Cancel</button>${x.id?`<button class="foot-link" type="button" data-action="removeItem" data-id="${x.id}">Remove from this trip</button>`:''}</div></form></section>`;
 }
 const itemTitle=x=>x.type==='Flight'?x.provider+' '+x.number+', '+x.from+' to '+x.to:x.provider;
@@ -271,12 +328,12 @@ function tripPage(t){
  return `${flashHtml()}<section class="panel">${back}<h1>${esc(t.title)}</h1><p class="lede">${esc(t.traveler)}, ${esc(t.city)}, ${esc(tripDates(t))}</p>${stageLine(TRIP_STAGES,t.status)}<p>${TRIP_HELP[t.status]}</p>
  ${t.sent.length?`<p class="meta">Sent to ${esc(t.sent.map(s=>s.name+', '+s.at).join('; '))}</p>`:''}<div class="toolbar">${next}</div></section>
  ${sp.share&&manage&&ready?shareHtml(t):''}${sp.itemForm&&manage?itemFormHtml(t):''}
- <section class="panel"><h2>Trip details and cost</h2>${t.items.length?`<table><thead><tr><th>Part</th><th>When</th><th>Confirmation</th><th>Cost</th>${manage?'<th></th>':''}</tr></thead><tbody>${sorted(t).map(x=>`<tr><td><strong>${esc(itemTitle(x))}</strong><br><span class="meta">${x.type}${x.details?', '+esc(x.details):''}</span></td><td>${esc(itemWhen(x))}</td><td>${x.type==='Event'?'':x.conf?esc(x.conf):'<span class="health decision">Not booked yet</span>'}</td><td>${x.cost?money(x.cost):''}</td>${manage?`<td><button class="btn small" data-action="editItem" data-id="${x.id}">${x.conf||x.type==='Event'||t.status!=='Booking'?'Edit':'Add confirmation'}</button></td>`:''}</tr>`).join('')}<tr><td colspan="3"><strong>Total</strong><br><span class="meta">${esc(t.dept)}, ${esc(t.fund)}${t.approved?', '+money(t.approved)+' approved':''}</span></td><td><strong>${money(tripTotal(t))}</strong></td>${manage?'<td></td>':''}</tr></tbody></table>`:'<p class="lede">Nothing added yet. Start with a flight.</p>'}
+ <section class="panel"><h2>Trip details and cost</h2>${t.items.length?`<table><thead><tr><th>Part</th><th>When</th><th>Confirmation</th><th>Cost</th>${manage?'<th></th>':''}</tr></thead><tbody>${sorted(t).map(x=>`<tr><td><strong>${esc(itemTitle(x))}</strong><br><span class="meta">${x.type}${x.member&&!hideMember(t)?', member '+esc(x.member):''}${x.details?', '+esc(x.details):''}</span></td><td>${esc(itemWhen(x))}</td><td>${x.type==='Event'?'':x.conf?esc(x.conf):'<span class="health decision">Not booked yet</span>'}</td><td>${x.cost?money(x.cost):''}</td>${manage?`<td><button class="btn small" data-action="editItem" data-id="${x.id}">${x.conf||x.type==='Event'||t.status!=='Booking'?'Edit':'Add confirmation'}</button></td>`:''}</tr>`).join('')}<tr><td colspan="3"><strong>Total</strong><br><span class="meta">${esc(t.dept)}, ${esc(t.fund)}${t.approved?', '+money(t.approved)+' approved':''}</span></td><td><strong>${money(tripTotal(t))}</strong></td>${manage?'<td></td>':''}</tr></tbody></table>`:'<p class="lede">Nothing added yet. Start with a flight.</p>'}
  ${manage?`<div class="toolbar">${Object.keys(ITEM_FIELDS).map(x=>`<button class="btn" data-action="addItem" data-type="${x}">Add ${article(x)}</button>`).join('')}</div>`:''}</section>
  ${ready?`<section class="panel"><h2>The itinerary</h2><p class="lede">This is exactly what the traveler gets.</p>${itineraryActions(t)}</section>${itineraryHtml(t)}`:''}<section class="panel">${historyHtml(t)}</section>`;
 }
 function shareHtml(t){
- return `<section class="panel"><h2>Send the itinerary</h2><p class="lede">Each person gets one message with the full trip, the PDF, and the wallet pass.</p><form id="shareForm">
+ return `<section class="panel"><h2>Send the itinerary</h2><p class="lede">Each person gets one message with the full trip, the PDF, and the wallet pass. Member numbers go only to the traveler.</p><form id="shareForm">
  <label class="checkrow"><input type="checkbox" name="who" value="traveler" checked> <strong>${esc(t.traveler)}, traveler</strong></label><div class="checks">${users.filter(u=>u.id!==t.userId).map(u=>`<label class="checkrow"><input type="checkbox" name="who" value="${u.id}"> ${esc(u.name)}</label>`).join('')}</div>
  <div class="formgrid"><div class="field"><label for="s-email">Someone else, by email</label><input id="s-email" name="email" type="email" maxlength="120"></div><div class="field"><label for="s-note">Add a note</label><input id="s-note" name="note" maxlength="300" placeholder="Call me if anything changes."></div></div>
  <p id="shareMsg" class="over" role="alert"></p><div class="toolbar"><button class="btn primary">Send itinerary</button><button class="btn" type="button" data-action="cancelShare">Cancel</button></div><p class="meta">Nothing leaves this demo. Each message is added to the log so you can read it.</p></form></section>`;
@@ -287,12 +344,16 @@ function bindTravel(){
   const b=d.get('line')===''?null:ops.budgets[Number(d.get('line'))],u=guest?null:user(d.get('traveler'));
   const n={id:newId(),status:'Planning',title,purpose,traveler:name,email:u?u.email:String(d.get('email')).trim(),userId:u?u.id:null,city,dept:b?b.dept:'Administration',fund:b?b.fund:'Not assigned',by:meName(),approved:0,sent:[],history:[],items:[]};note(n,'Planned by '+meName());ops.trips.unshift(n);record('Planned a trip: '+title);
   sp.tripForm=false;sp.trip=n.id;flash='Trip started. Add a flight, a hotel, or a car.';render();toTop()};
+ const pv=$('#itemForm [name=provider]');if(pv&&t&&pv.tagName==='SELECT')pv.addEventListener('change',()=>{const s=savedFor(t.traveler,sp.itemForm.type,pv.value);$('#i-member').value=s?s.number:''});
  const g=$('#itemForm');if(g&&t)g.onsubmit=e=>{e.preventDefault();if(!can('Manage travel'))return;const d=new FormData(g),x=sp.itemForm,v={};
   for(const [k,val] of d)v[k]=String(val).trim();
+  const keep=!!v.save;delete v.save;
+  if(x.type!=='Event'){v.provider=picked(d,'provider');delete v.provider_new;if(!v.provider)return;if(looksLikeCard(v.member)){$('#itemMsg').textContent=CARD_MSG;return}}
   // Flights can land earlier on the clock when they cross time zones.
   if(x.type==='Flight'?v.end.slice(0,10)<addDays(v.start.slice(0,10),-1):v.end<=v.start){$('#itemMsg').textContent='The end has to be after the start.';return}
   v.cost=x.type==='Event'?0:cents(v.cost);if(v.cost<0)return;v.conf=(v.conf||'').toUpperCase();
   const old=t.items.find(i=>i.id===x.id);old?Object.assign(old,v):t.items.push({id:newId(),type:x.type,...v});
+  if(keep)saveCompany(t.traveler,x.type,v.provider,v.member);
   flash='Saved.';note(t,(old?'Updated ':'Added ')+itemTitle(old||t.items[t.items.length-1]));tripChanged(t);sp.itemForm=null;render();toTop()};
  const s=$('#shareForm');if(s&&t)s.onsubmit=e=>{e.preventDefault();if(!can('Manage travel')||!['Booked','Sent'].includes(t.status))return;const d=new FormData(s),extra=String(d.get('email')).trim(),words=String(d.get('note')).trim();
   const to=d.getAll('who').map(w=>w==='traveler'?{id:t.userId,name:t.traveler,email:t.email}:user(w));if(extra)to.push({name:extra,email:extra});
@@ -304,24 +365,27 @@ function bindTravel(){
 }
 
 /* ---------- one itinerary: page, PDF, calendar, wallet ---------- */
-function tripMoments(t){
+// Member numbers show only to the traveler and the people who plan travel.
+const hideMember=t=>!(can('Manage travel')||t.userId===me().id);
+function tripMoments(t,hide=hideMember(t)){
  const out=[];
  t.items.forEach(x=>{
-  if(x.type==='Flight')out.push({at:x.start,x,head:x.from+' to '+x.to,lines:['Departs '+clock(x.start)+', lands '+clock(x.end)+(x.end.slice(0,10)>x.start.slice(0,10)?' on '+niceDate(x.end.slice(0,10)):''),x.provider+' '+x.number,x.details]});
+  const member=x.member&&!hide?'Member number '+x.member:'';
+  if(x.type==='Flight')out.push({at:x.start,x,head:x.from+' to '+x.to,lines:['Departs '+clock(x.start)+', lands '+clock(x.end)+(x.end.slice(0,10)>x.start.slice(0,10)?' on '+niceDate(x.end.slice(0,10)):''),x.provider+' '+x.number+(member?', member number '+x.member:''),x.details]});
   else if(x.type==='Event')out.push({at:x.start,x,head:x.provider,lines:[clock(x.start)+' to '+clock(x.end),x.place,x.details]});
-  else{const h=x.type==='Hotel';out.push({at:x.start,x,head:(h?'Check in at ':'Pick up car from ')+x.provider,lines:[x.place,x.details]},{at:x.end,x,head:(h?'Check out of ':'Return car to ')+x.provider,lines:[h?'':x.place],end:true})}
+  else{const h=x.type==='Hotel';out.push({at:x.start,x,head:(h?'Check in at ':'Pick up car from ')+x.provider,lines:[x.place,x.details,member]},{at:x.end,x,head:(h?'Check out of ':'Return car to ')+x.provider,lines:[h?'':x.place],end:true})}
  });
  return out.sort((a,b)=>a.at.localeCompare(b.at)).map(m=>({...m,lines:m.lines.filter(Boolean)}));
 }
-const tripDays=t=>{const m=tripMoments(t);return [...new Set(m.map(x=>x.at.slice(0,10)))].map(d=>({d,list:m.filter(x=>x.at.startsWith(d))}))};
+const tripDays=(t,hide)=>{const m=tripMoments(t,hide);return [...new Set(m.map(x=>x.at.slice(0,10)))].map(d=>({d,list:m.filter(x=>x.at.startsWith(d))}))};
 const itineraryActions=t=>`<div class="toolbar"><button class="btn primary" data-action="tripPdf" data-id="${t.id}">Download PDF</button><button class="btn" data-action="wallet" data-id="${t.id}">Add to wallet</button><button class="btn" data-action="tripIcs" data-id="${t.id}">Add to calendar</button>${t.userId===me().id&&can('Submit expenses')?`<button class="btn" data-action="tripExpense" data-id="${t.id}">Add an expense from this trip</button>`:''}</div>`;
 function itineraryHtml(t){
  return `<article class="itin"><header><p>${esc(churchName)}</p><h2>${esc(t.title)}</h2><p>${esc(t.traveler)}<br>${esc(t.city)}, ${esc(tripDates(t))}</p></header>
  ${tripDays(t).map(({d,list})=>`<section><h3>${dayName(d)}</h3>${list.map(m=>`<div class="moment"><time>${clock(m.at)}</time><div><strong>${esc(m.head)}</strong>${m.lines.map(l=>`<span>${esc(l)}</span>`).join('')}${!m.end&&m.x.phone?`<span><a href="tel:${esc(m.x.phone.replace(/[^\d+]/g,''))}">${esc(m.x.phone)}</a></span>`:''}</div>${m.x.conf&&!m.end?`<div class="conf"><span>Confirmation</span><b>${esc(m.x.conf)}</b></div>`:''}</div>`).join('')}</section>`).join('')}
  <footer>All times are local to each city.${t.by?' Questions? Contact '+esc(t.by)+'.':''}</footer></article>`;
 }
-function itineraryText(t){return tripDays(t).map(({d,list})=>dayName(d)+'\n'+list.map(m=>clock(m.at)+'  '+m.head+m.lines.map(l=>'\n    '+l).join('')+(m.x.conf&&!m.end?'\n    Confirmation '+m.x.conf:'')).join('\n')).join('\n\n')}
-function itineraryMessage(t,p,words){return {subject:'Your itinerary: '+t.title+', '+tripDates(t),body:'Hi '+(p.email===p.name?'there':p.name.replace(/^(Pastor|Dr\.|Rev\.) /,'').split(' ')[0])+',\n\n'+(words?words+'\n\n':'')+'Here is the full trip for '+t.traveler+'.\n\n'+itineraryText(t)+'\n\nAttached: itinerary PDF, calendar file, and wallet pass.'}}
+function itineraryText(t,hide){return tripDays(t,hide).map(({d,list})=>dayName(d)+'\n'+list.map(m=>clock(m.at)+'  '+m.head+m.lines.map(l=>'\n    '+l).join('')+(m.x.conf&&!m.end?'\n    Confirmation '+m.x.conf:'')).join('\n')).join('\n\n')}
+function itineraryMessage(t,p,words){return {subject:'Your itinerary: '+t.title+', '+tripDates(t),body:'Hi '+(p.email===p.name?'there':p.name.replace(/^(Pastor|Dr\.|Rev\.) /,'').split(' ')[0])+',\n\n'+(words?words+'\n\n':'')+'Here is the full trip for '+t.traveler+'.\n\n'+itineraryText(t,p.name!==t.traveler)+'\n\nAttached: itinerary PDF, calendar file, and wallet pass.'}}
 const tripFile=t=>(t.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'trip')+'-itinerary';
 function tripIcs(t){
  const clean=s=>String(s).replace(/\\/g,'\\\\').replace(/[,;]/g,'\\$&').replace(/\n/g,'\\n'),local=s=>s.replace(/[-:]/g,'').slice(0,13)+'00',now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
@@ -363,7 +427,7 @@ function openWallet(t,index){
  const pair=(a,b,big)=>b?`<div class="${big?'big':''}"><span>${a}</span><b>${esc(b)}</b></div>`:'',day=s=>niceDate(s.slice(0,10)).replace(/, \d{4}$/,'');
  const face=x.type==='Flight'?`<div class="passroute">${pair(clock(x.start),x.from,1)}<i>to</i>${pair(clock(x.end),x.to,1)}</div><div class="passrow">${pair('Date',day(x.start))}${pair('Flight',x.number)}${pair('Confirmation',x.conf)}</div>`
   :`<div class="passroute">${pair(x.type,x.provider,1)}</div><div class="passrow">${pair({Hotel:'Check in',Event:'Starts'}[x.type]||'Pick up',day(x.start)+', '+clock(x.start))}${pair({Hotel:'Check out',Event:'Ends'}[x.type]||'Return',day(x.end)+', '+clock(x.end))}${pair('Confirmation',x.conf)}</div><p>${esc(x.place||'')}</p>`;
- $('#modalRoot').innerHTML=`<div class="modal-back"><section class="modal passbox" role="dialog" aria-modal="true" aria-label="Wallet pass"><div class="pass"><header><strong>${esc(churchName)}</strong><span>${esc(t.traveler)}</span></header><h2>${esc(t.title)}</h2>${face}<p>${esc(x.details||'')}</p>
+ $('#modalRoot').innerHTML=`<div class="modal-back"><section class="modal passbox" role="dialog" aria-modal="true" aria-label="Wallet pass"><div class="pass"><header><strong>${esc(churchName)}</strong><span>${esc(t.traveler)}</span></header><h2>${esc(t.title)}</h2>${face}<p>${esc(x.details||'')}${x.member&&!hideMember(t)?'<br>Member number '+esc(x.member):''}</p>
  <div class="passsteps">${list.map((v,k)=>`<button class="${k===i?'active':''}" aria-pressed="${k===i}" data-action="wallet" data-id="${t.id}" data-index="${k}"><b>${day(v.start)}</b>${v.type==='Flight'?v.from+' to '+v.to:v.type}</button>`).join('')}</div></div>
  <p class="meta">One pass holds the whole trip. This is a preview of the pass. Live accounts are needed to save it to a phone wallet. The calendar file works on your phone now.</p>
  <div class="toolbar"><button class="btn primary" data-action="tripIcs" data-id="${t.id}">Add to calendar</button><button class="btn" data-action="closeModal">Close</button></div></section></div>`;
@@ -393,6 +457,12 @@ function spendAction(a,el){
  if(a==='payClaim'){if(claim&&claim.status==='Approved'&&claim.paid===OWN&&mayReview(claim)){claim.status='Paid back';note(claim,'Marked as paid back by '+meName());record('Marked '+money(claim.amount)+' as paid back to '+user(claim.userId).name);tell('Expense updates',user(claim.userId),'You were paid back '+money(claim.amount),'Finance marked '+money(claim.amount)+' at '+claim.merchant+' as paid back.');flash=money(claim.amount)+' marked as paid back to '+user(claim.userId).name+'.'}closeBox();return top()}
 
  const seen=i=>myTrips().find(x=>String(x.id)===String(i)),t=seen(sp.trip),manage=can('Manage travel');
+ if(a==='openProfiles'||a==='closeProfiles'){const on=a==='openProfiles';resetSpendView();sp.profiles=on;return top()}
+ if(a==='openProfileTravel'){if(manage)sp.profile=el.dataset.name;return top()}
+ if(a==='closeProfile'){sp.profile='';return top()}
+ if(a==='preferCompany'||a==='removeCompany'){const name=$('#companyForm').dataset.name,p=profileOf(name),s=p&&p.saved.find(x=>String(x.id)===id);
+  if(s&&mayEditProfile(name)){if(a==='preferCompany'){saveCompany(name,s.type,s.company,'',true);flash=s.company+' is now preferred for '+name+'.'}
+   else if(confirm('Remove '+s.company+' from this profile?')){p.saved=p.saved.filter(x=>x!==s);const next=p.saved.find(x=>x.type===s.type);if(s.preferred&&next)next.preferred=true;record('Removed '+s.company+' from the travel profile for '+name);flash='Removed.'}}return top()}
  if(a==='tripStage'){sp.tripStage=el.dataset.stage;render();return true}
  if(a==='newTrip'){sp.tripForm=true;return top()}
  if(a==='cancelTrip'){sp.tripForm=false;return top()}

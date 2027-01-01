@@ -325,7 +325,7 @@ function bindAdmin(){
  document.querySelectorAll('.muteToggle').forEach(x=>x.onchange=()=>{const id=Number(x.value);x.checked?ops.muted.delete(id):ops.muted.add(id);record((x.checked?'Turned on':'Turned off')+' reminder emails for '+user(id).name)});
 }
 function exportAll(){
- saveFile('church-workspace.json','application/json',JSON.stringify({churchName,exported:new Date().toISOString(),departments,people:users,tasks:tasks.map(({files,...t})=>({...t,files:(files||[]).map(f=>f.name)})),projects,meetings,notes,sermons,funds:ops.funds,offerings:ops.offerings,expenses:ops.expenses,budgets:ops.budgets,allocations:ops.allocations,claims:ops.claims.map(({receipt,...c})=>({...c,receipt:receipt?receipt.name:''})),cards:ops.cards,trips:ops.trips,requests:ops.requests,activity:ops.audit,messages:ops.log},null,1));record('Exported the workspace');
+ saveFile('church-workspace.json','application/json',JSON.stringify({churchName,exported:new Date().toISOString(),departments,people:users,tasks:tasks.map(({files,...t})=>({...t,files:(files||[]).map(f=>f.name)})),projects,meetings,notes,sermons,funds:ops.funds,offerings:ops.offerings,expenses:ops.expenses,budgets:ops.budgets,allocations:ops.allocations,claims:ops.claims.map(({receipt,...c})=>({...c,receipt:receipt?receipt.name:''})),cards:ops.cards,trips:ops.trips,travelers:ops.travelers,requests:ops.requests,activity:ops.audit,messages:ops.log},null,1));record('Exported the workspace');
 }
 function exportFinance(){
  const by=(a,b)=>a.date.localeCompare(b.date);

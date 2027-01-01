@@ -109,3 +109,5 @@ td div.progress{min-width:90px}
 @media(max-width:700px){.claimgrid{grid-template-columns:1fr}.moment{grid-template-columns:72px minmax(0,1fr)}.conf{grid-column:2;text-align:left}}
 
 .dot.progress{margin:0 6px 0 0;border:0}
+
+.gap{margin-top:22px!important}.field label.lower{display:flex;font-size:14px;color:var(--ink);margin:22px 0 0}label.checkrow.lower.full{margin:0}.checkrow.lower input{width:auto}
